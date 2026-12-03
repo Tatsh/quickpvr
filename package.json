@@ -128,5 +128,5 @@
     "format": "clang-format -i $(git ls-files '*.cpp' '*.h' '*.mm' ':!:src/pvr/pvrtc.cpp') && prettier --write . && markdownlint-cli2 --config package.json --configPointer /markdownlint-cli2 --fix",
     "qa": "yarn check-spelling && yarn check-formatting"
   },
-  "version": "1.0.0"
+  "version": "0.0.0"
 }

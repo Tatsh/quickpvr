@@ -34,7 +34,7 @@ parts:
       craftctl set version="$(git describe --always --tags)"
     plugin: 'cmake'
     source: 'https://github.com/Tatsh/quickpvr.git'
-    source-tag: 'v1.0.0'
+    source-tag: 'v0.0.0'
 platforms:
   amd64: null
   arm64: null

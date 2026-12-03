@@ -2,7 +2,7 @@
   uses_user_defaults: true,
   project_name: 'quickpvr',
   project_type: 'c++',
-  version: '1.0.0',
+  version: '0.0.0',
   description: 'QuickLook previews and a converter for PowerVR and Sega Dreamcast PVR textures.',
   keywords: ['dreamcast', 'powervr', 'pvr', 'pvrtc', 'quicklook', 'texture'],
   license: 'BSD-3-Clause',
