@@ -136,8 +136,3 @@ To register the DLL by hand, place `QuickPVR.propdesc` next to it and run
 `regsvr32 /n /i:machine QuickPVRShell.dll` as an administrator for every user, or
 `regsvr32 QuickPVRShell.dll` for the current user. Add `/u` to remove the registration. Restart
 Explorer if thumbnails of files already viewed do not change.
-
-## Licence
-
-QuickPVR is under the BSD 3-Clause licence. See [LICENSE.txt](LICENSE.txt). The PVRTC decompressor
-is under the zlib licence.
