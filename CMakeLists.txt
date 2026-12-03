@@ -8,7 +8,7 @@ if(APPLE AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
 endif()
 project(
   quickpvr
-  VERSION 0.0.0
+  VERSION 0.0.1
   DESCRIPTION "QuickLook previews and a converter for PowerVR and Sega Dreamcast PVR textures."
   HOMEPAGE_URL "https://github.com/Tatsh/quickpvr"
   LANGUAGES C CXX)

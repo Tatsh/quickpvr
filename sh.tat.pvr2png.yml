@@ -28,7 +28,7 @@ modules:
         install -Dm644 ../packaging/linux/sh.tat.pvr2png.svg
         "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg"
     sources:
-      - tag: 'v0.0.0'
+      - tag: 'v0.0.1'
         type: 'git'
         url: 'https://github.com/Tatsh/quickpvr.git'
 runtime: 'org.freedesktop.Platform'
