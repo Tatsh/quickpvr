@@ -42,6 +42,8 @@ option(QUICKPVR_BUILD_QUICKLOOK "Build QuickPVR.app with its QuickLook extension
 option(QUICKPVR_BUILD_QLGENERATOR
        "Build the legacy QuickPVR.qlgenerator for macOS 14 and earlier (macOS only)."
        ${_quickpvr_macos_default})
+option(QUICKPVR_BUILD_MDIMPORTER "Build the Spotlight importer QuickPVR.mdimporter (macOS only)."
+       ${_quickpvr_macos_default})
 set(QUICKPVR_CODESIGN_IDENTITY
     "-"
     CACHE STRING "Identity to sign the macOS bundles with (- signs ad hoc).")

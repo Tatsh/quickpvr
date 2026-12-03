@@ -127,6 +127,8 @@ makensis
 mandir
 mapfile
 mdfile
+mdimporter
+mdimporterdir
 metainfo
 miniaturizable
 mktemp

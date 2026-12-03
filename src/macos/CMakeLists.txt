@@ -13,6 +13,9 @@ set(QUICKPVR_INSTALL_APPDIR
 set(QUICKPVR_INSTALL_QLDIR
     "${CMAKE_INSTALL_PREFIX}/Library/QuickLook"
     CACHE PATH "Where to install QuickPVR.qlgenerator when the app is not built.")
+set(QUICKPVR_INSTALL_MDIMPORTERDIR
+    "${CMAKE_INSTALL_PREFIX}/Library/Spotlight"
+    CACHE PATH "Where to install QuickPVR.mdimporter when the app is not built.")
 
 set(_quickpvr_objc_options -fobjc-arc -Wall -Wextra)
 set(_quickpvr_entitlements "${CMAKE_CURRENT_SOURCE_DIR}/extension.entitlements")
@@ -43,6 +46,19 @@ if(QUICKPVR_BUILD_QLGENERATOR)
                                                "-framework QuickLook")
 endif()
 
+if(QUICKPVR_BUILD_MDIMPORTER)
+  add_library(qp_mdimporter MODULE mdimporter/main.mm)
+  set_target_properties(
+    qp_mdimporter
+    PROPERTIES BUNDLE TRUE
+               BUNDLE_EXTENSION mdimporter
+               OUTPUT_NAME QuickPVR
+               MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/mdimporter/Info.plist.in")
+  target_compile_options(qp_mdimporter PRIVATE ${_quickpvr_objc_options})
+  target_link_libraries(qp_mdimporter PRIVATE quickpvr::pvr "-framework CoreServices"
+                                              "-framework Foundation")
+endif()
+
 if(QUICKPVR_BUILD_QUICKLOOK)
   function(quickpvr_add_extension target output_name directory source frameworks)
     add_executable(${target} MACOSX_BUNDLE ${source})
@@ -62,6 +78,8 @@ if(QUICKPVR_BUILD_QUICKLOOK)
   quickpvr_add_extension(
     qp_thumbnail QuickPVRThumbnail thumbnail thumbnail/QPThumbnailProvider.mm
     "-framework AppKit;-framework QuickLookThumbnailing")
+  quickpvr_add_extension(qp_spotlight QuickPVRSpotlight spotlight spotlight/QPSpotlightImporter.mm
+                         "-framework CoreSpotlight")
 
   add_executable(qp_app MACOSX_BUNDLE app/main.mm app/QPAppDelegate.h app/QPAppDelegate.mm
                                       app/QPDocument.h app/QPDocument.mm)
@@ -70,23 +88,32 @@ if(QUICKPVR_BUILD_QUICKLOOK)
   target_include_directories(qp_app PRIVATE app)
   target_compile_options(qp_app PRIVATE ${_quickpvr_objc_options})
   target_link_libraries(qp_app PRIVATE qp_rendering "-framework AppKit")
-  add_dependencies(qp_app qp_preview qp_thumbnail)
+  add_dependencies(qp_app qp_preview qp_spotlight qp_thumbnail)
 
   # Extensions go in Contents/PlugIns. The legacy generator goes in Contents/Library/QuickLook,
-  # where QuickLook on macOS 14 and earlier finds generators inside apps.
+  # where QuickLook on macOS 14 and earlier finds generators inside apps. The Spotlight importer
+  # goes in Contents/Library/Spotlight, where Spotlight finds importers inside apps.
   set(_app "$<TARGET_BUNDLE_DIR:qp_app>")
   set(_embed
-      COMMAND "${CMAKE_COMMAND}" -E rm -rf "${_app}/Contents/PlugIns"
+      COMMAND "${CMAKE_COMMAND}" -E rm -rf "${_app}/Contents/PlugIns" "${_app}/Contents/Library"
       COMMAND "${CMAKE_COMMAND}" -E make_directory "${_app}/Contents/PlugIns"
       COMMAND "${CMAKE_COMMAND}" -E copy_directory "$<TARGET_BUNDLE_DIR:qp_preview>"
               "${_app}/Contents/PlugIns/QuickPVRPreview.appex"
       COMMAND "${CMAKE_COMMAND}" -E copy_directory "$<TARGET_BUNDLE_DIR:qp_thumbnail>"
-              "${_app}/Contents/PlugIns/QuickPVRThumbnail.appex")
+              "${_app}/Contents/PlugIns/QuickPVRThumbnail.appex"
+      COMMAND "${CMAKE_COMMAND}" -E copy_directory "$<TARGET_BUNDLE_DIR:qp_spotlight>"
+              "${_app}/Contents/PlugIns/QuickPVRSpotlight.appex")
   if(QUICKPVR_BUILD_QLGENERATOR)
     add_dependencies(qp_app qp_qlgenerator)
-    list(APPEND _embed COMMAND "${CMAKE_COMMAND}" -E rm -rf "${_app}/Contents/Library" COMMAND
-         "${CMAKE_COMMAND}" -E copy_directory "$<TARGET_BUNDLE_DIR:qp_qlgenerator>"
+    list(APPEND _embed COMMAND "${CMAKE_COMMAND}" -E copy_directory
+         "$<TARGET_BUNDLE_DIR:qp_qlgenerator>"
          "${_app}/Contents/Library/QuickLook/QuickPVR.qlgenerator")
+  endif()
+  if(QUICKPVR_BUILD_MDIMPORTER)
+    add_dependencies(qp_app qp_mdimporter)
+    list(APPEND _embed COMMAND "${CMAKE_COMMAND}" -E copy_directory
+         "$<TARGET_BUNDLE_DIR:qp_mdimporter>"
+         "${_app}/Contents/Library/Spotlight/QuickPVR.mdimporter")
   endif()
   add_custom_command(
     TARGET qp_app
@@ -103,13 +130,22 @@ if(QUICKPVR_BUILD_QUICKLOOK)
           \"-DENTITLEMENTS=${_quickpvr_entitlements}\"
           \"-DBUNDLE=\$ENV{DESTDIR}${QUICKPVR_INSTALL_APPDIR}/QuickPVR.app\"
           -P \"${_quickpvr_sign_script}\" COMMAND_ERROR_IS_FATAL ANY)")
-elseif(QUICKPVR_BUILD_QLGENERATOR)
-  add_custom_command(
-    TARGET qp_qlgenerator
-    POST_BUILD
-    COMMAND "${CMAKE_COMMAND}" "-DIDENTITY=${QUICKPVR_CODESIGN_IDENTITY}"
-            "-DENTITLEMENTS=${_quickpvr_entitlements}"
-            "-DBUNDLE=$<TARGET_BUNDLE_DIR:qp_qlgenerator>" -P "${_quickpvr_sign_script}"
-    VERBATIM)
-  install(TARGETS qp_qlgenerator LIBRARY DESTINATION "${QUICKPVR_INSTALL_QLDIR}")
+else()
+  # Without the app, each plug-in is signed and installed on its own.
+  function(quickpvr_install_plugin target destination)
+    add_custom_command(
+      TARGET ${target}
+      POST_BUILD
+      COMMAND "${CMAKE_COMMAND}" "-DIDENTITY=${QUICKPVR_CODESIGN_IDENTITY}"
+              "-DENTITLEMENTS=${_quickpvr_entitlements}" "-DBUNDLE=$<TARGET_BUNDLE_DIR:${target}>"
+              -P "${_quickpvr_sign_script}"
+      VERBATIM)
+    install(TARGETS ${target} LIBRARY DESTINATION "${destination}")
+  endfunction()
+  if(QUICKPVR_BUILD_QLGENERATOR)
+    quickpvr_install_plugin(qp_qlgenerator "${QUICKPVR_INSTALL_QLDIR}")
+  endif()
+  if(QUICKPVR_BUILD_MDIMPORTER)
+    quickpvr_install_plugin(qp_mdimporter "${QUICKPVR_INSTALL_MDIMPORTERDIR}")
+  endif()
 endif()

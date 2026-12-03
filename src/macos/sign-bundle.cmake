@@ -21,7 +21,8 @@ function(_sign path)
 endfunction()
 
 file(GLOB nested LIST_DIRECTORIES true "${BUNDLE}/Contents/PlugIns/*.appex"
-     "${BUNDLE}/Contents/Library/QuickLook/*.qlgenerator")
+     "${BUNDLE}/Contents/Library/QuickLook/*.qlgenerator"
+     "${BUNDLE}/Contents/Library/Spotlight/*.mdimporter")
 foreach(item IN LISTS nested)
   _sign("${item}")
 endforeach()
