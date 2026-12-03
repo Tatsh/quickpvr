@@ -6,7 +6,7 @@
   description: 'QuickLook previews and a converter for PowerVR and Sega Dreamcast PVR textures.',
   keywords: ['dreamcast', 'powervr', 'pvr', 'pvrtc', 'quicklook', 'texture'],
   license: 'BSD-3-Clause',
-  security_policy_supported_versions: { '1.0.x': ':white_check_mark:' },
+  security_policy_supported_versions: { '0.0.x': ':white_check_mark:' },
   // .github/workflows/codeql.yml is maintained by hand to build on each platform.
   want_codeql: false,
   want_tests: false,
