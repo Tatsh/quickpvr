@@ -97,21 +97,22 @@ cmake --install build --prefix /usr/local
 | `QUICKPVR_BUILD_WINDOWS_SHELL`    | `ON` on Windows         | Build the Explorer thumbnail and preview DLL.                       |
 | `BUILD_DOCS`                      | `OFF`                   | Build the API documentation with Doxygen.                           |
 
-## Using QuickPVR on Linux
-
-Set the prefix of Qt, normally `/usr`, either at configure time with
+On Linux and BSD, set the prefix of Qt, normally `/usr`, either at configure time with
 `-DCMAKE_INSTALL_PREFIX=/usr` or at install time with `cmake --install build --prefix /usr`. The
 image format plugin, the thumbnailer, and the metadata extractor go in the plugin directory of Qt
 under the prefix (for example `/usr/lib64/qt6/plugins/imageformats`, `kf6/thumbcreator`, and
-`kf6/kfilemetadata`), where Qt and KIO load them.
-
-Install with `cmake --install`, then register the `image/x-pvr` type by running
-`update-mime-database` on the `mime` directory the files went to (for example
+`kf6/kfilemetadata`), where Qt and KIO load them. After installing, register the `image/x-pvr` type
+by running `update-mime-database` on the `mime` directory the files went to (for example
 `update-mime-database /usr/share/mime`). Also run `update-desktop-database` on the `applications`
 directory (for example `update-desktop-database /usr/share/applications`). Distribution packages
 usually run both commands.
 
-Gwenview then opens `.pvr` files, including on a double-click in Dolphin. In Dolphin, enable
+On Windows, build with Visual Studio 2022 or MinGW-w64 (GCC 13 or later). To cross-compile with
+MinGW-w64, pass `-DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/mingw-w64-x86_64.cmake`.
+
+## Using QuickPVR on Linux
+
+Gwenview opens `.pvr` files, including on a double-click in Dolphin. In Dolphin, enable
 PowerVR and Dreamcast textures under Configure Dolphin, Interface, and Previews. For a texture, the
 Details tab of the file properties shows the dimensions, the pixel format and bit depth, and the
 container. For a pack, it shows the number of textures and the size and format of each.
@@ -123,9 +124,6 @@ enable the QuickPVR extensions in System Settings, under General, Login Items & 
 Quick Look (or under Privacy & Security and Extensions on macOS 13 and 14).
 
 ## Using QuickPVR on Windows
-
-Build with Visual Studio 2022 or MinGW-w64 (GCC 13 or later). To cross-compile with MinGW-w64, pass
-`-DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/mingw-w64-x86_64.cmake`.
 
 The installer offers to install for everyone or only for the current user. Explorer then shows
 thumbnails of `.pvr` files and previews them in the preview pane. Installing for everyone needs
