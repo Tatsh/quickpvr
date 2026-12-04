@@ -11,11 +11,14 @@
 // textures store the levels smallest first, with the full-size level at the end of the chunk.
 #include <algorithm>
 #include <cmath>
+#include <iterator>
 #include <numbers>
 #include <optional>
 #include <string>
 #include <utility>
 #include <vector>
+
+#include <fmt/format.h>
 
 #include "internal.h"
 
@@ -345,8 +348,9 @@ std::expected<std::vector<std::uint32_t>, Error> gatherTexels(Bytes level,
                     level[twiddledIndex(blockX, blockY, blocksWide, blocksHigh)];
                 if (entry >= codebookEntries) {
                     return fail(ErrorCode::Invalid,
-                                "VQ index " + std::to_string(entry) + " is outside the " +
-                                    std::to_string(codebookEntries) + "-entry codebook.");
+                                fmt::format("VQ index {} is outside the {}-entry codebook.",
+                                            entry,
+                                            codebookEntries));
                 }
                 // An entry stores a twiddled 2x2 block as (0, 0), (0, 1), (1, 0), then (1, 1).
                 for (std::uint32_t i = 0; i < kCodebookTexelsPerEntry; ++i) {
@@ -455,14 +459,14 @@ decodeChunk(Bytes data, const ChunkLocation &location, const Options &options) {
     const auto pixelName = pixelFormatName(pixelFormat);
     if (!pixelName) {
         return fail(ErrorCode::Unsupported,
-                    "Unsupported Dreamcast pixel format " +
-                        hex(static_cast<unsigned>(pixelFormat)) + ".");
+                    fmt::format("Unsupported Dreamcast pixel format 0x{:02x}.",
+                                static_cast<unsigned>(pixelFormat)));
     }
     const auto layout = layoutFor(dataFormat);
     if (!layout) {
         return fail(ErrorCode::Unsupported,
-                    "Unsupported Dreamcast data format " + hex(static_cast<unsigned>(dataFormat)) +
-                        ".");
+                    fmt::format("Unsupported Dreamcast data format 0x{:02x}.",
+                                static_cast<unsigned>(dataFormat)));
     }
     if (pixelFormat == PixelFormat::Argb8888 && !isPalettized(*layout)) {
         return fail(ErrorCode::Invalid,
@@ -475,12 +479,12 @@ decodeChunk(Bytes data, const ChunkLocation &location, const Options &options) {
         return fail(ErrorCode::Invalid, "VQ textures must be at least 2x2.");
     }
 
-    std::string format = std::string(*pixelName) + ", " + std::string(layout->name);
+    auto format = fmt::format("{}, {}", *pixelName, layout->name);
     if (layout->mipmaps) {
         format += ", mipmaps";
     }
     if (location.globalIndex) {
-        format += ", global index " + std::to_string(*location.globalIndex);
+        fmt::format_to(std::back_inserter(format), ", global index {}", *location.globalIndex);
     }
     auto image = makeImage(width, height, std::move(format), options);
     if (!image) {
@@ -587,7 +591,7 @@ std::expected<DecodeResult, Error> decodeDreamcastPack(Bytes data, const Options
         if (offset < tableLength || offset >= data.size()) {
             record(position,
                    Error{ErrorCode::Invalid,
-                         "Entry offset " + std::to_string(offset) + " is outside the pack."});
+                         fmt::format("Entry offset {} is outside the pack.", offset)});
             continue;
         }
         // The last entry often records more bytes than the file has; clamp to the end.
@@ -603,7 +607,7 @@ std::expected<DecodeResult, Error> decodeDreamcastPack(Bytes data, const Options
             record(position, image.error());
             continue;
         }
-        image->format = "texture " + std::to_string(position) + ": " + image->format;
+        image->format = fmt::format("texture {}: {}", position, image->format);
         result.images.push_back(std::move(*image));
     }
     if (result.images.empty()) {
@@ -638,7 +642,8 @@ std::expected<std::vector<Color>, Error> decodePalette(std::span<const std::uint
         break;
     default:
         return fail(ErrorCode::Unsupported,
-                    "Unsupported palette pixel format " + hex(static_cast<unsigned>(format)) + ".");
+                    fmt::format("Unsupported palette pixel format 0x{:02x}.",
+                                static_cast<unsigned>(format)));
     }
     const std::size_t entrySize = format == PixelFormat::Argb8888 ? 4 : 2;
     const auto available =

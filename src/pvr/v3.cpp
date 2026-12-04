@@ -2,8 +2,13 @@
 #include <cctype>
 #include <cmath>
 #include <cstring>
+#include <iterator>
 #include <optional>
+#include <span>
 #include <string>
+
+#include <fmt/format.h>
+#include <fmt/ranges.h>
 
 #include "internal.h"
 
@@ -154,7 +159,7 @@ convertChannel(std::uint64_t value, unsigned bits, ChannelType type) {
             return fromFloat(static_cast<std::uint32_t>(value));
         }
         return fail(ErrorCode::Unsupported,
-                    "Unsupported floating-point channel width " + std::to_string(bits) + ".");
+                    fmt::format("Unsupported floating-point channel width {}.", bits));
     }
     if (isSigned(type)) {
         // Map [-maximum, maximum] to [0, 255] so signed data such as normal maps stays visible.
@@ -172,14 +177,12 @@ struct UncompressedFormat {
 };
 
 std::string describe(const UncompressedFormat &format) {
-    std::string out;
+    std::string names;
     for (unsigned i = 0; i < format.count; ++i) {
-        out += static_cast<char>(std::toupper(static_cast<unsigned char>(format.names[i])));
+        names.push_back(
+            static_cast<char>(std::toupper(static_cast<unsigned char>(format.names[i]))));
     }
-    for (unsigned i = 0; i < format.count; ++i) {
-        out += std::to_string(format.bits[i]);
-    }
-    return out;
+    return fmt::format("{}{}", names, fmt::join(std::span(format.bits).first(format.count), ""));
 }
 
 void assignChannel(char name, std::uint8_t value, Color &color) {
@@ -510,7 +513,7 @@ std::expected<DecodeResult, Error> decodeVersion3(Bytes data, const Options &opt
     if ((pixelFormat >> kBitCountShift) == 0) {
         const auto id = static_cast<std::uint32_t>(pixelFormat);
         std::string name =
-            id < kCompressedNames.size() ? kCompressedNames[id] : "format " + std::to_string(id);
+            id < kCompressedNames.size() ? kCompressedNames[id] : fmt::format("format {}", id);
         const auto compressed = static_cast<CompressedFormat>(id);
         if ((compressed == CompressedFormat::EacR11 || compressed == CompressedFormat::EacRg11 ||
              compressed == CompressedFormat::Bc6h) &&
@@ -532,7 +535,7 @@ std::expected<DecodeResult, Error> decodeVersion3(Bytes data, const Options &opt
         } else {
             if (!isDecodable(id)) {
                 return fail(ErrorCode::Unsupported,
-                            "Unsupported PVR v3 compressed format " + name + ".");
+                            fmt::format("Unsupported PVR v3 compressed format {}.", name));
             }
             image = makeImage(width, height, name, options);
             if (!image) {
@@ -572,7 +575,7 @@ std::expected<DecodeResult, Error> decodeVersion3(Bytes data, const Options &opt
         flipHorizontal(*image);
     }
     if (mipmapCount > 1) {
-        image->format += ", " + std::to_string(mipmapCount) + " mipmap levels";
+        fmt::format_to(std::back_inserter(image->format), ", {} mipmap levels", mipmapCount);
     }
     if (surfaceCount > 1 || faceCount > 1 || depth > 1) {
         image->format += ", first slice";

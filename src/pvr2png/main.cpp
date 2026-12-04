@@ -1,9 +1,9 @@
+#include <cstdio>
 #include <cstdlib>
 #include <exception>
 #include <expected>
 #include <filesystem>
 #include <fstream>
-#include <iostream>
 #include <iterator>
 #include <optional>
 #include <string>
@@ -11,7 +11,7 @@
 #include <vector>
 
 #include <argparse/argparse.hpp>
-#include <spdlog/fmt/fmt.h>
+#include <fmt/format.h>
 #include <spdlog/spdlog.h>
 
 #include "logging.h"
@@ -35,12 +35,12 @@ struct Settings {
 std::expected<std::vector<std::uint8_t>, std::string> readFile(const std::filesystem::path &path) {
     std::ifstream file(path, std::ios::binary);
     if (!file) {
-        return std::unexpected("Cannot read " + path.string() + ".");
+        return std::unexpected(fmt::format("Cannot read {}.", path.string()));
     }
     std::vector<std::uint8_t> data{std::istreambuf_iterator<char>(file),
                                    std::istreambuf_iterator<char>()};
     if (file.bad()) {
-        return std::unexpected("Cannot read " + path.string() + ".");
+        return std::unexpected(fmt::format("Cannot read {}.", path.string()));
     }
     return data;
 }
@@ -51,7 +51,7 @@ std::expected<void, std::string> writeFile(const std::filesystem::path &path,
     file.write(reinterpret_cast<const char *>(data.data()),
                static_cast<std::streamsize>(data.size()));
     if (!file.flush()) {
-        return std::unexpected("Cannot write " + path.string() + ".");
+        return std::unexpected(fmt::format("Cannot write {}.", path.string()));
     }
     return {};
 }
@@ -75,19 +75,19 @@ std::expected<std::vector<Pvr::Color>, std::string> loadPalette(const std::files
     }
     auto palette = Pvr::decodePalette(*data);
     if (!palette) {
-        return std::unexpected(path.string() + ": " + palette.error().message);
+        return std::unexpected(fmt::format("{}: {}", path.string(), palette.error().message));
     }
     return std::move(*palette);
 }
 
 void printInfo(const std::filesystem::path &input, const Pvr::DecodeResult &result) {
-    std::cout << input.string() << ": " << Pvr::containerName(result.container);
+    fmt::print("{}: {}", input.string(), Pvr::containerName(result.container));
     if (result.container == Pvr::Container::DreamcastPack) {
-        std::cout << ", " << result.images.size() << " textures";
+        fmt::print(", {} textures", result.images.size());
     }
-    std::cout << '\n';
+    fmt::print("\n");
     for (const auto &image : result.images) {
-        std::cout << "  " << image.width << 'x' << image.height << ' ' << image.format << '\n';
+        fmt::print("  {}x{} {}\n", image.width, image.height, image.format);
     }
 }
 
@@ -96,7 +96,7 @@ std::filesystem::path targetPath(const std::filesystem::path &directory,
                                  std::size_t index,
                                  std::size_t count) {
     if (count == 1) {
-        return directory / (stem + ".png");
+        return directory / fmt::format("{}.png", stem);
     }
     return directory / fmt::format("{}_{:03}.png", stem, index);
 }
@@ -233,7 +233,7 @@ int main(int argc, char *argv[]) {
         debug = parser.get<bool>("--debug");
         quiet = parser.get<bool>("--quiet");
     } catch (const std::exception &e) {
-        std::cerr << parser.usage() << "\npvr2png: error: " << e.what() << '\n';
+        fmt::print(stderr, "{}\npvr2png: error: {}\n", parser.usage(), e.what());
         return kUsageErrorStatus;
     }
     setupLogging(debug);

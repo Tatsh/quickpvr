@@ -3,6 +3,8 @@
 #include <cmath>
 #include <vector>
 
+#include <fmt/format.h>
+
 #include "internal.h"
 #include "pvrtc.h"
 
@@ -228,8 +230,9 @@ std::expected<void, Error> decodeBlocks(Bytes data, BlockFormat format, Image &i
 std::expected<void, Error> decodePvrtc(Bytes data, bool twoBitsPerPixel, Image &image) {
     if (!isPowerOfTwo(image.width) || !isPowerOfTwo(image.height)) {
         return fail(ErrorCode::Unsupported,
-                    "PVRTC textures must have power-of-two dimensions, not " +
-                        std::to_string(image.width) + "x" + std::to_string(image.height) + ".");
+                    fmt::format("PVRTC textures must have power-of-two dimensions, not {}x{}.",
+                                image.width,
+                                image.height));
     }
     const auto body =
         slice(data, 0, pvrtcSize(image.width, image.height, twoBitsPerPixel), "PVRTC data");

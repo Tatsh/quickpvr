@@ -114,6 +114,17 @@ if(NOT BUILD_DOCS_ONLY)
     enable_language(RC)
     include(cmake/VersionResource.cmake)
   endif()
+  # fmt comes from vcpkg or the system when available, otherwise from the pinned release below.
+  # Every target uses the header-only library, so no shared library is added to the bundles.
+  include(FetchContent)
+  set(FMT_INSTALL OFF)
+  FetchContent_Declare(
+    fmt
+    URL https://github.com/fmtlib/fmt/archive/refs/tags/12.2.1.tar.gz
+    URL_HASH SHA256=449374d74f31b67796dece454d59b93e6f1538efcce0e9ac78000c98142c139e
+    SYSTEM
+    FIND_PACKAGE_ARGS CONFIG)
+  FetchContent_MakeAvailable(fmt)
   add_subdirectory(src)
   if(BUILD_TESTING)
     add_subdirectory(tests)

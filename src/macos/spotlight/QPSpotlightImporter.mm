@@ -4,6 +4,8 @@
 #include <span>
 #include <string>
 
+#include <fmt/format.h>
+
 #include "pvr/pvr.h"
 
 namespace {
@@ -62,7 +64,7 @@ NSError *notTexture(NSURL *url) {
     attributes.codecs = @[ fromUtf8(std::string(Pvr::containerName(details.container))) ];
     auto description = details.format;
     if (details.container == Pvr::Container::DreamcastPack) {
-        description = std::to_string(details.textureCount) + " textures; " + description;
+        description = fmt::format("{} textures; {}", details.textureCount, description);
     }
     if (!description.empty()) {
         attributes.contentDescription = fromUtf8(description);

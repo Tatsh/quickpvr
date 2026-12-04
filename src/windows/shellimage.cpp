@@ -6,6 +6,8 @@
 #include <string_view>
 #include <utility>
 
+#include <fmt/format.h>
+
 namespace QuickPvrShell {
 
 namespace {
@@ -56,7 +58,7 @@ std::expected<DecodedTexture, HRESULT> decodeTexture(const std::vector<std::uint
     if (!result) {
         return std::unexpected(E_FAIL);
     }
-    const auto container = std::string(Pvr::containerName(result->container));
+    const auto container = Pvr::containerName(result->container);
     const bool sheet =
         result->images.size() != 1 || result->container == Pvr::Container::DreamcastPack;
     DecodedTexture texture;
@@ -65,13 +67,15 @@ std::expected<DecodedTexture, HRESULT> decodeTexture(const std::vector<std::uint
         if (!image) {
             return std::unexpected(E_FAIL);
         }
-        texture.summary =
-            widen(container + " · " + std::to_string(result->images.size()) + " textures");
+        texture.summary = widen(fmt::format("{} · {} textures", container, result->images.size()));
         texture.image = std::move(*image);
     } else {
         texture.image = std::move(result->images.front());
-        texture.summary = widen(container + " · " + std::to_string(texture.image.width) + "×" +
-                                std::to_string(texture.image.height) + " " + texture.image.format);
+        texture.summary = widen(fmt::format("{} · {}×{} {}",
+                                            container,
+                                            texture.image.width,
+                                            texture.image.height,
+                                            texture.image.format));
     }
     return texture;
 }

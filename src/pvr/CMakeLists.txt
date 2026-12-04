@@ -15,6 +15,8 @@ add_library(
   v3.cpp)
 add_library(quickpvr::pvr ALIAS pvr)
 target_include_directories(pvr PUBLIC "${PROJECT_SOURCE_DIR}/src")
+# The library and every component that links it format strings with fmt.
+target_link_libraries(pvr PUBLIC fmt::fmt-header-only)
 target_compile_definitions(pvr PRIVATE PVR_VERSION="${PROJECT_VERSION}")
 set_target_properties(pvr PROPERTIES POSITION_INDEPENDENT_CODE ON)
 # The library is built without exceptions. It reports every failure through std::expected and is

@@ -4,6 +4,7 @@
 #include <string>
 #include <utility>
 
+#include <fmt/xchar.h>
 #include <propsys.h>
 #include <shlobj.h>
 
@@ -54,6 +55,25 @@ std::wstring guidString(const GUID &guid) {
     std::array<wchar_t, kGuidStringLength> buffer{};
     StringFromGUID2(guid, buffer.data(), static_cast<int>(buffer.size()));
     return buffer.data();
+}
+
+// The key of a COM class.
+std::wstring classKey(const GUID &clsid) {
+    return fmt::format(L"{}CLSID\\{}", kClassesKey, guidString(clsid));
+}
+
+// The key of a shell extension point for `.pvr` files.
+std::wstring shellExtensionKey(const wchar_t *handlerId) {
+    return fmt::format(L"{}{}\\ShellEx\\{}", kClassesKey, kExtension, handlerId);
+}
+
+// The key that lists the properties Explorer shows for `.pvr` files.
+std::wstring associationKey() {
+    return fmt::format(L"{}SystemFileAssociations\\{}", kClassesKey, kExtension);
+}
+
+std::wstring propertyHandlerKey() {
+    return fmt::format(L"{}{}", kPropertyHandlersKey, kExtension);
 }
 
 HKEY rootFor(Scope scope) {
@@ -107,13 +127,14 @@ HRESULT registerClass(HKEY root,
                       const wchar_t *name,
                       const std::wstring &modulePath,
                       const wchar_t *threadingModel) {
-    const auto classKey = std::wstring(kClassesKey) + L"CLSID\\" + guidString(clsid);
-    auto result = setValue(root, classKey, nullptr, name);
+    const auto key = classKey(clsid);
+    const auto serverKey = fmt::format(L"{}\\InprocServer32", key);
+    auto result = setValue(root, key, nullptr, name);
     if (SUCCEEDED(result)) {
-        result = setValue(root, classKey + L"\\InprocServer32", nullptr, modulePath);
+        result = setValue(root, serverKey, nullptr, modulePath);
     }
     if (SUCCEEDED(result)) {
-        result = setValue(root, classKey + L"\\InprocServer32", L"ThreadingModel", threadingModel);
+        result = setValue(root, serverKey, L"ThreadingModel", threadingModel);
     }
     return result;
 }
@@ -125,8 +146,9 @@ void removeKeyIfOurs(HKEY root, const std::wstring &keyPath, const GUID &clsid) 
     }
 }
 
-std::wstring moduleDirectory(const std::wstring &modulePath) {
-    return modulePath.substr(0, modulePath.find_last_of(L'\\') + 1);
+std::wstring schemaPath(const std::wstring &modulePath) {
+    return fmt::format(
+        L"{}{}", modulePath.substr(0, modulePath.find_last_of(L'\\') + 1), kSchemaFileName);
 }
 
 HRESULT registerPropertyHandler(HKEY root, const std::wstring &modulePath) {
@@ -134,36 +156,30 @@ HRESULT registerPropertyHandler(HKEY root, const std::wstring &modulePath) {
     auto result =
         registerClass(root, kPropertyHandlerClsid, kPropertyHandlerName, modulePath, L"Both");
     if (SUCCEEDED(result)) {
-        result = setValue(root,
-                          std::wstring(kPropertyHandlersKey) + kExtension,
-                          nullptr,
-                          guidString(kPropertyHandlerClsid));
+        result = setValue(root, propertyHandlerKey(), nullptr, guidString(kPropertyHandlerClsid));
     }
-    const auto associationKey =
-        std::wstring(kClassesKey) + L"SystemFileAssociations\\" + kExtension;
+    const auto association = associationKey();
     for (const auto &[name, value] : kDetailValues) {
         if (SUCCEEDED(result)) {
-            result = setValue(root, associationKey, name, value);
+            result = setValue(root, association, name, value);
         }
     }
     if (SUCCEEDED(result)) {
-        result = PSRegisterPropertySchema((moduleDirectory(modulePath) + kSchemaFileName).c_str());
+        result = PSRegisterPropertySchema(schemaPath(modulePath).c_str());
     }
     return result;
 }
 
 void unregisterPropertyHandler(HKEY root, const std::wstring &modulePath) {
-    removeKeyIfOurs(root, std::wstring(kPropertyHandlersKey) + kExtension, kPropertyHandlerClsid);
-    const auto associationKey =
-        std::wstring(kClassesKey) + L"SystemFileAssociations\\" + kExtension;
+    removeKeyIfOurs(root, propertyHandlerKey(), kPropertyHandlerClsid);
+    const auto association = associationKey();
     for (const auto &[name, value] : kDetailValues) {
-        if (readValue(root, associationKey, name) == value) {
-            deleteValue(root, associationKey, name);
+        if (readValue(root, association, name) == value) {
+            deleteValue(root, association, name);
         }
     }
-    RegDeleteTreeW(
-        root, (std::wstring(kClassesKey) + L"CLSID\\" + guidString(kPropertyHandlerClsid)).c_str());
-    PSUnregisterPropertySchema((moduleDirectory(modulePath) + kSchemaFileName).c_str());
+    RegDeleteTreeW(root, classKey(kPropertyHandlerClsid).c_str());
+    PSUnregisterPropertySchema(schemaPath(modulePath).c_str());
 }
 
 std::wstring modulePath() {
@@ -183,7 +199,6 @@ HRESULT registerServer(Scope scope) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
     const auto root = rootFor(scope);
-    const auto shellExtensionKey = std::wstring(kClassesKey) + kExtension + L"\\ShellEx\\";
 
     auto result =
         registerClass(root, kThumbnailProviderClsid, kThumbnailProviderName, path, L"Apartment");
@@ -191,20 +206,17 @@ HRESULT registerServer(Scope scope) {
         result = registerClass(root, kPreviewHandlerClsid, kPreviewHandlerName, path, L"Apartment");
     }
     if (SUCCEEDED(result)) {
-        result = setValue(root,
-                          std::wstring(kClassesKey) + L"CLSID\\" + guidString(kPreviewHandlerClsid),
-                          L"AppID",
-                          kPreviewHostAppId);
+        result = setValue(root, classKey(kPreviewHandlerClsid), L"AppID", kPreviewHostAppId);
     }
     if (SUCCEEDED(result)) {
         result = setValue(root,
-                          shellExtensionKey + kThumbnailHandlerId,
+                          shellExtensionKey(kThumbnailHandlerId),
                           nullptr,
                           guidString(kThumbnailProviderClsid));
     }
     if (SUCCEEDED(result)) {
         result = setValue(
-            root, shellExtensionKey + kPreviewHandlerId, nullptr, guidString(kPreviewHandlerClsid));
+            root, shellExtensionKey(kPreviewHandlerId), nullptr, guidString(kPreviewHandlerClsid));
     }
     if (SUCCEEDED(result)) {
         result = setValue(root,
@@ -223,12 +235,10 @@ HRESULT registerServer(Scope scope) {
 
 HRESULT unregisterServer(Scope scope) {
     const auto root = rootFor(scope);
-    const auto shellExtensionKey = std::wstring(kClassesKey) + kExtension + L"\\ShellEx\\";
-    removeKeyIfOurs(root, shellExtensionKey + kThumbnailHandlerId, kThumbnailProviderClsid);
-    removeKeyIfOurs(root, shellExtensionKey + kPreviewHandlerId, kPreviewHandlerClsid);
+    removeKeyIfOurs(root, shellExtensionKey(kThumbnailHandlerId), kThumbnailProviderClsid);
+    removeKeyIfOurs(root, shellExtensionKey(kPreviewHandlerId), kPreviewHandlerClsid);
     for (const auto &clsid : {kThumbnailProviderClsid, kPreviewHandlerClsid}) {
-        const auto classKey = std::wstring(kClassesKey) + L"CLSID\\" + guidString(clsid);
-        RegDeleteTreeW(root, classKey.c_str());
+        RegDeleteTreeW(root, classKey(clsid).c_str());
     }
     deleteValue(root, kPreviewHandlersKey, guidString(kPreviewHandlerClsid).c_str());
     if (scope == Scope::Machine) {

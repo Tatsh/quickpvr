@@ -74,7 +74,8 @@ distinguish them from files stored top-down.
 ## Building
 
 Building requires CMake 3.25 or later and a C++23 compiler with `std::expected` (Clang 17, GCC 13, or
-later). `pvr2png` also needs spdlog, argparse, and stb, each downloaded when it is not installed.
+later), and fmt. `pvr2png` also needs spdlog, argparse, and stb. Each library is downloaded when it
+is not installed.
 The macOS parts need the macOS 12 SDK or later. The Qt plugin needs Qt 6. The thumbnailer needs
 KDE Frameworks 6 (KIO and KCoreAddons) and Extra CMake Modules, and the metadata extractor needs
 KFileMetaData from KDE Frameworks 6.

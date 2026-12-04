@@ -85,6 +85,7 @@
   vcpkg+: {
     dependencies: [
       { name: 'argparse' },
+      { name: 'fmt' },
       { name: 'spdlog' },
       { name: 'stb' },
     ],

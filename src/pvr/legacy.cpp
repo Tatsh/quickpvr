@@ -1,7 +1,10 @@
 #include <algorithm>
 #include <cmath>
+#include <iterator>
 #include <optional>
 #include <string>
+
+#include <fmt/format.h>
 
 #include "internal.h"
 
@@ -317,7 +320,8 @@ std::expected<DecodeResult, Error> decodeLegacy(Bytes data, const Options &optio
         }
         if (!layout) {
             return fail(ErrorCode::Unsupported,
-                        "Unsupported PowerVR pixel type " + hex(static_cast<unsigned>(type)) + ".");
+                        fmt::format("Unsupported PowerVR pixel type 0x{:02x}.",
+                                    static_cast<unsigned>(type)));
         }
         image = makeImage(header.width, header.height, std::string(layout->name), options);
         if (!image) {
@@ -334,10 +338,11 @@ std::expected<DecodeResult, Error> decodeLegacy(Bytes data, const Options &optio
         flipVertical(*image);
     }
     if ((header.flags & kFlagMipmaps) != 0 && header.mipmapCount != 0) {
-        image->format += ", " + std::to_string(header.mipmapCount) + " mipmaps";
+        fmt::format_to(std::back_inserter(image->format), ", {} mipmaps", header.mipmapCount);
     }
     if (header.surfaceCount > 1) {
-        image->format += ", first of " + std::to_string(header.surfaceCount) + " surfaces";
+        fmt::format_to(
+            std::back_inserter(image->format), ", first of {} surfaces", header.surfaceCount);
     }
     DecodeResult result;
     result.container = Container::Legacy;

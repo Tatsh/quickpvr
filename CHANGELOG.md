@@ -21,6 +21,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
     Format Specification.
 - PVR v2 support for ETC1.
 
+### Changed
+
+- Building now requires fmt, which is downloaded when it is not installed. Every component uses
+  the header-only library, so no shared library is added at run time. A downloaded spdlog uses the
+  same fmt.
+
 ### Fixed
 
 - PVR v3 format names for identifiers 26 and later. Identifier 26 is EAC RG11, and 27 to 40 are

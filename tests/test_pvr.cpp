@@ -4,13 +4,14 @@
 #include <fstream>
 #include <functional>
 #include <initializer_list>
-#include <iostream>
 #include <iterator>
-#include <sstream>
 #include <string>
 #include <string_view>
 #include <utility>
 #include <vector>
+
+#include <fmt/format.h>
+#include <fmt/ranges.h>
 
 #include "pvr/pvr.h"
 
@@ -38,16 +39,12 @@ struct Registration {
 std::string currentFailure;
 
 bool recordFailure(const char *file, int line, const std::string &message) {
-    std::ostringstream out;
-    out << file << ':' << line << ": " << message;
-    currentFailure = out.str();
+    currentFailure = fmt::format("{}:{}: {}", file, line, message);
     return false;
 }
 
 std::string describe(const Pvr::Color &color) {
-    std::ostringstream out;
-    out << '(' << +color[0] << ',' << +color[1] << ',' << +color[2] << ',' << +color[3] << ')';
-    return out.str();
+    return fmt::format("({})", fmt::join(color, ","));
 }
 
 Pvr::Color pixelAt(const Pvr::Image &image, std::uint32_t x, std::uint32_t y) {
@@ -73,10 +70,13 @@ Pvr::Color pixelAt(const Pvr::Image &image, std::uint32_t x, std::uint32_t y) {
         const auto actualValue = (actual);                                                         \
         const auto expectedValue = (expected);                                                     \
         if (!(actualValue == expectedValue)) {                                                     \
-            std::ostringstream message;                                                            \
-            message << #actual " == " #expected " failed: " << +actualValue                        \
-                    << " != " << +expectedValue;                                                   \
-            recordFailure(__FILE__, __LINE__, message.str());                                      \
+            recordFailure(__FILE__,                                                                \
+                          __LINE__,                                                                \
+                          fmt::format("{} == {} failed: {} != {}",                                 \
+                                      #actual,                                                     \
+                                      #expected,                                                   \
+                                      +actualValue,                                                \
+                                      +expectedValue));                                            \
             return;                                                                                \
         }                                                                                          \
     } while (0)
@@ -86,10 +86,13 @@ Pvr::Color pixelAt(const Pvr::Image &image, std::uint32_t x, std::uint32_t y) {
         const Pvr::Color expectedColor = __VA_ARGS__;                                              \
         const auto actualColor = pixelAt(image, x, y);                                             \
         if (actualColor != expectedColor) {                                                        \
-            std::ostringstream message;                                                            \
-            message << "pixel (" << (x) << ',' << (y) << ") is " << describe(actualColor)          \
-                    << ", expected " << describe(expectedColor);                                   \
-            recordFailure(__FILE__, __LINE__, message.str());                                      \
+            recordFailure(__FILE__,                                                                \
+                          __LINE__,                                                                \
+                          fmt::format("pixel ({},{}) is {}, expected {}",                          \
+                                      x,                                                           \
+                                      y,                                                           \
+                                      describe(actualColor),                                       \
+                                      describe(expectedColor)));                                   \
             return;                                                                                \
         }                                                                                          \
     } while (0)
@@ -98,7 +101,9 @@ Pvr::Color pixelAt(const Pvr::Image &image, std::uint32_t x, std::uint32_t y) {
 #define REQUIRE_VALUE(variable, expression)                                                        \
     auto variable = (expression);                                                                  \
     if (!variable) {                                                                               \
-        recordFailure(__FILE__, __LINE__, #expression " failed: " + variable.error().message);     \
+        recordFailure(__FILE__,                                                                    \
+                      __LINE__,                                                                    \
+                      fmt::format("{} failed: {}", #expression, variable.error().message));        \
         return;                                                                                    \
     }
 
@@ -122,7 +127,7 @@ void appendText(Bytes &out, std::string_view text) {
 }
 
 Bytes readSample(std::string_view name) {
-    std::ifstream file(std::string(PVR_SAMPLES_DIR) + "/" + std::string(name), std::ios::binary);
+    std::ifstream file(fmt::format("{}/{}", PVR_SAMPLES_DIR, name), std::ios::binary);
     return Bytes(std::istreambuf_iterator<char>(file), {});
 }
 
@@ -333,8 +338,7 @@ TEST(legacySamples) {
         if (difference > 12) {
             recordFailure(__FILE__,
                           __LINE__,
-                          std::string(name) + " differs from RGBA8888 by " +
-                              std::to_string(difference));
+                          fmt::format("{} differs from RGBA8888 by {}", name, difference));
             return;
         }
     }
@@ -1082,12 +1086,12 @@ int main(int argc, char *argv[]) {
         currentFailure.clear();
         test.body();
         if (currentFailure.empty()) {
-            std::cout << "ok   " << test.name << '\n';
+            fmt::print("ok   {}\n", test.name);
         } else {
             ++failed;
-            std::cout << "FAIL " << test.name << "\n  " << currentFailure << '\n';
+            fmt::print("FAIL {}\n  {}\n", test.name, currentFailure);
         }
     }
-    std::cout << run - failed << '/' << run << " passed\n";
+    fmt::print("{}/{} passed\n", run - failed, run);
     return failed != 0 || run == 0 ? EXIT_FAILURE : EXIT_SUCCESS;
 }

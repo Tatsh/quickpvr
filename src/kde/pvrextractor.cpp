@@ -1,8 +1,11 @@
 #include "pvrextractor.h"
 
 #include <cstdint>
+#include <iterator>
 #include <span>
 #include <string>
+
+#include <fmt/format.h>
 
 #include <KFileMetaData/ExtractionResult>
 #include <KFileMetaData/Properties>
@@ -50,7 +53,7 @@ void PvrExtractor::extract(ExtractionResult *result) {
     const auto details = Pvr::describe(*decoded);
     auto description = std::string(Pvr::containerName(details.container));
     if (details.container == Pvr::Container::DreamcastPack) {
-        description += ", " + std::to_string(details.textureCount) + " textures";
+        fmt::format_to(std::back_inserter(description), ", {} textures", details.textureCount);
     }
     result->add(Property::Description, fromUtf8(description));
     if (details.width && details.height) {
@@ -59,7 +62,7 @@ void PvrExtractor::extract(ExtractionResult *result) {
     }
     auto format = details.format;
     if (details.bitsPerPixel.value_or(0) != 0) {
-        format += ", " + std::to_string(*details.bitsPerPixel) + " bpp";
+        fmt::format_to(std::back_inserter(format), ", {} bpp", *details.bitsPerPixel);
     }
     if (!format.empty()) {
         result->add(Property::PixelFormat, fromUtf8(format));

@@ -1,7 +1,10 @@
 #include <algorithm>
 #include <cmath>
-#include <cstdio>
 #include <utility>
+#include <vector>
+
+#include <fmt/format.h>
+#include <fmt/ranges.h>
 
 #include "internal.h"
 
@@ -70,32 +73,29 @@ std::unexpected<Error> fail(ErrorCode code, std::string message) {
     return std::unexpected(Error{code, std::move(message)});
 }
 
-std::string hex(unsigned value) {
-    char buffer[16];
-    std::snprintf(buffer, sizeof buffer, "0x%02x", value);
-    return buffer;
-}
-
 std::expected<Bytes, Error>
 slice(Bytes data, std::size_t offset, std::size_t length, std::string_view what) {
     if (!hasRange(data, offset, length)) {
         return fail(ErrorCode::Truncated,
-                    std::string(what) + " needs " + std::to_string(length) + " bytes at offset " +
-                        std::to_string(offset) + " but the data is " + std::to_string(data.size()) +
-                        " bytes long.");
+                    fmt::format("{} needs {} bytes at offset {} but the data is {} bytes long.",
+                                what,
+                                length,
+                                offset,
+                                data.size()));
     }
     return data.subspan(offset, length);
 }
 
 std::expected<Image, Error>
 makeImage(std::uint32_t width, std::uint32_t height, std::string format, const Options &options) {
-    const auto size = std::to_string(width) + "x" + std::to_string(height);
     if (width == 0 || height == 0) {
-        return fail(ErrorCode::Invalid, "The texture has a zero dimension (" + size + ").");
+        return fail(ErrorCode::Invalid,
+                    fmt::format("The texture has a zero dimension ({}x{}).", width, height));
     }
     if (width > options.maxDimension || height > options.maxDimension ||
         static_cast<std::uint64_t>(width) * height > options.maxPixels) {
-        return fail(ErrorCode::TooLarge, "The texture is too large (" + size + ").");
+        return fail(ErrorCode::TooLarge,
+                    fmt::format("The texture is too large ({}x{}).", width, height));
     }
     Image image;
     image.width = width;
@@ -275,7 +275,7 @@ contactSheet(std::span<const Image> images, std::uint32_t padding, const Options
     }
     auto sheet = makeImage(static_cast<std::uint32_t>(width),
                            static_cast<std::uint32_t>(height),
-                           std::to_string(count) + " textures",
+                           fmt::format("{} textures", count),
                            options);
     if (!sheet) {
         return sheet;
@@ -324,13 +324,12 @@ Details describe(const DecodeResult &result) {
         details.format = image.format;
         return details;
     }
+    std::vector<std::string> textures;
+    textures.reserve(result.images.size());
     for (const auto &image : result.images) {
-        if (!details.format.empty()) {
-            details.format += "; ";
-        }
-        details.format +=
-            std::to_string(image.width) + "x" + std::to_string(image.height) + " " + image.format;
+        textures.push_back(fmt::format("{}x{} {}", image.width, image.height, image.format));
     }
+    details.format = fmt::format("{}", fmt::join(textures, "; "));
     return details;
 }
 

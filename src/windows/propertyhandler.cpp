@@ -4,6 +4,7 @@
 #include <string>
 
 // initguid.h makes propkey.h define the property keys instead of only declaring them.
+#include <fmt/format.h>
 #include <initguid.h>
 #include <propkey.h>
 #include <propvarutil.h>
@@ -47,20 +48,18 @@ HRESULT storeDetails(IPropertyStoreCache *cache, const Pvr::Details &details) {
             result = storeNumber(cache, PKEY_Image_VerticalSize, *details.height);
         }
         if (SUCCEEDED(result)) {
-            result =
-                storeText(cache,
-                          PKEY_Image_Dimensions,
-                          std::to_string(*details.width) + " x " + std::to_string(*details.height));
+            result = storeText(cache,
+                               PKEY_Image_Dimensions,
+                               fmt::format("{} x {}", *details.width, *details.height));
         }
     }
     if (SUCCEEDED(result) && details.bitsPerPixel.value_or(0) != 0) {
         result = storeNumber(cache, PKEY_Image_BitDepth, *details.bitsPerPixel);
     }
     if (SUCCEEDED(result)) {
-        auto text = std::string(Pvr::containerName(details.container));
-        if (!details.format.empty()) {
-            text += ", " + details.format;
-        }
+        const auto container = Pvr::containerName(details.container);
+        const auto text = details.format.empty() ? std::string(container) :
+                                                   fmt::format("{}, {}", container, details.format);
         result = storeText(cache, PKEY_Image_CompressionText, text);
     }
     if (SUCCEEDED(result) && details.container == Pvr::Container::DreamcastPack) {

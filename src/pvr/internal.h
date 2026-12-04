@@ -33,14 +33,6 @@ using Bytes = std::span<const std::uint8_t>;
 std::unexpected<Error> fail(ErrorCode code, std::string message);
 
 /**
- * Format a value as two or more lower-case hexadecimal digits with a `0x` prefix.
- *
- * @param value The value.
- * @return The text, such as `0x0d`.
- */
-std::string hex(unsigned value);
-
-/**
  * Whether `[offset, offset + length)` lies inside @p data.
  *
  * @param data The data.

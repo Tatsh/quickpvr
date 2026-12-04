@@ -4,6 +4,9 @@
       "name": "argparse"
     },
     {
+      "name": "fmt"
+    },
+    {
       "name": "spdlog"
     },
     {
