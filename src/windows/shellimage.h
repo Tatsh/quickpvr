@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Stream reading, decoding, scaling, and bitmap creation shared by the Explorer handlers.
+ */
 #pragma once
 
 #include <cstdint>

@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Explorer thumbnail provider for PVR textures and texture packs.
+ */
 #pragma once
 
 #include <cstdint>

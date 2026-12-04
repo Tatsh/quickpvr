@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Helpers shared by the decoders of each container and pixel format.
+ */
 #pragma once
 
 #include <bit>

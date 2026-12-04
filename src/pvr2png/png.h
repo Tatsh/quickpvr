@@ -1,3 +1,7 @@
+/**
+ * @file
+ * PNG encoder of pvr2png.
+ */
 #pragma once
 
 #include <cstdint>

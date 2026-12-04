@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Class identifiers, the module handle, and the reference counting of the shell extension DLL.
+ */
 #pragma once
 
 #include <atomic>

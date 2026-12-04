@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Public interface of the PowerVR and Sega Dreamcast PVR texture decoder.
+ */
 #pragma once
 
 #include <array>

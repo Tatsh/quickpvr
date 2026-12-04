@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Spotlight import extension for PVR textures and texture packs.
+ */
 #import <CoreSpotlight/CoreSpotlight.h>
 
 NS_ASSUME_NONNULL_BEGIN

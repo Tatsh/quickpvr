@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Log output of pvr2png.
+ */
 #pragma once
 
 namespace Pvr2Png {

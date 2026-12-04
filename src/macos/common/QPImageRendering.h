@@ -1,3 +1,8 @@
+/**
+ * @file
+ * Decoding, enlarging, and PNG encoding of PVR textures, shared by the viewer, the QuickLook
+ * extensions, and the QuickLook generator.
+ */
 #import <CoreGraphics/CoreGraphics.h>
 #import <Foundation/Foundation.h>
 

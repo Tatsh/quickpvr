@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Image reader of the Qt image format plugin.
+ */
 #pragma once
 
 #include <QImageIOHandler>

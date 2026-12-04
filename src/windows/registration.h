@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Registration of the shell extension for `.pvr` files.
+ */
 #pragma once
 
 #include <windows.h>

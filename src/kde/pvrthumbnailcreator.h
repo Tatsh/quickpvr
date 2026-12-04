@@ -1,3 +1,7 @@
+/**
+ * @file
+ * KIO thumbnailer for PVR textures and texture packs.
+ */
 #pragma once
 
 #include <KIO/ThumbnailCreator>

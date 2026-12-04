@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Document of the QuickPVR viewer.
+ */
 #import <AppKit/AppKit.h>
 
 NS_ASSUME_NONNULL_BEGIN

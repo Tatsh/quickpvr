@@ -1,3 +1,7 @@
+/**
+ * @file
+ * PVRTC 1 decompressor from the Oolong Engine.
+ */
 #pragma once
 
 #include <cstdint>

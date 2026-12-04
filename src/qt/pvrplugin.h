@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Qt image format plugin for PVR textures.
+ */
 #pragma once
 
 #include <QImageIOPlugin>

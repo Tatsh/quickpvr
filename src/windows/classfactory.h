@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Class factory that creates the COM objects of the shell extension.
+ */
 #pragma once
 
 #include <windows.h>

@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Decoding of PVR texture data into a `QImage`, shared by the Qt plugin and the KIO thumbnailer.
+ */
 #pragma once
 
 #include <expected>

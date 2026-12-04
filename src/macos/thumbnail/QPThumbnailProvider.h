@@ -1,3 +1,7 @@
+/**
+ * @file
+ * QuickLook thumbnail extension for PVR textures and texture packs.
+ */
 #import <QuickLookThumbnailing/QuickLookThumbnailing.h>
 
 NS_ASSUME_NONNULL_BEGIN

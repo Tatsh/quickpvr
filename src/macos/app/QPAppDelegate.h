@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Application delegate of QuickPVR.app.
+ */
 #import <AppKit/AppKit.h>
 
 NS_ASSUME_NONNULL_BEGIN

@@ -1,3 +1,7 @@
+/**
+ * @file
+ * Explorer property handler for PVR textures.
+ */
 #pragma once
 
 #include <windows.h>

@@ -1,3 +1,7 @@
+/**
+ * @file
+ * KFileMetaData extractor for PVR textures and texture packs.
+ */
 #pragma once
 
 #include <KFileMetaData/ExtractorPlugin>
