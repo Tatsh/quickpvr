@@ -37,6 +37,7 @@ coloroncolor
 commitizen
 coreaddons
 coveragerc
+cppreference
 craftctl
 ctest
 darch
@@ -76,6 +77,7 @@ fobjc
 foxundermoon
 fsanitize
 gbix
+graphviz
 grgb
 gwenview
 gwlp
@@ -88,6 +90,7 @@ hklm
 hresult
 iconstop
 idok
+ifacemethodimp
 ifdef
 ifndef
 imageformats
@@ -139,7 +142,9 @@ municode
 mypy
 noaggregation
 nobrowse
+nojekyll
 nominmax
+nonnull
 noone
 notmatch
 nozorder
@@ -229,6 +234,7 @@ stgm
 strequal
 sysdir
 tagfile
+tagfiles
 tatsh
 texels
 texturetool

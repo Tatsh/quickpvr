@@ -29,7 +29,8 @@
       ".vscode/extensions.json",
       ".wiswa-ci/**",
       "dist/**",
-      "man/**"
+      "man/**",
+      "docs/*.tags"
     ],
     "language": "en-GB",
     "languageSettings": [

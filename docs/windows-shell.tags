@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tagfile>
+  <compound kind="class">
+    <name>IClassFactory</name>
+    <filename>unknwn/nn-unknwn-iclassfactory?.</filename>
+    <member kind="function">
+      <type />
+      <name>CreateInstance</name>
+      <anchorfile>unknwn/nf-unknwn-iclassfactory-createinstance?.</anchorfile>
+      <anchor />
+      <arglist>(IUnknown *pUnkOuter, REFIID riid, void **ppvObject)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>LockServer</name>
+      <anchorfile>unknwn/nf-unknwn-iclassfactory-lockserver?.</anchorfile>
+      <anchor />
+      <arglist>(BOOL fLock)</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>IInitializeWithStream</name>
+    <filename>propsys/nn-propsys-iinitializewithstream?.</filename>
+    <member kind="function">
+      <type />
+      <name>Initialize</name>
+      <anchorfile>propsys/nf-propsys-iinitializewithstream-initialize?.</anchorfile>
+      <anchor />
+      <arglist>(IStream *pstream, DWORD grfMode)</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>IObjectWithSite</name>
+    <filename>ocidl/nn-ocidl-iobjectwithsite?.</filename>
+    <member kind="function">
+      <type />
+      <name>SetSite</name>
+      <anchorfile>ocidl/nf-ocidl-iobjectwithsite-setsite?.</anchorfile>
+      <anchor />
+      <arglist>(IUnknown *pUnkSite)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>GetSite</name>
+      <anchorfile>ocidl/nf-ocidl-iobjectwithsite-getsite?.</anchorfile>
+      <anchor />
+      <arglist>(REFIID riid, void **ppvSite)</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>IOleWindow</name>
+    <filename>oleidl/nn-oleidl-iolewindow?.</filename>
+    <member kind="function">
+      <type />
+      <name>GetWindow</name>
+      <anchorfile>oleidl/nf-oleidl-iolewindow-getwindow?.</anchorfile>
+      <anchor />
+      <arglist>(HWND *phwnd)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>ContextSensitiveHelp</name>
+      <anchorfile>oleidl/nf-oleidl-iolewindow-contextsensitivehelp?.</anchorfile>
+      <anchor />
+      <arglist>(BOOL fEnterMode)</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>IPreviewHandler</name>
+    <filename>shobjidl_core/nn-shobjidl_core-ipreviewhandler?.</filename>
+    <member kind="function">
+      <type />
+      <name>SetWindow</name>
+      <anchorfile>shobjidl_core/nf-shobjidl_core-ipreviewhandler-setwindow?.</anchorfile>
+      <anchor />
+      <arglist>(HWND hwnd, const RECT *prc)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>SetRect</name>
+      <anchorfile>shobjidl_core/nf-shobjidl_core-ipreviewhandler-setrect?.</anchorfile>
+      <anchor />
+      <arglist>(const RECT *prc)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>DoPreview</name>
+      <anchorfile>shobjidl_core/nf-shobjidl_core-ipreviewhandler-dopreview?.</anchorfile>
+      <anchor />
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>Unload</name>
+      <anchorfile>shobjidl_core/nf-shobjidl_core-ipreviewhandler-unload?.</anchorfile>
+      <anchor />
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>SetFocus</name>
+      <anchorfile>shobjidl_core/nf-shobjidl_core-ipreviewhandler-setfocus?.</anchorfile>
+      <anchor />
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>QueryFocus</name>
+      <anchorfile>shobjidl_core/nf-shobjidl_core-ipreviewhandler-queryfocus?.</anchorfile>
+      <anchor />
+      <arglist>(HWND *phwnd)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>TranslateAccelerator</name>
+      <anchorfile>shobjidl_core/nf-shobjidl_core-ipreviewhandler-translateaccelerator?.</anchorfile>
+      <anchor />
+      <arglist>(MSG *pmsg)</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>IPreviewHandlerFrame</name>
+    <filename>shobjidl_core/nn-shobjidl_core-ipreviewhandlerframe?.</filename>
+  </compound>
+  <compound kind="class">
+    <name>IPreviewHandlerVisuals</name>
+    <filename>shobjidl_core/nn-shobjidl_core-ipreviewhandlervisuals?.</filename>
+    <member kind="function">
+      <type />
+      <name>SetBackgroundColor</name>
+      <anchorfile>shobjidl_core/nf-shobjidl_core-ipreviewhandlervisuals-setbackgroundcolor?.</anchorfile>
+      <anchor />
+      <arglist>(COLORREF color)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>SetFont</name>
+      <anchorfile>shobjidl_core/nf-shobjidl_core-ipreviewhandlervisuals-setfont?.</anchorfile>
+      <anchor />
+      <arglist>(const LOGFONTW *plf)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>SetTextColor</name>
+      <anchorfile>shobjidl_core/nf-shobjidl_core-ipreviewhandlervisuals-settextcolor?.</anchorfile>
+      <anchor />
+      <arglist>(COLORREF color)</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>IPropertyStore</name>
+    <filename>propsys/nn-propsys-ipropertystore?.</filename>
+    <member kind="function">
+      <type />
+      <name>GetCount</name>
+      <anchorfile>propsys/nf-propsys-ipropertystore-getcount?.</anchorfile>
+      <anchor />
+      <arglist>(DWORD *cProps)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>GetAt</name>
+      <anchorfile>propsys/nf-propsys-ipropertystore-getat?.</anchorfile>
+      <anchor />
+      <arglist>(DWORD iProp, PROPERTYKEY *pkey)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>GetValue</name>
+      <anchorfile>propsys/nf-propsys-ipropertystore-getvalue?.</anchorfile>
+      <anchor />
+      <arglist>(REFPROPERTYKEY key, PROPVARIANT *pv)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>SetValue</name>
+      <anchorfile>propsys/nf-propsys-ipropertystore-setvalue?.</anchorfile>
+      <anchor />
+      <arglist>(REFPROPERTYKEY key, REFPROPVARIANT propvar)</arglist>
+    </member>
+    <member kind="function">
+      <type />
+      <name>Commit</name>
+      <anchorfile>propsys/nf-propsys-ipropertystore-commit?.</anchorfile>
+      <anchor />
+      <arglist>()</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>IPropertyStoreCache</name>
+    <filename>propsys/nn-propsys-ipropertystorecache?.</filename>
+  </compound>
+  <compound kind="class">
+    <name>IPropertyStoreCapabilities</name>
+    <filename>propsys/nn-propsys-ipropertystorecapabilities?.</filename>
+    <member kind="function">
+      <type />
+      <name>IsPropertyWritable</name>
+      <anchorfile>propsys/nf-propsys-ipropertystorecapabilities-ispropertywritable?.</anchorfile>
+      <anchor />
+      <arglist>(REFPROPERTYKEY key)</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>IStream</name>
+    <filename>objidl/nn-objidl-istream?.</filename>
+  </compound>
+  <compound kind="class">
+    <name>IThumbnailProvider</name>
+    <filename>thumbcache/nn-thumbcache-ithumbnailprovider?.</filename>
+    <member kind="function">
+      <type />
+      <name>GetThumbnail</name>
+      <anchorfile>thumbcache/nf-thumbcache-ithumbnailprovider-getthumbnail?.</anchorfile>
+      <anchor />
+      <arglist>(UINT cx, HBITMAP *phbmp, WTS_ALPHATYPE *pdwAlpha)</arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>LOGFONTW</name>
+    <filename>wingdi/ns-wingdi-logfontw?.</filename>
+  </compound>
+  <compound kind="struct">
+    <name>PROPERTYKEY</name>
+    <filename>wtypes/ns-wtypes-propertykey?.</filename>
+  </compound>
+  <compound kind="struct">
+    <name>PROPVARIANT</name>
+    <filename>propidlbase/ns-propidlbase-propvariant?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>objidl.h</name>
+    <filename>objidl/?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>ocidl.h</name>
+    <filename>ocidl/?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>propsys.h</name>
+    <filename>propsys/?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>shobjidl.h</name>
+    <filename>shobjidl_core/?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>thumbcache.h</name>
+    <filename>thumbcache/?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>unknwn.h</name>
+    <filename>unknwn/?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>windows-shell-types</name>
+    <filename>guiddef/ns-guiddef-guid?.</filename>
+    <member kind="typedef">
+      <type />
+      <name>CLSID</name>
+      <anchorfile>guiddef/ns-guiddef-guid?.</anchorfile>
+      <anchor />
+      <arglist />
+    </member>
+    <member kind="typedef">
+      <type />
+      <name>REFIID</name>
+      <anchorfile>guiddef/ns-guiddef-guid?.</anchorfile>
+      <anchor />
+      <arglist />
+    </member>
+    <member kind="typedef">
+      <type />
+      <name>REFPROPERTYKEY</name>
+      <anchorfile>wtypes/ns-wtypes-propertykey?.</anchorfile>
+      <anchor />
+      <arglist />
+    </member>
+    <member kind="typedef">
+      <type />
+      <name>REFPROPVARIANT</name>
+      <anchorfile>propidlbase/ns-propidlbase-propvariant?.</anchorfile>
+      <anchor />
+      <arglist />
+    </member>
+    <member kind="typedef">
+      <type />
+      <name>HFONT</name>
+      <anchorfile>../winprog/windows-data-types?.</anchorfile>
+      <anchor>HFONT</anchor>
+      <arglist />
+    </member>
+    <member kind="typedef">
+      <type />
+      <name>ULONG</name>
+      <anchorfile>../winprog/windows-data-types?.</anchorfile>
+      <anchor>ULONG</anchor>
+      <arglist />
+    </member>
+    <member kind="typedef">
+      <type />
+      <name>WTS_ALPHATYPE</name>
+      <anchorfile>thumbcache/nf-thumbcache-ithumbnailprovider-getthumbnail?.</anchorfile>
+      <anchor />
+      <arglist />
+    </member>
+  </compound>
+</tagfile>

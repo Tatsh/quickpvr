@@ -60,6 +60,26 @@ if(BUILD_DOCS OR BUILD_DOCS_ONLY)
   set(DOXYGEN_MARKDOWN_ID_STYLE GITHUB)
   set(DOXYGEN_USE_MDFILE_AS_MAINPAGE "${CMAKE_SOURCE_DIR}/README.md")
   set(DOXYGEN_GENERATE_TAGFILE "${CMAKE_BINARY_DIR}/html/${CMAKE_PROJECT_NAME}.tags")
+  # The C and C++ libraries link to cppreference.com, and the Win32 and Windows Shell APIs to
+  # learn.microsoft.com. The tag files are checked in under docs/.
+  set(DOXYGEN_TAGFILES
+      "${CMAKE_SOURCE_DIR}/docs/cppreference.tags=https://en.cppreference.com/w/"
+      "${CMAKE_SOURCE_DIR}/docs/cppreference-c.tags=https://en.cppreference.com/w/"
+      "${CMAKE_SOURCE_DIR}/docs/win32.tags=https://learn.microsoft.com/en-us/windows/win32/api/"
+      "${CMAKE_SOURCE_DIR}/docs/windows-shell.tags=https://learn.microsoft.com/en-us/windows/win32/api/"
+  )
+  set(DOXYGEN_ENABLE_PREPROCESSING YES)
+  set(DOXYGEN_MACRO_EXPANSION YES)
+  set(DOXYGEN_EXPAND_ONLY_PREDEF YES)
+  set(DOXYGEN_PREDEFINED
+      "IFACEMETHODIMP=HRESULT"
+      "IFACEMETHODIMP_(x)=x"
+      "CALLBACK="
+      "NS_ASSUME_NONNULL_BEGIN="
+      "NS_ASSUME_NONNULL_END="
+      "CF_RETURNS_RETAINED="
+      "_Nullable="
+      "NS_ENUM(type,name)=enum name : type")
   set(DOXYGEN_EXCLUDE_PATTERNS "*/node_modules/*" "*/build*/*" "*/pvrtc.h")
   # Headers sit beside their implementations under src, and only headers are documented.
   set(DOXYGEN_FILE_PATTERNS "*.h")
