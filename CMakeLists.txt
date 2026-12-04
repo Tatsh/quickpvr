@@ -69,6 +69,7 @@ if(BUILD_DOCS OR BUILD_DOCS_ONLY)
       "${CMAKE_SOURCE_DIR}/docs/kiogui.tags=https://api.kde.org/"
       "${CMAKE_SOURCE_DIR}/docs/qtcore.tags=https://doc.qt.io/qt-6/"
       "${CMAKE_SOURCE_DIR}/docs/qtgui.tags=https://doc.qt.io/qt-6/"
+      "${CMAKE_SOURCE_DIR}/docs/qt-typedefs.tags=https://doc.qt.io/qt-6/"
       "${CMAKE_SOURCE_DIR}/docs/cppreference.tags=https://en.cppreference.com/w/"
       "${CMAKE_SOURCE_DIR}/docs/cppreference-c.tags=https://en.cppreference.com/w/"
       "${CMAKE_SOURCE_DIR}/docs/cppreference-cpp23.tags=https://en.cppreference.com/w/"
@@ -92,6 +93,11 @@ if(BUILD_DOCS OR BUILD_DOCS_ONLY)
   set(DOXYGEN_FILE_PATTERNS "*.h")
   find_package(Doxygen REQUIRED)
   doxygen_add_docs(docs README.md src ALL)
+  add_custom_command(
+    TARGET docs
+    POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" "-DHTML_DIR=${DOXYGEN_HTML_OUTPUT}" -P
+            "${CMAKE_SOURCE_DIR}/cmake/FixInheritedSectionIds.cmake")
   if(INSTALL_DOCS)
     include(GNUInstallDirs)
     install(

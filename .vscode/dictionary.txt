@@ -50,6 +50,7 @@ debuglink
 dentitlements
 destdir
 dfetchcontent
+dhtml
 didentity
 dllmain
 docstrings
