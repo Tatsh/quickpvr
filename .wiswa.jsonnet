@@ -91,12 +91,12 @@
   },
   pre_commit_config+: {
     exclude: '^src/(macos/qlgenerator/main\\.c|pvr/pvrtc\\.cpp)$',
-    // The tag file of cppreference is an upstream file larger than the default limit.
+    // The tag files of cppreference and Qt are upstream files larger than the default limit.
     repos: [
       repo + (if std.objectHas(repo, 'hooks') then {
                 hooks: [
                   if hook.id == 'check-added-large-files' then
-                    hook { exclude: '^docs/cppreference\\.tags$|' + hook.exclude }
+                    hook { exclude: '^docs/(cppreference|qtcore|qtgui)\\.tags$|' + hook.exclude }
                   else hook
                   for hook in repo.hooks
                 ],

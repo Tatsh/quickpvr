@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<tagfile>
+  <compound kind="file">
+    <name>expected</name>
+    <filename>cpp/header/expected</filename>
+    <namespace>std</namespace>
+  </compound>
+  <compound kind="namespace">
+    <name>std</name>
+    <filename></filename>
+    <class kind="class">std::expected</class>
+    <class kind="class">std::unexpected</class>
+    <member kind="function">
+      <type>T</type>
+      <name>has_single_bit</name>
+      <anchorfile>cpp/numeric/has_single_bit</anchorfile>
+      <anchor></anchor>
+      <arglist>(T... args)</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>std::expected</name>
+    <filename>cpp/utility/expected</filename>
+  </compound>
+  <compound kind="class">
+    <name>std::unexpected</name>
+    <filename>cpp/utility/expected/unexpected</filename>
+  </compound>
+</tagfile>

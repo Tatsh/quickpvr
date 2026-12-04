@@ -14,7 +14,7 @@ default_install_hook_types:
 exclude: "^src/(macos/qlgenerator/main\\.c|pvr/pvrtc\\.cpp)$"
 repos:
   - hooks:
-      - exclude: "^docs/cppreference\\.tags$|yarn-\\d+.*\\.cjs$"
+      - exclude: "^docs/(cppreference|qtcore|qtgui)\\.tags$|yarn-\\d+.*\\.cjs$"
         id: 'check-added-large-files'
       - id: 'check-ast'
       - id: 'check-builtin-literals'

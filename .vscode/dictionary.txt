@@ -200,6 +200,8 @@ qobject
 qpvr
 qsizetype
 qstringbuilder
+qtcore
+qtgui
 qtpaths
 qtplugindir
 qtpvr

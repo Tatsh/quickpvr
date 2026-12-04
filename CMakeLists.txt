@@ -61,14 +61,17 @@ if(BUILD_DOCS OR BUILD_DOCS_ONLY)
   set(DOXYGEN_USE_MDFILE_AS_MAINPAGE "${CMAKE_SOURCE_DIR}/README.md")
   set(DOXYGEN_GENERATE_TAGFILE "${CMAKE_BINARY_DIR}/html/${CMAKE_PROJECT_NAME}.tags")
   # The C and C++ libraries link to cppreference.com, the Win32 and Windows Shell APIs to
-  # learn.microsoft.com, the Apple frameworks to developer.apple.com, and KIO and KFileMetaData to
-  # api.kde.org. The tag files are checked in under docs/.
+  # learn.microsoft.com, the Apple frameworks to developer.apple.com, KIO and KFileMetaData to
+  # api.kde.org, and Qt to doc.qt.io. The tag files are checked in under docs/.
   set(DOXYGEN_TAGFILES
       "${CMAKE_SOURCE_DIR}/docs/apple.tags=https://developer.apple.com/documentation/"
       "${CMAKE_SOURCE_DIR}/docs/kfilemetadata.tags=https://api.kde.org/"
       "${CMAKE_SOURCE_DIR}/docs/kiogui.tags=https://api.kde.org/"
+      "${CMAKE_SOURCE_DIR}/docs/qtcore.tags=https://doc.qt.io/qt-6/"
+      "${CMAKE_SOURCE_DIR}/docs/qtgui.tags=https://doc.qt.io/qt-6/"
       "${CMAKE_SOURCE_DIR}/docs/cppreference.tags=https://en.cppreference.com/w/"
       "${CMAKE_SOURCE_DIR}/docs/cppreference-c.tags=https://en.cppreference.com/w/"
+      "${CMAKE_SOURCE_DIR}/docs/cppreference-cpp23.tags=https://en.cppreference.com/w/"
       "${CMAKE_SOURCE_DIR}/docs/win32.tags=https://learn.microsoft.com/en-us/windows/win32/api/"
       "${CMAKE_SOURCE_DIR}/docs/windows-shell.tags=https://learn.microsoft.com/en-us/windows/win32/api/"
   )
