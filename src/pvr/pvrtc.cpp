@@ -87,8 +87,8 @@ int util_number_is_power_2(unsigned input) {
 }
 
 /// Given a block, extract the colour information and convert to 5554 formats
-static void Unpack5554Colour(const AMTC_BLOCK_STRUCT *pBlock,
-                             int ABColours[2][4]) {
+static void Unpack5554Color(const AMTC_BLOCK_STRUCT *pBlock,
+                             int ABColors[2][4]) {
     uint32_t RawBits[2];
 
     int i;
@@ -111,47 +111,47 @@ static void Unpack5554Colour(const AMTC_BLOCK_STRUCT *pBlock,
             /*
             // Extract R and G (both 5 bit)
             */
-            ABColours[i][0] = (RawBits[i] >> 10) & 0x1F;
-            ABColours[i][1] = (RawBits[i] >> 5) & 0x1F;
+            ABColors[i][0] = (RawBits[i] >> 10) & 0x1F;
+            ABColors[i][1] = (RawBits[i] >> 5) & 0x1F;
 
             /*
             // The precision of Blue depends on  A or B. If A then we need to
             // replicate the top bit to get 5 bits in total
             */
-            ABColours[i][2] = RawBits[i] & 0x1F;
+            ABColors[i][2] = RawBits[i] & 0x1F;
             if (i == 0) {
-                ABColours[0][2] |= ABColours[0][2] >> 4;
+                ABColors[0][2] |= ABColors[0][2] >> 4;
             }
 
             /*
             // set 4bit alpha fully on...
             */
-            ABColours[i][3] = 0xF;
+            ABColors[i][3] = 0xF;
         } else {
             // Else if colour has variable translucency
             // Extract R and G (both 4 bit).
             // (Leave a space on the end for the replication of bits
-            ABColours[i][0] = (RawBits[i] >> (8 - 1)) & 0x1E;
-            ABColours[i][1] = (RawBits[i] >> (4 - 1)) & 0x1E;
+            ABColors[i][0] = (RawBits[i] >> (8 - 1)) & 0x1E;
+            ABColors[i][1] = (RawBits[i] >> (4 - 1)) & 0x1E;
 
             // replicate bits to truly expand to 5 bits
-            ABColours[i][0] |= ABColours[i][0] >> 4;
-            ABColours[i][1] |= ABColours[i][1] >> 4;
+            ABColors[i][0] |= ABColors[i][0] >> 4;
+            ABColors[i][1] |= ABColors[i][1] >> 4;
 
             // grab the 3(+padding) or 4 bits of blue and add an extra padding
             // bit
-            ABColours[i][2] = (int)((RawBits[i] & 0xF) << 1);
+            ABColors[i][2] = (int)((RawBits[i] & 0xF) << 1);
 
             // expand from 3 to 5 bits if this is from colour A, or 4 to 5 bits
             // if from colour B
             if (i == 0) {
-                ABColours[0][2] |= ABColours[0][2] >> 3;
+                ABColors[0][2] |= ABColors[0][2] >> 3;
             } else {
-                ABColours[0][2] |= ABColours[0][2] >> 4;
+                ABColors[0][2] |= ABColors[0][2] >> 4;
             }
 
             // Set the alpha bits to be 3 + a zero on the end
-            ABColours[i][3] = (RawBits[i] >> 11) & 0xE;
+            ABColors[i][3] = (RawBits[i] >> 11) & 0xE;
         } // end if variable alpha
     }
 }
@@ -227,10 +227,10 @@ static void UnpackModulations(const AMTC_BLOCK_STRUCT *pBlock,
  * 5554 format. This means that some "preparation" of the values will be
  * necessary.
  */
-static void InterpolateColours(const int ColourP[4],
-                               const int ColourQ[4],
-                               const int ColourR[4],
-                               const int ColourS[4],
+static void InterpolateColors(const int ColorP[4],
+                               const int ColorQ[4],
+                               const int ColorR[4],
+                               const int ColorS[4],
                                const int Do2bitMode,
                                const int x,
                                const int y,
@@ -245,10 +245,10 @@ static void InterpolateColours(const int ColourP[4],
 
     // Copy the colours
     for (k = 0; k < 4; k++) {
-        P[k] = ColourP[k];
-        Q[k] = ColourQ[k];
-        R[k] = ColourR[k];
-        S[k] = ColourS[k];
+        P[k] = ColorP[k];
+        Q[k] = ColorQ[k];
+        R[k] = ColorR[k];
+        S[k] = ColorS[k];
     }
 
     // put the x and y values into the right range
@@ -487,7 +487,7 @@ extern void Decompress(AMTC_BLOCK_STRUCT *pCompressedData,
     // Low precision colours extracted from the blocks
     struct {
         int Reps[2][4];
-    } Colours5554[2][2];
+    } Colors5554[2][2];
 
     // Interpolated A and B colours for the pixel
     int ASig[4], BSig[4];
@@ -554,8 +554,8 @@ extern void Decompress(AMTC_BLOCK_STRUCT *pCompressedData,
                 for (i = 0; i < 2; i++) {
                     StartX = 0;
                     for (j = 0; j < 2; j++) {
-                        Unpack5554Colour(pBlocks[i][j],
-                                         Colours5554[i][j].Reps);
+                        Unpack5554Color(pBlocks[i][j],
+                                         Colors5554[i][j].Reps);
                         UnpackModulations(pBlocks[i][j],
                                           Do2bitMode,
                                           ModulationVals,
@@ -576,19 +576,19 @@ extern void Decompress(AMTC_BLOCK_STRUCT *pCompressedData,
 
             // decompress the pixel.  First compute the interpolated A and B
             // signals
-            InterpolateColours(Colours5554[0][0].Reps[0],
-                               Colours5554[0][1].Reps[0],
-                               Colours5554[1][0].Reps[0],
-                               Colours5554[1][1].Reps[0],
+            InterpolateColors(Colors5554[0][0].Reps[0],
+                               Colors5554[0][1].Reps[0],
+                               Colors5554[1][0].Reps[0],
+                               Colors5554[1][1].Reps[0],
                                Do2bitMode,
                                x,
                                y,
                                ASig);
 
-            InterpolateColours(Colours5554[0][0].Reps[1],
-                               Colours5554[0][1].Reps[1],
-                               Colours5554[1][0].Reps[1],
-                               Colours5554[1][1].Reps[1],
+            InterpolateColors(Colors5554[0][0].Reps[1],
+                               Colors5554[0][1].Reps[1],
+                               Colors5554[1][0].Reps[1],
+                               Colors5554[1][1].Reps[1],
                                Do2bitMode,
                                x,
                                y,
