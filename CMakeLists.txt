@@ -118,6 +118,8 @@ if(NOT BUILD_DOCS_ONLY)
   # Every target uses the header-only library, so no shared library is added to the bundles.
   include(FetchContent)
   set(FMT_INSTALL OFF)
+  # The C++ module of fmt is not used, and GCC 15.2 fails to compile it.
+  set(FMT_MODULE OFF)
   FetchContent_Declare(
     fmt
     URL https://github.com/fmtlib/fmt/archive/refs/tags/12.2.1.tar.gz
@@ -125,6 +127,11 @@ if(NOT BUILD_DOCS_ONLY)
     SYSTEM
     FIND_PACKAGE_ARGS CONFIG)
   FetchContent_MakeAvailable(fmt)
+  # A downloaded fmt builds only what the project links, which for the header-only library is
+  # nothing.
+  if(fmt_SOURCE_DIR)
+    set_property(DIRECTORY "${fmt_SOURCE_DIR}" PROPERTY EXCLUDE_FROM_ALL ON)
+  endif()
   add_subdirectory(src)
   if(BUILD_TESTING)
     add_subdirectory(tests)
