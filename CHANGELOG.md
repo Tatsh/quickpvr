@@ -12,9 +12,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - PVR v3 support for ETC1, ETC2 (RGB, RGBA, and punch-through alpha), EAC R11 and RG11 (unsigned
-  and signed), BC6H (unsigned and signed), BC7, and PVRTC-II at 2 and 4 bpp.
-  - BC6H half-float values are clamped to [0, 1]. EAC RG11 textures are shown as normal maps, like
-    BC5.
+  and signed), BC6H (unsigned and signed), BC7, PVRTC-II at 2 and 4 bpp, and ASTC (LDR and HDR) in
+  every 2D block size.
+  - BC6H and HDR ASTC values are clamped to [0, 1]. EAC RG11 textures are shown as normal maps,
+    like BC5.
+  - Illegal ASTC blocks are shown in magenta, the error colour of the format.
   - PVRTC-II has no public specification. Its decoder follows the PVRTC chapter of the Khronos Data
     Format Specification.
 - PVR v2 support for ETC1.
@@ -22,7 +24,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - PVR v3 format names for identifiers 26 and later. Identifier 26 is EAC RG11, and 27 to 40 are
-  ASTC formats. ASTC is not decoded.
+  the 2D ASTC block sizes.
 
 ## [0.0.1] - 2026-12-03
 

@@ -255,12 +255,15 @@ thumbnailer
 thumbnailers
 thumbnailing
 thumbnailprovider
+trit
+trits
 udvare
 udzo
 undraft
 undrafted
 uninit
 unquantise
+unquantised
 unquantises
 unquantize
 usermod

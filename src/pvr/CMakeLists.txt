@@ -1,5 +1,6 @@
 add_library(
   pvr STATIC
+  astc.cpp
   blocks.cpp
   bptc.cpp
   common.cpp

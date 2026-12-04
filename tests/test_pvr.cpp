@@ -204,6 +204,8 @@ constexpr std::uint64_t kEtc2Rgba = 23;
 constexpr std::uint64_t kEtc2RgbA1 = 24;
 constexpr std::uint64_t kEacR11 = 25;
 constexpr std::uint64_t kEacRg11 = 26;
+constexpr std::uint64_t kAstc4x4 = 27;
+constexpr std::uint64_t kAstc12x12 = 40;
 constexpr std::uint32_t kSignedByteNormalized = 1;
 constexpr std::uint32_t kSignedFloat = 12;
 
@@ -444,13 +446,13 @@ TEST(version3Bc3) {
 }
 
 TEST(version3UnsupportedFormat) {
-    constexpr std::uint64_t kAstc4x4 = 27;
-    auto data = version3Header(kAstc4x4, 4, 4);
-    data.resize(data.size() + 16);
+    constexpr std::uint64_t kOneBitPerPixel = 18;
+    auto data = version3Header(kOneBitPerPixel, 8, 8);
+    data.resize(data.size() + 8);
     const auto result = Pvr::decode(data);
     CHECK(!result);
     CHECK(result.error().code == Pvr::ErrorCode::Unsupported);
-    CHECK(result.error().message.find("ASTC 4x4") != std::string::npos);
+    CHECK(result.error().message.find("1bpp") != std::string::npos);
 }
 
 // ETC1, ETC2, and EAC.
@@ -760,6 +762,76 @@ TEST(version3Bc7Modes) {
     REQUIRE_VALUE(result, Pvr::decode(reserved));
     CHECK(result->images[0].format == "BC7");
     CHECK_PIXEL(result->images[0], 1, 1, {0, 0, 0, 0});
+}
+
+// ASTC.
+
+// A 4x4 block with a 4x4 grid of 2-bit weights (block mode 0x42), one partition, and endpoint mode
+// @p endpointMode. The 8-bit colour values start at bit 17. Texel (1, 0) has weight 3 (64), texel
+// (2, 0) weight 1 (21), and the others weight 0. Weights are stored from bit 127 down.
+Bytes astcBlock(unsigned endpointMode, std::initializer_list<std::uint32_t> values) {
+    Bytes block(16);
+    setBits(block, 0, 11, 0x42);
+    setBits(block, 13, 4, endpointMode);
+    unsigned position = 17;
+    for (const auto value : values) {
+        setBits(block, position, 8, value);
+        position += 8;
+    }
+    setBits(block, 124, 2, 3);
+    setBits(block, 123, 1, 1);
+    return block;
+}
+
+TEST(version3AstcLdr) {
+    // Endpoint mode 8 (RGB, direct) from (10, 20, 30) to (200, 150, 100). Each channel is
+    // interpolated as a UNORM16 value, of which the top 8 bits are kept.
+    const auto block = astcBlock(8, {10, 200, 20, 150, 30, 100});
+    auto data = version3Header(kAstc4x4, 4, 4);
+    data.insert(data.end(), block.begin(), block.end());
+    REQUIRE_VALUE(result, Pvr::decode(data));
+    CHECK(result->images[0].format == "ASTC 4x4");
+    CHECK_EQ(result->images[0].bitsPerPixel, 8U);
+    CHECK_PIXEL(result->images[0], 0, 0, {10, 20, 30, 255});
+    CHECK_PIXEL(result->images[0], 1, 0, {200, 150, 100, 255});
+    CHECK_PIXEL(result->images[0], 2, 0, {72, 62, 53, 255});
+}
+
+TEST(version3AstcHdr) {
+    // Endpoint mode 2 (HDR luminance) with values 0x70 and 0x74, which become 0x700 and 0x740.
+    // These convert to the half floats 0x3800 (0.5) and 0x39C0 (0.71875).
+    const auto block = astcBlock(2, {0x70, 0x74});
+    auto data = version3Header(kAstc4x4, 4, 4);
+    data.insert(data.end(), block.begin(), block.end());
+    REQUIRE_VALUE(result, Pvr::decode(data));
+    CHECK_PIXEL(result->images[0], 0, 0, {128, 128, 128, 255});
+    CHECK_PIXEL(result->images[0], 1, 0, {183, 183, 183, 255});
+}
+
+TEST(version3AstcVoidExtentAndErrors) {
+    // A void-extent block with LDR UNORM16 colour (0x8000, 0, 0xFFFF, 0xFFFF) and no extent.
+    Bytes voidExtent(16);
+    setBits(voidExtent, 0, 12, 0xDFC);
+    for (unsigned i = 0; i < 4; ++i) {
+        setBits(voidExtent, 12 + 13 * i, 13, 0x1FFF);
+    }
+    setBits(voidExtent, 64, 16, 0x8000);
+    setBits(voidExtent, 96, 16, 0xFFFF);
+    setBits(voidExtent, 112, 16, 0xFFFF);
+    // A block of zeros has a reserved block mode, and decodes to opaque magenta.
+    const Bytes reserved(16);
+    auto data = version3Header(kAstc4x4, 8, 4);
+    data.insert(data.end(), voidExtent.begin(), voidExtent.end());
+    data.insert(data.end(), reserved.begin(), reserved.end());
+    REQUIRE_VALUE(result, Pvr::decode(data));
+    CHECK_PIXEL(result->images[0], 3, 3, {128, 0, 255, 255});
+    CHECK_PIXEL(result->images[0], 4, 0, {255, 0, 255, 255});
+
+    auto truncated = version3Header(kAstc12x12, 13, 13);
+    truncated.resize(truncated.size() + 16 * 3);
+    const auto failure = Pvr::decode(truncated);
+    CHECK(!failure);
+    CHECK(failure.error().code == Pvr::ErrorCode::Truncated);
 }
 
 // PVRTC-II.

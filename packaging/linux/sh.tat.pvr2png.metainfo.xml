@@ -12,8 +12,8 @@
     </p>
     <p>
       It decodes uncompressed textures, PVRTC and PVRTC-II, DXT1 to DXT5, BC1 to BC7, ETC1, ETC2,
-      EAC, YUV, twiddled and VQ Dreamcast textures, and palettised Dreamcast textures with their
-      palettes.
+      EAC, ASTC, YUV, twiddled and VQ Dreamcast textures, and palettised Dreamcast textures with
+      their palettes.
     </p>
   </description>
   <developer id="sh.tat">

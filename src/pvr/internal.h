@@ -328,6 +328,19 @@ std::expected<void, Error> decodePvrtc(Bytes data, bool twoBitsPerPixel, Image &
 std::expected<void, Error> decodePvrtc2(Bytes data, bool twoBitsPerPixel, Image &image);
 
 /**
+ * Decode 2D ASTC data. LDR channels keep the top 8 bits of the interpolated value, HDR channels
+ * are clamped to [0, 1], and illegal blocks decode to opaque magenta.
+ *
+ * @param data The 16-byte blocks in raster order.
+ * @param blockWidth Width of the block footprint, from 4 to 12.
+ * @param blockHeight Height of the block footprint, from 4 to 12.
+ * @param image The image to fill. It must already be sized.
+ * @return Nothing, or an `ErrorCode::Truncated` error.
+ */
+std::expected<void, Error>
+decodeAstc(Bytes data, unsigned blockWidth, unsigned blockHeight, Image &image);
+
+/**
  * Whether data has a PowerVR legacy header.
  *
  * @param data The file contents.

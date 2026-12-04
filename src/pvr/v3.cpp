@@ -403,6 +403,32 @@ std::uint32_t compressedBitsPerPixel(CompressedFormat format) {
     return 0;
 }
 
+// Identifiers 27 to 40 are the 2D ASTC block footprints in this order.
+constexpr std::uint32_t kFirstAstcFormat = 27;
+constexpr std::array<std::array<unsigned, 2>, 14> kAstcFootprints = {{
+    {4, 4},
+    {5, 4},
+    {5, 5},
+    {6, 5},
+    {6, 6},
+    {8, 5},
+    {8, 6},
+    {8, 8},
+    {10, 5},
+    {10, 6},
+    {10, 8},
+    {10, 10},
+    {12, 10},
+    {12, 12},
+}};
+
+std::optional<std::array<unsigned, 2>> astcFootprint(std::uint32_t id) {
+    if (id < kFirstAstcFormat || id - kFirstAstcFormat >= kAstcFootprints.size()) {
+        return std::nullopt;
+    }
+    return kAstcFootprints[id - kFirstAstcFormat];
+}
+
 struct Orientation {
     bool flipX{};
     bool flipY{};
@@ -491,21 +517,36 @@ std::expected<DecodeResult, Error> decodeVersion3(Bytes data, const Options &opt
             (isSigned(channelType) || channelType == ChannelType::SignedFloat)) {
             name += " signed";
         }
-        if (!isDecodable(id)) {
-            return fail(ErrorCode::Unsupported,
-                        "Unsupported PVR v3 compressed format " + name + ".");
-        }
-        image = makeImage(width, height, name, options);
-        if (!image) {
-            return std::unexpected(image.error());
-        }
-        const auto format = static_cast<CompressedFormat>(id);
-        image->bitsPerPixel = compressedBitsPerPixel(format);
-        if (const auto decoded = decodeCompressed(body, format, channelType, *image); !decoded) {
-            return std::unexpected(decoded.error());
-        }
-        if (format == CompressedFormat::Dxt2 || format == CompressedFormat::Dxt4) {
-            unpremultiply(*image);
+        if (const auto footprint = astcFootprint(id)) {
+            image = makeImage(width, height, name, options);
+            if (!image) {
+                return std::unexpected(image.error());
+            }
+            // Every block is 128 bits. The rate is rounded to a whole number of bits per pixel.
+            const auto texels = (*footprint)[0] * (*footprint)[1];
+            image->bitsPerPixel = (128 + texels / 2) / texels;
+            if (const auto decoded = decodeAstc(body, (*footprint)[0], (*footprint)[1], *image);
+                !decoded) {
+                return std::unexpected(decoded.error());
+            }
+        } else {
+            if (!isDecodable(id)) {
+                return fail(ErrorCode::Unsupported,
+                            "Unsupported PVR v3 compressed format " + name + ".");
+            }
+            image = makeImage(width, height, name, options);
+            if (!image) {
+                return std::unexpected(image.error());
+            }
+            const auto format = static_cast<CompressedFormat>(id);
+            image->bitsPerPixel = compressedBitsPerPixel(format);
+            if (const auto decoded = decodeCompressed(body, format, channelType, *image);
+                !decoded) {
+                return std::unexpected(decoded.error());
+            }
+            if (format == CompressedFormat::Dxt2 || format == CompressedFormat::Dxt4) {
+                unpremultiply(*image);
+            }
         }
     } else {
         const auto format = parseUncompressed(pixelFormat);
