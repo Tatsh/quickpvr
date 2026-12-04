@@ -9,8 +9,9 @@ base: 'core24'
 confinement: 'strict'
 description: |
   pvr2png converts PowerVR (PVR v1, v2, and v3), Apple PVRTC, and Sega Dreamcast textures and
-  texture packs to PNG files. It decodes uncompressed textures, PVRTC, DXT1 to DXT5, BC1 to BC5,
-  YUV, twiddled and VQ Dreamcast textures, and palettised Dreamcast textures with their palettes.
+  texture packs to PNG files. It decodes uncompressed textures, PVRTC and PVRTC-II, DXT1 to DXT5,
+  BC1 to BC7, ETC1, ETC2, EAC, YUV, twiddled and VQ Dreamcast textures, and palettised Dreamcast
+  textures with their palettes.
 grade: 'stable'
 icon: 'packaging/linux/sh.tat.pvr2png.svg'
 license: 'BSD-3-Clause'

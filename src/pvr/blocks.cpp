@@ -11,7 +11,6 @@ namespace Pvr::Detail {
 namespace {
 
 constexpr unsigned kBlockSide = 4;
-constexpr unsigned kTexelsPerBlock = kBlockSide * kBlockSide;
 constexpr unsigned kChannelCount = 4;
 constexpr unsigned kAlphaChannel = 3;
 constexpr std::uint8_t kOpaque = 255;
@@ -29,9 +28,6 @@ constexpr unsigned kPvrtcBlockHeight = 4;
 constexpr std::size_t kPvrtcMinimumBlocks = 2;
 constexpr std::size_t kPvrtcBlockSize = 8;
 constexpr double kSignedUnitScale = 127.5;
-
-// A decoded 4x4 block of 16 RGBA texels in row-major order.
-using TexelBlock = std::array<std::uint8_t, kTexelsPerBlock * kChannelCount>;
 
 Color from565(std::uint16_t value) {
     return {expandBits((value >> (kGreen565Bits + kBlue565Bits)) & 0x1F, kRed565Bits),
@@ -97,6 +93,18 @@ void decodeChannelBlock(Bytes block, unsigned channel, TexelBlock &out) {
     }
 }
 
+// Reconstruct Z from X in red and Y in green so tangent-space normal maps look like normal maps.
+void reconstructNormalZ(TexelBlock &out) {
+    for (unsigned i = 0; i < kTexelsPerBlock; ++i) {
+        const double x = out[i * kChannelCount] / kSignedUnitScale - 1;
+        const double y = out[i * kChannelCount + 1] / kSignedUnitScale - 1;
+        const double z = std::sqrt(std::max(0.0, 1 - x * x - y * y));
+        out[i * kChannelCount + 2] =
+            static_cast<std::uint8_t>(std::lround((z + 1) * kSignedUnitScale));
+        out[i * kChannelCount + kAlphaChannel] = kOpaque;
+    }
+}
+
 void decodeBlock(Bytes block, BlockFormat format, TexelBlock &out) {
     switch (format) {
     case BlockFormat::Bc1:
@@ -131,15 +139,26 @@ void decodeBlock(Bytes block, BlockFormat format, TexelBlock &out) {
     case BlockFormat::Bc5:
         decodeChannelBlock(block, 0, out);
         decodeChannelBlock(block.subspan(kHalfBlockSize), 1, out);
-        for (unsigned i = 0; i < kTexelsPerBlock; ++i) {
-            // Reconstruct Z so tangent-space normal maps look like normal maps.
-            const double x = out[i * kChannelCount] / kSignedUnitScale - 1;
-            const double y = out[i * kChannelCount + 1] / kSignedUnitScale - 1;
-            const double z = std::sqrt(std::max(0.0, 1 - x * x - y * y));
-            out[i * kChannelCount + 2] =
-                static_cast<std::uint8_t>(std::lround((z + 1) * kSignedUnitScale));
-            out[i * kChannelCount + kAlphaChannel] = kOpaque;
-        }
+        reconstructNormalZ(out);
+        break;
+    case BlockFormat::Bc6hUnsigned:
+    case BlockFormat::Bc6hSigned:
+        decodeBc6hBlock(block, format == BlockFormat::Bc6hSigned, out);
+        break;
+    case BlockFormat::Bc7:
+        decodeBc7Block(block, out);
+        break;
+    case BlockFormat::Etc2Rgb:
+    case BlockFormat::Etc2RgbA1:
+    case BlockFormat::Etc2Rgba:
+    case BlockFormat::EacR11:
+    case BlockFormat::EacR11Signed:
+        decodeEtcBlock(block, format, out);
+        break;
+    case BlockFormat::EacRg11:
+    case BlockFormat::EacRg11Signed:
+        decodeEtcBlock(block, format, out);
+        reconstructNormalZ(out);
         break;
     }
 }
@@ -149,10 +168,20 @@ std::size_t blockSize(BlockFormat format) {
     case BlockFormat::Bc1:
     case BlockFormat::Bc1Alpha:
     case BlockFormat::Bc4:
+    case BlockFormat::Etc2Rgb:
+    case BlockFormat::Etc2RgbA1:
+    case BlockFormat::EacR11:
+    case BlockFormat::EacR11Signed:
         return kHalfBlockSize;
     case BlockFormat::Bc2:
     case BlockFormat::Bc3:
     case BlockFormat::Bc5:
+    case BlockFormat::Bc6hUnsigned:
+    case BlockFormat::Bc6hSigned:
+    case BlockFormat::Bc7:
+    case BlockFormat::Etc2Rgba:
+    case BlockFormat::EacRg11:
+    case BlockFormat::EacRg11Signed:
         return kFullBlockSize;
     }
     return kFullBlockSize;

@@ -11,14 +11,17 @@ archs
 argb
 argparse
 assocchanged
+astc
 asuser
 autobrief
 automoc
 autoresizing
 baloo
+basisu
 bgra
 bindir
 bndl
+bptc
 brighterday
 bsky
 bugtracker
@@ -26,6 +29,7 @@ buildsystems
 bytearray
 cfurl
 cfuuid
+checkerboard
 choco
 classfactory
 clipchildren
@@ -46,6 +50,7 @@ datarootdir
 dbuild
 dbundle
 dcmake
+ddecoder
 debuglink
 dentitlements
 destdir
@@ -106,6 +111,7 @@ jsonschema
 kcoreaddons
 kdec
 kfilemetadata
+khronos
 kiogui
 lastexitcode
 ldai
@@ -254,6 +260,9 @@ udzo
 undraft
 undrafted
 uninit
+unquantise
+unquantises
+unquantize
 usermod
 uyvy
 valuename

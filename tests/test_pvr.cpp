@@ -194,6 +194,39 @@ Bytes version3Header(std::uint64_t pixelFormat,
     return out;
 }
 
+// PVR v3 compressed format identifiers and channel types.
+constexpr std::uint64_t kPvrtc2FourBit = 5;
+constexpr std::uint64_t kEtc1 = 6;
+constexpr std::uint64_t kBc6h = 14;
+constexpr std::uint64_t kBc7 = 15;
+constexpr std::uint64_t kEtc2Rgb = 22;
+constexpr std::uint64_t kEtc2Rgba = 23;
+constexpr std::uint64_t kEtc2RgbA1 = 24;
+constexpr std::uint64_t kEacR11 = 25;
+constexpr std::uint64_t kEacRg11 = 26;
+constexpr std::uint32_t kSignedByteNormalized = 1;
+constexpr std::uint32_t kSignedFloat = 12;
+
+Bytes withChannelType(Bytes header, std::uint32_t channelType) {
+    constexpr std::size_t kChannelTypeOffset = 20;
+    for (std::size_t i = 0; i < 4; ++i) {
+        header[kChannelTypeOffset + i] = static_cast<std::uint8_t>(channelType >> (8 * i));
+    }
+    return header;
+}
+
+// Set @p count bits of @p block from bit @p position up, least significant bit first.
+void setBits(Bytes &block, unsigned position, unsigned count, std::uint32_t value) {
+    for (unsigned i = 0; i < count; ++i, ++position) {
+        const auto mask = static_cast<std::uint8_t>(1U << (position % 8));
+        if (((value >> i) & 1) != 0) {
+            block[position / 8] |= mask;
+        } else {
+            block[position / 8] &= static_cast<std::uint8_t>(~mask);
+        }
+    }
+}
+
 std::uint64_t version3Format(std::string_view channels, std::initializer_list<unsigned> bits) {
     std::uint64_t format = 0;
     for (std::size_t i = 0; i < channels.size(); ++i) {
@@ -411,12 +444,342 @@ TEST(version3Bc3) {
 }
 
 TEST(version3UnsupportedFormat) {
-    constexpr std::uint64_t kEtc1 = 6;
-    auto data = version3Header(kEtc1, 4, 4);
-    data.resize(data.size() + 8);
+    constexpr std::uint64_t kAstc4x4 = 27;
+    auto data = version3Header(kAstc4x4, 4, 4);
+    data.resize(data.size() + 16);
     const auto result = Pvr::decode(data);
     CHECK(!result);
     CHECK(result.error().code == Pvr::ErrorCode::Unsupported);
+    CHECK(result.error().message.find("ASTC 4x4") != std::string::npos);
+}
+
+// ETC1, ETC2, and EAC.
+
+TEST(version3Etc1Individual) {
+    // Individual mode: subblock 0 (x < 2) is red and subblock 1 is green. Every index selects the
+    // small positive modifier of table 0, +2.
+    auto data = version3Header(kEtc1, 4, 4);
+    data.insert(data.end(), {0xF0, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00});
+    REQUIRE_VALUE(result, Pvr::decode(data));
+    CHECK(result->images[0].format == "ETC1");
+    CHECK_EQ(result->images[0].bitsPerPixel, 4U);
+    CHECK_PIXEL(result->images[0], 0, 0, {255, 2, 2, 255});
+    CHECK_PIXEL(result->images[0], 2, 3, {2, 255, 2, 255});
+}
+
+TEST(legacyEtc1) {
+    auto data = legacyHeader(4, 4, 0x36, 8, 4, {0, 0, 0, 0});
+    data.insert(data.end(), {0xF0, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00});
+    REQUIRE_VALUE(result, Pvr::decode(data));
+    CHECK(result->images[0].format == "ETC1");
+    CHECK_PIXEL(result->images[0], 1, 1, {255, 2, 2, 255});
+    CHECK_PIXEL(result->images[0], 3, 1, {2, 255, 2, 255});
+}
+
+TEST(version3Etc2Modes) {
+    // One block each of the T, H, and planar modes. The expected texels match texture2ddecoder.
+    struct Sample {
+        Bytes block;
+        std::uint32_t x;
+        std::uint32_t y;
+        Pvr::Color color;
+    };
+    const Sample samples[] = {
+        {{0xF9, 0x38, 0x0B, 0x8E, 0xDB, 0x22, 0x4A, 0x6B}, 0, 0, {41, 228, 177, 255}},
+        {{0xF9, 0x38, 0x0B, 0x8E, 0xDB, 0x22, 0x4A, 0x6B}, 3, 1, {221, 51, 136, 255}},
+        {{0x83, 0xF3, 0x9E, 0xA7, 0xAD, 0xBD, 0x0D, 0x74}, 1, 3, {92, 255, 109, 255}},
+        {{0xA0, 0x95, 0xF2, 0x0F, 0x93, 0x95, 0x65, 0x0C}, 0, 0, {65, 20, 211, 255}},
+        {{0xA0, 0x95, 0xF2, 0x0F, 0x93, 0x95, 0x65, 0x0C}, 3, 1, {65, 120, 164, 255}},
+        {{0xA0, 0x95, 0xF2, 0x0F, 0x93, 0x95, 0x65, 0x0C}, 1, 3, {138, 67, 87, 255}},
+    };
+    for (const auto &sample : samples) {
+        auto data = version3Header(kEtc2Rgb, 4, 4);
+        data.insert(data.end(), sample.block.begin(), sample.block.end());
+        REQUIRE_VALUE(result, Pvr::decode(data));
+        CHECK_PIXEL(result->images[0], sample.x, sample.y, sample.color);
+    }
+}
+
+TEST(version3Etc2PunchThrough) {
+    // Differential mode with base colour 132 and the opaque bit unset. Texel (0, 0) has index 2
+    // (transparent), (1, 0) index 0 (modifier 0), (0, 1) index 1 (+8), and (0, 2) index 3 (-8).
+    auto data = version3Header(kEtc2RgbA1, 4, 4);
+    data.insert(data.end(), {0x80, 0x80, 0x80, 0x00, 0x00, 0x05, 0x00, 0x06});
+    REQUIRE_VALUE(result, Pvr::decode(data));
+    CHECK(result->images[0].format == "ETC2 RGB A1");
+    CHECK_PIXEL(result->images[0], 0, 0, {0, 0, 0, 0});
+    CHECK_PIXEL(result->images[0], 1, 0, {132, 132, 132, 255});
+    CHECK_PIXEL(result->images[0], 0, 1, {140, 140, 140, 255});
+    CHECK_PIXEL(result->images[0], 0, 2, {124, 124, 124, 255});
+}
+
+TEST(version3Etc2Rgba) {
+    // The EAC alpha block has base 200, multiplier 2, table 0, and every index 4 (+2).
+    auto data = version3Header(kEtc2Rgba, 4, 4);
+    data.insert(data.end(), {0xC8, 0x20, 0x92, 0x49, 0x24, 0x92, 0x49, 0x24});
+    data.insert(data.end(), {0xF0, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00});
+    REQUIRE_VALUE(result, Pvr::decode(data));
+    CHECK_EQ(result->images[0].bitsPerPixel, 8U);
+    CHECK_PIXEL(result->images[0], 0, 0, {255, 2, 2, 204});
+}
+
+TEST(version3EacR11) {
+    // Base 128, multiplier 1, table 0, and every index 0 (-3): 128 * 8 + 4 - 3 * 8 = 1004 of 2047.
+    auto data = version3Header(kEacR11, 4, 4);
+    data.insert(data.end(), {0x80, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00});
+    REQUIRE_VALUE(result, Pvr::decode(data));
+    CHECK(result->images[0].format == "EAC R11");
+    CHECK_PIXEL(result->images[0], 2, 2, {125, 125, 125, 255});
+
+    // Signed: base -128 (read as -127), multiplier 1, and every index 7 (+14): -904 of 1023.
+    auto signedData = withChannelType(version3Header(kEacR11, 4, 4), kSignedByteNormalized);
+    signedData.insert(signedData.end(), {0x80, 0x10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF});
+    REQUIRE_VALUE(signedResult, Pvr::decode(signedData));
+    CHECK(signedResult->images[0].format == "EAC R11 signed");
+    CHECK_PIXEL(signedResult->images[0], 2, 2, {15, 15, 15, 255});
+}
+
+TEST(version3EacRg11) {
+    // Red is 1004 of 2047 as above. Green saturates at 2047, and blue is reconstructed as Z.
+    auto data = version3Header(kEacRg11, 4, 4);
+    data.insert(data.end(), {0x80, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00});
+    data.insert(data.end(), {0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF});
+    REQUIRE_VALUE(result, Pvr::decode(data));
+    CHECK_EQ(result->images[0].bitsPerPixel, 8U);
+    CHECK_PIXEL(result->images[0], 3, 3, {125, 255, 128, 255});
+}
+
+// BC6H and BC7.
+
+TEST(version3Bc6h) {
+    // Mode 3 with endpoint 0 at 0 and endpoint 1 at 462 of 1023 in every channel. Texel (0, 0)
+    // selects endpoint 0 and texel (1, 0) endpoint 1. Endpoint 1 unquantises to half 0x3801
+    // (0.5005).
+    Bytes block(16);
+    setBits(block, 0, 5, 3);
+    for (unsigned channel = 0; channel < 3; ++channel) {
+        setBits(block, 35 + 10 * channel, 10, 462);
+    }
+    setBits(block, 68, 4, 15);
+    auto data = version3Header(kBc6h, 4, 4);
+    data.insert(data.end(), block.begin(), block.end());
+    REQUIRE_VALUE(result, Pvr::decode(data));
+    CHECK(result->images[0].format == "BC6H");
+    CHECK_PIXEL(result->images[0], 0, 0, {0, 0, 0, 255});
+    CHECK_PIXEL(result->images[0], 1, 0, {128, 128, 128, 255});
+
+    // Signed: endpoint 0 at -231 and endpoint 1 at 231. Negative values are shown as 0, and 231
+    // becomes half 0x3811 (0.5083).
+    Bytes signedBlock(16);
+    setBits(signedBlock, 0, 5, 3);
+    for (unsigned channel = 0; channel < 3; ++channel) {
+        setBits(signedBlock, 5 + 10 * channel, 10, 1024 - 231);
+        setBits(signedBlock, 35 + 10 * channel, 10, 231);
+    }
+    setBits(signedBlock, 68, 4, 15);
+    auto signedData = withChannelType(version3Header(kBc6h, 4, 4), kSignedFloat);
+    signedData.insert(signedData.end(), signedBlock.begin(), signedBlock.end());
+    REQUIRE_VALUE(signedResult, Pvr::decode(signedData));
+    CHECK(signedResult->images[0].format == "BC6H signed");
+    CHECK_PIXEL(signedResult->images[0], 0, 0, {0, 0, 0, 255});
+    CHECK_PIXEL(signedResult->images[0], 1, 0, {130, 130, 130, 255});
+
+    // Mode 19 is reserved and decodes to black.
+    Bytes reserved(16);
+    reserved[0] = 0x13;
+    auto reservedData = version3Header(kBc6h, 4, 4);
+    reservedData.insert(reservedData.end(), reserved.begin(), reserved.end());
+    REQUIRE_VALUE(reservedResult, Pvr::decode(reservedData));
+    CHECK_PIXEL(reservedResult->images[0], 2, 2, {0, 0, 0, 255});
+}
+
+TEST(version3Bc7Modes) {
+    // One block of each mode. The expected texels match texture2ddecoder.
+    struct Sample {
+        Bytes block;
+        Pvr::Color first;
+        Pvr::Color second;
+    };
+    const Sample samples[] = {
+        {{0xE7,
+          0xDE,
+          0xC7,
+          0xF3,
+          0xDF,
+          0xAE,
+          0xCC,
+          0x8F,
+          0x64,
+          0x65,
+          0x66,
+          0x64,
+          0x1A,
+          0x7B,
+          0xA2,
+          0x66},
+         {123, 255, 239, 255},
+         {191, 100, 103, 255}},
+        {{0x0E,
+          0x30,
+          0x11,
+          0xFC,
+          0x35,
+          0x70,
+          0x29,
+          0x1C,
+          0x57,
+          0x99,
+          0x0D,
+          0x1A,
+          0x00,
+          0x91,
+          0x26,
+          0x89},
+         {120, 125, 114, 255},
+         {148, 62, 124, 255}},
+        {{0x1C,
+          0xF2,
+          0x5D,
+          0x9D,
+          0x06,
+          0x12,
+          0xDF,
+          0x35,
+          0x9D,
+          0x60,
+          0x26,
+          0xA2,
+          0x40,
+          0xF4,
+          0x58,
+          0x9A},
+         {206, 33, 33, 255},
+         {113, 111, 99, 255}},
+        {{0x58,
+          0x79,
+          0x1F,
+          0x1D,
+          0xD9,
+          0x7C,
+          0xFE,
+          0xFA,
+          0x77,
+          0x7A,
+          0x7B,
+          0x4F,
+          0x15,
+          0x24,
+          0x1A,
+          0xBF},
+         {137, 231, 80, 255},
+         {189, 231, 59, 255}},
+        {{0x50,
+          0xBD,
+          0x43,
+          0x7A,
+          0xD4,
+          0xB1,
+          0x29,
+          0x84,
+          0x05,
+          0x34,
+          0xF3,
+          0xF3,
+          0x87,
+          0x5C,
+          0x25,
+          0xB0},
+         {239, 39, 57, 132},
+         {239, 75, 82, 165}},
+        {{0xA0,
+          0xEA,
+          0x06,
+          0xC2,
+          0x87,
+          0x4C,
+          0xFA,
+          0xA4,
+          0xDD,
+          0x17,
+          0xB2,
+          0xD8,
+          0x42,
+          0x84,
+          0x5D,
+          0xE8},
+         {152, 76, 146, 51},
+         {213, 91, 145, 16}},
+        {{0x40,
+          0x5B,
+          0xC5,
+          0x39,
+          0x88,
+          0x8A,
+          0xC7,
+          0x80,
+          0x54,
+          0xA2,
+          0x39,
+          0x9C,
+          0xCF,
+          0xC9,
+          0xFC,
+          0xC2},
+         {100, 136, 168, 171},
+         {69, 67, 183, 81}},
+        {{0x80,
+          0x31,
+          0xCE,
+          0x3D,
+          0xD1,
+          0x66,
+          0xBD,
+          0xCD,
+          0x3A,
+          0x33,
+          0x84,
+          0x7E,
+          0x5B,
+          0xBB,
+          0x07,
+          0xFD},
+         {199, 166, 182, 101},
+         {130, 226, 210, 194}},
+    };
+    for (const auto &sample : samples) {
+        auto data = version3Header(kBc7, 4, 4);
+        data.insert(data.end(), sample.block.begin(), sample.block.end());
+        REQUIRE_VALUE(result, Pvr::decode(data));
+        CHECK_PIXEL(result->images[0], 0, 0, sample.first);
+        CHECK_PIXEL(result->images[0], 3, 1, sample.second);
+    }
+
+    // A first byte of zero selects the reserved mode 8. The block decodes to transparent black.
+    auto reserved = version3Header(kBc7, 4, 4);
+    reserved.resize(reserved.size() + 16);
+    REQUIRE_VALUE(result, Pvr::decode(reserved));
+    CHECK(result->images[0].format == "BC7");
+    CHECK_PIXEL(result->images[0], 1, 1, {0, 0, 0, 0});
+}
+
+// PVRTC-II.
+
+TEST(version3Pvrtc2) {
+    // One opaque 4 bpp word with colour A pure red, colour B black, and every modulation value 0,
+    // which selects colour A. The single word wraps around the texture.
+    auto data = version3Header(kPvrtc2FourBit, 4, 4);
+    appendU64(data, (std::uint64_t{1} << 63) | (std::uint64_t{0x1F} << 42));
+    REQUIRE_VALUE(result, Pvr::decode(data));
+    CHECK(result->images[0].format == "PVRTC-II 4bpp");
+    CHECK_EQ(result->images[0].bitsPerPixel, 4U);
+    CHECK_PIXEL(result->images[0], 0, 0, {255, 0, 0, 255});
+    CHECK_PIXEL(result->images[0], 3, 3, {255, 0, 0, 255});
+
+    auto truncated = version3Header(kPvrtc2FourBit, 8, 8);
+    appendU64(truncated, 0);
+    const auto failure = Pvr::decode(truncated);
+    CHECK(!failure);
+    CHECK(failure.error().code == Pvr::ErrorCode::Truncated);
 }
 
 // Dreamcast.

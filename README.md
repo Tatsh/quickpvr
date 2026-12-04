@@ -48,17 +48,20 @@ without smoothing so their texels remain sharp.
 
 ## Supported formats
 
-| Container                                       | Formats                                                                                                                                                                |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PowerVR legacy (v1 and v2, `PVR!`)              | 4444, 1555, 5551, 565, 555, 888, 8888, 8332, BGRA8888, RGB332, I8, AI88, A8, AL44, PVRTC 2 and 4 bpp, and DXT1 to DXT5. Other uncompressed types use the header masks. |
-| PowerVR v3 (`PVR\x03`)                          | Any uncompressed channel layout (integer, normalised, signed, half float, and float), PVRTC 2 and 4 bpp, BC1 to BC5, UYVY, YUY2, RGBG8888, and GRGB8888.               |
-| Apple `texturetool` PVRTC without a header      | Square power-of-two textures at 2 and 4 bpp.                                                                                                                           |
-| Sega Dreamcast `PVRT`, optionally after `GBIX`  | ARGB1555, RGB565, ARGB4444, RGB555, YUV422, and bump maps in twiddled, twiddled rectangle, rectangle, stride, VQ, and small VQ layouts, with or without mipmaps.       |
-| Sega Dreamcast palettised `PVRT`                | 4 and 8 bpp indices with a `.pvp` palette.                                                                                                                             |
-| Dreamcast texture packs (for example `*_T.PVR`) | A table of `(offset, size)` pairs pointing at `PVRT` chunks, including the overstated last entry of _Incoming_ packs.                                                  |
+| Container                                       | Formats                                                                                                                                                                                                                                                        |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PowerVR legacy (v1 and v2, `PVR!`)              | 4444, 1555, 5551, 565, 555, 888, 8888, 8332, BGRA8888, RGB332, I8, AI88, A8, AL44, PVRTC 2 and 4 bpp, DXT1 to DXT5, and ETC1. Other uncompressed types use the header masks.                                                                                   |
+| PowerVR v3 (`PVR\x03`)                          | Any uncompressed channel layout (integer, normalised, signed, half float, and float), PVRTC and PVRTC-II 2 and 4 bpp, BC1 to BC7, ETC1, ETC2 (RGB, RGBA, and punch-through alpha), EAC R11 and RG11 (unsigned and signed), UYVY, YUY2, RGBG8888, and GRGB8888. |
+| Apple `texturetool` PVRTC without a header      | Square power-of-two textures at 2 and 4 bpp.                                                                                                                                                                                                                   |
+| Sega Dreamcast `PVRT`, optionally after `GBIX`  | ARGB1555, RGB565, ARGB4444, RGB555, YUV422, and bump maps in twiddled, twiddled rectangle, rectangle, stride, VQ, and small VQ layouts, with or without mipmaps.                                                                                               |
+| Sega Dreamcast palettised `PVRT`                | 4 and 8 bpp indices with a `.pvp` palette.                                                                                                                                                                                                                     |
+| Dreamcast texture packs (for example `*_T.PVR`) | A table of `(offset, size)` pairs pointing at `PVRT` chunks, including the overstated last entry of _Incoming_ packs.                                                                                                                                          |
 
 Twiddled PVR v2 data, the PVR v2 vertical-flip flag, PVR v3 orientation metadata, and premultiplied
-alpha are honoured. ETC1, ETC2, EAC, PVRTC-II, BC6H, and BC7 are not decoded.
+alpha are honoured. BC6H half-float values are clamped to [0, 1]. EAC RG11 and BC5 textures are
+shown as normal maps, with blue reconstructed from red and green. PVRTC-II has no public
+specification, and its decoder follows the PVRTC chapter of the Khronos Data Format Specification.
+ASTC is not decoded.
 
 A palettised Dreamcast texture needs its palette (`.pvp`) for colour. `pvr2png` and the legacy
 generator use a `.pvp` with the same name automatically. The sandboxed extensions can read only the

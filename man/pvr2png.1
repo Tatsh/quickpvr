@@ -65,12 +65,14 @@ Print usage and exit.
 .Bl -tag -width Ds
 .It PVR v2
 ARGB and RGBA 4444, 1555, 5551, 565, 555, 888, 8888, 8332, BGRA8888, RGB332, I8, AI88, A8, AL44,
-PVRTC 2 and 4 bpp, and DXT1 to DXT5. Twiddled data and the vertical-flip flag are honoured.
-Uncompressed types not in this list are decoded from the channel masks in the header.
+PVRTC 2 and 4 bpp, DXT1 to DXT5, and ETC1. Twiddled data and the vertical-flip flag are
+honoured. Uncompressed types not in this list are decoded from the channel masks in the header.
 .It PVR v3
 Uncompressed formats described by their channel names and bit counts (integer, normalised, signed,
-and floating-point channels), PVRTC 2 and 4 bpp, BC1 to BC5, UYVY, YUY2, RGBG8888, and GRGB8888.
-Orientation metadata and premultiplied alpha are honoured.
+and floating-point channels), PVRTC and PVRTC-II 2 and 4 bpp, BC1 to BC7, ETC1, ETC2 (RGB, RGBA,
+and punch-through alpha), EAC R11 and RG11 (unsigned and signed), UYVY, YUY2, RGBG8888, and
+GRGB8888. Orientation metadata and premultiplied alpha are honoured. BC6H half-float values are
+clamped to [0, 1], and EAC RG11 and BC5 textures are shown as normal maps.
 .It Dreamcast
 ARGB1555, RGB565, ARGB4444, RGB555, YUV422, and bump-map texels in twiddled, twiddled rectangle,
 rectangle, stride, VQ, and small VQ layouts, with or without mipmaps (the full-size level is
@@ -89,6 +91,7 @@ Show the size and format of a texture:
 .Sh SEE ALSO
 QuickPVR.app provides Finder previews and thumbnails of the same formats.
 .Sh BUGS
-Headerless PVRTC is recognised only for square power-of-two textures. ETC, PVRTC-II, BC6, and BC7
-textures are not decoded. PVR v2 files written for OpenGL are sometimes stored bottom-up without
+Headerless PVRTC is recognised only for square power-of-two textures. ASTC textures are not
+decoded. PVRTC-II has no public specification, and its decoding has not been compared with
+Imagination's tools. PVR v2 files written for OpenGL are sometimes stored bottom-up without
 the vertical-flip flag and are then shown upside down.

@@ -41,6 +41,31 @@ std::uint8_t clampToByte(double value) {
 
 } // namespace
 
+std::uint8_t halfToUnorm8(std::uint16_t half) {
+    constexpr unsigned kExponentShift = 10;
+    constexpr unsigned kExponentMask = 0x1F;
+    constexpr unsigned kMantissaMask = 0x3FF;
+    constexpr unsigned kSignBit = 0x8000;
+    constexpr unsigned kInfinityExponent = 31;
+    constexpr int kSubnormalScale = -24;
+    constexpr int kExponentBias = 25;
+    constexpr unsigned kImplicitBit = 1024;
+    if ((half & kSignBit) != 0) {
+        return 0;
+    }
+    const auto exponent = (half >> kExponentShift) & kExponentMask;
+    const auto mantissa = half & kMantissaMask;
+    double value;
+    if (exponent == 0) {
+        value = std::ldexp(mantissa, kSubnormalScale);
+    } else if (exponent == kInfinityExponent) {
+        value = mantissa != 0 ? 0 : 1;
+    } else {
+        value = std::ldexp(mantissa + kImplicitBit, static_cast<int>(exponent) - kExponentBias);
+    }
+    return static_cast<std::uint8_t>(std::lround(std::fmin(1.0, value) * kOpaque));
+}
+
 std::unexpected<Error> fail(ErrorCode code, std::string message) {
     return std::unexpected(Error{code, std::move(message)});
 }

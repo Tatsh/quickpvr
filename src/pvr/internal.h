@@ -4,6 +4,7 @@
  */
 #pragma once
 
+#include <array>
 #include <bit>
 #include <cassert>
 #include <cstddef>
@@ -237,13 +238,64 @@ std::expected<void, Error> decodeYuv422(Bytes data, bool uyvy, Image &image);
 
 /** Block-compressed formats made of 4x4 texel blocks. */
 enum class BlockFormat {
-    Bc1,      /*!< BC1 (DXT1) without punch-through alpha. */
-    Bc1Alpha, /*!< BC1 (DXT1) with punch-through alpha. */
-    Bc2,      /*!< BC2 (DXT2 and DXT3). */
-    Bc3,      /*!< BC3 (DXT4 and DXT5). */
-    Bc4,      /*!< BC4, one channel. */
-    Bc5,      /*!< BC5, two channels. */
+    Bc1,           /*!< BC1 (DXT1) without punch-through alpha. */
+    Bc1Alpha,      /*!< BC1 (DXT1) with punch-through alpha. */
+    Bc2,           /*!< BC2 (DXT2 and DXT3). */
+    Bc3,           /*!< BC3 (DXT4 and DXT5). */
+    Bc4,           /*!< BC4, one channel. */
+    Bc5,           /*!< BC5, two channels. */
+    Bc6hUnsigned,  /*!< BC6H with unsigned half-float values. */
+    Bc6hSigned,    /*!< BC6H with signed half-float values. */
+    Bc7,           /*!< BC7. */
+    Etc2Rgb,       /*!< ETC2 RGB and ETC1. */
+    Etc2RgbA1,     /*!< ETC2 RGB with punch-through alpha. */
+    Etc2Rgba,      /*!< ETC2 RGBA, with alpha in an EAC block. */
+    EacR11,        /*!< EAC R11, one unsigned channel. */
+    EacR11Signed,  /*!< EAC R11, one signed channel. */
+    EacRg11,       /*!< EAC RG11, two unsigned channels. */
+    EacRg11Signed, /*!< EAC RG11, two signed channels. */
 };
+
+/** Number of texels in a 4x4 block. */
+constexpr std::size_t kTexelsPerBlock = 16;
+
+/** A decoded 4x4 block of 16 RGBA texels in row-major order. */
+using TexelBlock = std::array<std::uint8_t, kTexelsPerBlock * 4>;
+
+/**
+ * Decode one ETC2 or EAC block.
+ *
+ * @param block The block, 8 bytes, or 16 bytes for BlockFormat::Etc2Rgba and the RG11 formats.
+ * @param format One of the ETC2 and EAC formats.
+ * @param out Receives the texels. A signed EAC channel maps -1 to 0 and 1 to 255. A red-only
+ * block repeats red in green and blue, and a red-green block sets blue to 0.
+ */
+void decodeEtcBlock(Bytes block, BlockFormat format, TexelBlock &out);
+
+/**
+ * Decode one BC6H block. Half-float values are clamped to [0, 1] and scaled to 8 bits.
+ *
+ * @param block The block, 16 bytes.
+ * @param isSigned Whether the values are signed.
+ * @param out Receives the texels, all opaque. A reserved mode decodes to black.
+ */
+void decodeBc6hBlock(Bytes block, bool isSigned, TexelBlock &out);
+
+/**
+ * Decode one BC7 block.
+ *
+ * @param block The block, 16 bytes.
+ * @param out Receives the texels. A reserved mode decodes to transparent black.
+ */
+void decodeBc7Block(Bytes block, TexelBlock &out);
+
+/**
+ * Convert a 16-bit half float to an 8-bit unsigned normalised value.
+ *
+ * @param half The bits of the half float.
+ * @return The value clamped to [0, 1] and scaled to 255. Negative values and NaN become 0.
+ */
+std::uint8_t halfToUnorm8(std::uint16_t half);
 
 /**
  * Decode an image of 4x4 blocks in row-major block order.
@@ -264,6 +316,16 @@ std::expected<void, Error> decodeBlocks(Bytes data, BlockFormat format, Image &i
  * @return Nothing, or an `ErrorCode::Unsupported` (dimensions) or `ErrorCode::Truncated` error.
  */
 std::expected<void, Error> decodePvrtc(Bytes data, bool twoBitsPerPixel, Image &image);
+
+/**
+ * Decode PVRTC-II data.
+ *
+ * @param data The blocks.
+ * @param twoBitsPerPixel Whether the data is 2 bpp rather than 4 bpp.
+ * @param image The image to fill. It must already be sized.
+ * @return Nothing, or an `ErrorCode::Truncated` error.
+ */
+std::expected<void, Error> decodePvrtc2(Bytes data, bool twoBitsPerPixel, Image &image);
 
 /**
  * Whether data has a PowerVR legacy header.

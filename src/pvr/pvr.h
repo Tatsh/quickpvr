@@ -20,10 +20,11 @@
  * The decoder reads:
  *
  * - PowerVR legacy (version 1 and 2) headers. Uncompressed data uses the documented layout of its
- *   pixel type, or the channel masks in the header for other types. PVRTC 2 and 4 bpp and DXT1 to
- *   DXT5 are decoded too.
+ *   pixel type, or the channel masks in the header for other types. PVRTC 2 and 4 bpp, DXT1 to
+ *   DXT5, and ETC1 are decoded too.
  * - PowerVR version 3 headers: uncompressed formats described by channel names and bit counts,
- *   PVRTC 2 and 4 bpp, BC1 to BC5, UYVY, YUY2, RGBG8888, and GRGB8888.
+ *   PVRTC and PVRTC-II 2 and 4 bpp, BC1 to BC7, ETC1, ETC2, EAC R11 and RG11, UYVY, YUY2,
+ *   RGBG8888, and GRGB8888.
  * - Headerless PVRTC as written by Apple's `texturetool`.
  * - Sega Dreamcast `PVRT` textures with or without a `GBIX` header: ARGB1555, RGB565, ARGB4444,
  *   RGB555, YUV422, and bump-map texels in twiddled, rectangular, stride, VQ, and small VQ layouts,

@@ -56,6 +56,9 @@ enum class CompressedFormat : std::uint32_t {
     Pvrtc2Rgba = 1,
     Pvrtc4Rgb = 2,
     Pvrtc4Rgba = 3,
+    Pvrtc2TwoBit = 4,
+    Pvrtc2FourBit = 5,
+    Etc1 = 6,
     Bc1 = 7,
     Dxt2 = 8,
     Bc2 = 9,
@@ -63,10 +66,17 @@ enum class CompressedFormat : std::uint32_t {
     Bc3 = 11,
     Bc4 = 12,
     Bc5 = 13,
+    Bc6h = 14,
+    Bc7 = 15,
     Uyvy = 16,
     Yuy2 = 17,
     Rgbg8888 = 20,
     Grgb8888 = 21,
+    Etc2Rgb = 22,
+    Etc2Rgba = 23,
+    Etc2RgbA1 = 24,
+    EacR11 = 25,
+    EacRg11 = 26,
 };
 
 constexpr std::array kCompressedNames = {"PVRTC 2bpp RGB",
@@ -83,7 +93,7 @@ constexpr std::array kCompressedNames = {"PVRTC 2bpp RGB",
                                          "BC3",
                                          "BC4",
                                          "BC5",
-                                         "BC6",
+                                         "BC6H",
                                          "BC7",
                                          "UYVY",
                                          "YUY2",
@@ -95,34 +105,21 @@ constexpr std::array kCompressedNames = {"PVRTC 2bpp RGB",
                                          "ETC2 RGBA",
                                          "ETC2 RGB A1",
                                          "EAC R11",
-                                         "EAC R11 signed",
                                          "EAC RG11",
-                                         "EAC RG11 signed"};
-
-std::uint8_t fromHalfFloat(std::uint16_t half) {
-    constexpr unsigned kExponentShift = 10;
-    constexpr unsigned kExponentMask = 0x1F;
-    constexpr unsigned kMantissaMask = 0x3FF;
-    constexpr unsigned kSignBit = 0x8000;
-    constexpr unsigned kInfinityExponent = 31;
-    constexpr int kSubnormalScale = -24;
-    constexpr int kExponentBias = 25;
-    constexpr unsigned kImplicitBit = 1024;
-    if ((half & kSignBit) != 0) {
-        return 0;
-    }
-    const auto exponent = (half >> kExponentShift) & kExponentMask;
-    const auto mantissa = half & kMantissaMask;
-    double value;
-    if (exponent == 0) {
-        value = std::ldexp(mantissa, kSubnormalScale);
-    } else if (exponent == kInfinityExponent) {
-        value = mantissa != 0 ? 0 : 1;
-    } else {
-        value = std::ldexp(mantissa + kImplicitBit, static_cast<int>(exponent) - kExponentBias);
-    }
-    return static_cast<std::uint8_t>(std::lround(std::fmin(1.0, value) * kOpaque));
-}
+                                         "ASTC 4x4",
+                                         "ASTC 5x4",
+                                         "ASTC 5x5",
+                                         "ASTC 6x5",
+                                         "ASTC 6x6",
+                                         "ASTC 8x5",
+                                         "ASTC 8x6",
+                                         "ASTC 8x8",
+                                         "ASTC 10x5",
+                                         "ASTC 10x6",
+                                         "ASTC 10x8",
+                                         "ASTC 10x10",
+                                         "ASTC 12x10",
+                                         "ASTC 12x12"};
 
 std::uint8_t fromFloat(std::uint32_t bits) {
     float value;
@@ -151,7 +148,7 @@ std::expected<std::uint8_t, Error>
 convertChannel(std::uint64_t value, unsigned bits, ChannelType type) {
     if (type == ChannelType::SignedFloat || type == ChannelType::UnsignedFloat) {
         if (bits == kHalfFloatBits) {
-            return fromHalfFloat(static_cast<std::uint16_t>(value));
+            return halfToUnorm8(static_cast<std::uint16_t>(value));
         }
         if (bits == kFloatBits) {
             return fromFloat(static_cast<std::uint32_t>(value));
@@ -281,7 +278,9 @@ std::expected<void, Error> decodeSharedRedBlue(Bytes body, bool greenFirst, Imag
     return {};
 }
 
-std::expected<void, Error> decodeCompressed(Bytes body, CompressedFormat format, Image &image) {
+std::expected<void, Error>
+decodeCompressed(Bytes body, CompressedFormat format, ChannelType type, Image &image) {
+    const bool signedValues = isSigned(type) || type == ChannelType::SignedFloat;
     switch (format) {
     case CompressedFormat::Pvrtc2Rgb:
     case CompressedFormat::Pvrtc2Rgba:
@@ -289,6 +288,28 @@ std::expected<void, Error> decodeCompressed(Bytes body, CompressedFormat format,
     case CompressedFormat::Pvrtc4Rgb:
     case CompressedFormat::Pvrtc4Rgba:
         return decodePvrtc(body, false, image);
+    case CompressedFormat::Pvrtc2TwoBit:
+        return decodePvrtc2(body, true, image);
+    case CompressedFormat::Pvrtc2FourBit:
+        return decodePvrtc2(body, false, image);
+    case CompressedFormat::Etc1:
+    case CompressedFormat::Etc2Rgb:
+        return decodeBlocks(body, BlockFormat::Etc2Rgb, image);
+    case CompressedFormat::Etc2Rgba:
+        return decodeBlocks(body, BlockFormat::Etc2Rgba, image);
+    case CompressedFormat::Etc2RgbA1:
+        return decodeBlocks(body, BlockFormat::Etc2RgbA1, image);
+    case CompressedFormat::EacR11:
+        return decodeBlocks(
+            body, signedValues ? BlockFormat::EacR11Signed : BlockFormat::EacR11, image);
+    case CompressedFormat::EacRg11:
+        return decodeBlocks(
+            body, signedValues ? BlockFormat::EacRg11Signed : BlockFormat::EacRg11, image);
+    case CompressedFormat::Bc6h:
+        return decodeBlocks(
+            body, signedValues ? BlockFormat::Bc6hSigned : BlockFormat::Bc6hUnsigned, image);
+    case CompressedFormat::Bc7:
+        return decodeBlocks(body, BlockFormat::Bc7, image);
     case CompressedFormat::Bc1:
         return decodeBlocks(body, BlockFormat::Bc1Alpha, image);
     case CompressedFormat::Dxt2:
@@ -319,6 +340,9 @@ bool isDecodable(std::uint32_t id) {
     case CompressedFormat::Pvrtc2Rgba:
     case CompressedFormat::Pvrtc4Rgb:
     case CompressedFormat::Pvrtc4Rgba:
+    case CompressedFormat::Pvrtc2TwoBit:
+    case CompressedFormat::Pvrtc2FourBit:
+    case CompressedFormat::Etc1:
     case CompressedFormat::Bc1:
     case CompressedFormat::Dxt2:
     case CompressedFormat::Bc2:
@@ -326,32 +350,49 @@ bool isDecodable(std::uint32_t id) {
     case CompressedFormat::Bc3:
     case CompressedFormat::Bc4:
     case CompressedFormat::Bc5:
+    case CompressedFormat::Bc6h:
+    case CompressedFormat::Bc7:
     case CompressedFormat::Uyvy:
     case CompressedFormat::Yuy2:
     case CompressedFormat::Rgbg8888:
     case CompressedFormat::Grgb8888:
+    case CompressedFormat::Etc2Rgb:
+    case CompressedFormat::Etc2Rgba:
+    case CompressedFormat::Etc2RgbA1:
+    case CompressedFormat::EacR11:
+    case CompressedFormat::EacRg11:
         return true;
     }
     return false;
 }
 
-// The packed YUV and RGBG formats store two pixels in 32 bits. BC2, BC3, and BC5 store 16 bytes
-// per 4x4 block, and the others 8 bytes.
+// The packed YUV and RGBG formats store two pixels in 32 bits. BC2, BC3, BC5, BC6H, BC7, ETC2
+// RGBA, and EAC RG11 store 16 bytes per 4x4 block, and the other block formats 8 bytes.
 std::uint32_t compressedBitsPerPixel(CompressedFormat format) {
     switch (format) {
     case CompressedFormat::Pvrtc2Rgb:
     case CompressedFormat::Pvrtc2Rgba:
+    case CompressedFormat::Pvrtc2TwoBit:
         return 2;
     case CompressedFormat::Pvrtc4Rgb:
     case CompressedFormat::Pvrtc4Rgba:
+    case CompressedFormat::Pvrtc2FourBit:
+    case CompressedFormat::Etc1:
     case CompressedFormat::Bc1:
     case CompressedFormat::Bc4:
+    case CompressedFormat::Etc2Rgb:
+    case CompressedFormat::Etc2RgbA1:
+    case CompressedFormat::EacR11:
         return 4;
     case CompressedFormat::Dxt2:
     case CompressedFormat::Bc2:
     case CompressedFormat::Dxt4:
     case CompressedFormat::Bc3:
     case CompressedFormat::Bc5:
+    case CompressedFormat::Bc6h:
+    case CompressedFormat::Bc7:
+    case CompressedFormat::Etc2Rgba:
+    case CompressedFormat::EacRg11:
         return 8;
     case CompressedFormat::Uyvy:
     case CompressedFormat::Yuy2:
@@ -442,8 +483,14 @@ std::expected<DecodeResult, Error> decodeVersion3(Bytes data, const Options &opt
     constexpr unsigned kBitCountShift = 32;
     if ((pixelFormat >> kBitCountShift) == 0) {
         const auto id = static_cast<std::uint32_t>(pixelFormat);
-        const std::string name =
+        std::string name =
             id < kCompressedNames.size() ? kCompressedNames[id] : "format " + std::to_string(id);
+        const auto compressed = static_cast<CompressedFormat>(id);
+        if ((compressed == CompressedFormat::EacR11 || compressed == CompressedFormat::EacRg11 ||
+             compressed == CompressedFormat::Bc6h) &&
+            (isSigned(channelType) || channelType == ChannelType::SignedFloat)) {
+            name += " signed";
+        }
         if (!isDecodable(id)) {
             return fail(ErrorCode::Unsupported,
                         "Unsupported PVR v3 compressed format " + name + ".");
@@ -454,7 +501,7 @@ std::expected<DecodeResult, Error> decodeVersion3(Bytes data, const Options &opt
         }
         const auto format = static_cast<CompressedFormat>(id);
         image->bitsPerPixel = compressedBitsPerPixel(format);
-        if (const auto decoded = decodeCompressed(body, format, *image); !decoded) {
+        if (const auto decoded = decodeCompressed(body, format, channelType, *image); !decoded) {
             return std::unexpected(decoded.error());
         }
         if (format == CompressedFormat::Dxt2 || format == CompressedFormat::Dxt4) {

@@ -60,6 +60,7 @@ enum class PixelType : unsigned {
     Dxt5 = 0x24,
     Rgb332 = 0x25,
     AlphaLuminance44 = 0x26,
+    Etc1 = 0x36,
 };
 
 struct Header {
@@ -171,6 +172,8 @@ std::optional<std::string_view> compressedName(PixelType type) {
         return "DXT4";
     case PixelType::Dxt5:
         return "DXT5";
+    case PixelType::Etc1:
+        return "ETC1";
     default:
         return std::nullopt;
     }
@@ -185,6 +188,7 @@ std::uint32_t compressedBitsPerPixel(PixelType type) {
     case PixelType::Pvrtc4:
     case PixelType::OpenGlPvrtc4:
     case PixelType::Dxt1:
+    case PixelType::Etc1:
         return 4;
     default:
         return 8;
@@ -201,6 +205,8 @@ std::expected<void, Error> decodeCompressed(Bytes body, PixelType type, Image &i
         return decodePvrtc(body, false, image);
     case PixelType::Dxt1:
         return decodeBlocks(body, BlockFormat::Bc1Alpha, image);
+    case PixelType::Etc1:
+        return decodeBlocks(body, BlockFormat::Etc2Rgb, image);
     case PixelType::Dxt2:
     case PixelType::Dxt3:
         return decodeBlocks(body, BlockFormat::Bc2, image);

@@ -1,13 +1,16 @@
 add_library(
   pvr STATIC
   blocks.cpp
+  bptc.cpp
   common.cpp
   dreamcast.cpp
+  etc.cpp
   internal.h
   legacy.cpp
   pvr.h
   pvrtc.cpp
   pvrtc.h
+  pvrtc2.cpp
   v3.cpp)
 add_library(quickpvr::pvr ALIAS pvr)
 target_include_directories(pvr PUBLIC "${PROJECT_SOURCE_DIR}/src")
