@@ -65,11 +65,12 @@ if(BUILD_DOCS OR BUILD_DOCS_ONLY)
   # api.kde.org, and Qt to doc.qt.io. The tag files are checked in under docs/.
   set(DOXYGEN_TAGFILES
       "${CMAKE_SOURCE_DIR}/docs/apple.tags=https://developer.apple.com/documentation/"
+      "${CMAKE_SOURCE_DIR}/docs/kde-headers.tags=https://api.kde.org/"
       "${CMAKE_SOURCE_DIR}/docs/kfilemetadata.tags=https://api.kde.org/"
       "${CMAKE_SOURCE_DIR}/docs/kiogui.tags=https://api.kde.org/"
       "${CMAKE_SOURCE_DIR}/docs/qtcore.tags=https://doc.qt.io/qt-6/"
       "${CMAKE_SOURCE_DIR}/docs/qtgui.tags=https://doc.qt.io/qt-6/"
-      "${CMAKE_SOURCE_DIR}/docs/qt-typedefs.tags=https://doc.qt.io/qt-6/"
+      "${CMAKE_SOURCE_DIR}/docs/qt-extras.tags=https://doc.qt.io/qt-6/"
       "${CMAKE_SOURCE_DIR}/docs/cppreference.tags=https://en.cppreference.com/w/"
       "${CMAKE_SOURCE_DIR}/docs/cppreference-c.tags=https://en.cppreference.com/w/"
       "${CMAKE_SOURCE_DIR}/docs/cppreference-cpp23.tags=https://en.cppreference.com/w/"

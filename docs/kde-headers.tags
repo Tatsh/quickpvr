@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tagfile>
+    <compound kind="file">
+        <name>ExtractorPlugin</name>
+        <path>KFileMetaData/</path>
+        <filename>kfilemetadata-extractorplugin.html</filename>
+    </compound>
+    <compound kind="file">
+        <name>ThumbnailCreator</name>
+        <path>KIO/</path>
+        <filename>kio-thumbnailcreator.html</filename>
+    </compound>
+</tagfile>

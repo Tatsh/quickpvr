@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tagfile>
+    <compound kind="file">
+        <name>qt-extras</name>
+        <filename>qvariant.html</filename>
+        <member kind="typedef">
+            <type>QList&lt;QVariant&gt;</type>
+            <name>QVariantList</name>
+            <anchorfile>qvariant.html</anchorfile>
+            <anchor>QVariantList-typedef</anchor>
+            <arglist></arglist>
+        </member>
+    </compound>
+    <compound kind="file">
+        <name>QtPlugin</name>
+        <filename>qtplugin.html</filename>
+        <member kind="define">
+            <type></type>
+            <name>Q_PLUGIN_METADATA</name>
+            <anchorfile>qtplugin.html</anchorfile>
+            <anchor>Q_PLUGIN_METADATA</anchor>
+            <arglist>(...)</arglist>
+        </member>
+    </compound>
+    <compound kind="file">
+        <name>QByteArrayView</name>
+        <filename>qbytearrayview.html</filename>
+    </compound>
+    <compound kind="file">
+        <name>QImage</name>
+        <filename>qimage.html</filename>
+    </compound>
+    <compound kind="file">
+        <name>QImageIOHandler</name>
+        <filename>qimageiohandler.html</filename>
+    </compound>
+    <compound kind="file">
+        <name>QImageIOPlugin</name>
+        <filename>qimageioplugin.html</filename>
+    </compound>
+    <compound kind="file">
+        <name>QString</name>
+        <filename>qstring.html</filename>
+    </compound>
+</tagfile>

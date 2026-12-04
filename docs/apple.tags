@@ -45,27 +45,33 @@
     <filename>quicklookui/qlpreviewingcontroller?.</filename>
   </compound>
   <compound kind="file">
-    <name>AppKit/AppKit.h</name>
+    <name>AppKit.h</name>
+    <path>AppKit/</path>
     <filename>appkit?.</filename>
   </compound>
   <compound kind="file">
-    <name>CoreGraphics/CoreGraphics.h</name>
+    <name>CoreGraphics.h</name>
+    <path>CoreGraphics/</path>
     <filename>coregraphics?.</filename>
   </compound>
   <compound kind="file">
-    <name>CoreSpotlight/CoreSpotlight.h</name>
+    <name>CoreSpotlight.h</name>
+    <path>CoreSpotlight/</path>
     <filename>corespotlight?.</filename>
   </compound>
   <compound kind="file">
-    <name>Foundation/Foundation.h</name>
+    <name>Foundation.h</name>
+    <path>Foundation/</path>
     <filename>foundation?.</filename>
   </compound>
   <compound kind="file">
-    <name>QuickLookThumbnailing/QuickLookThumbnailing.h</name>
+    <name>QuickLookThumbnailing.h</name>
+    <path>QuickLookThumbnailing/</path>
     <filename>quicklookthumbnailing?.</filename>
   </compound>
   <compound kind="file">
-    <name>QuickLookUI/QuickLookUI.h</name>
+    <name>QuickLookUI.h</name>
+    <path>QuickLookUI/</path>
     <filename>quicklookui?.</filename>
   </compound>
   <compound kind="file">
