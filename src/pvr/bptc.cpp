@@ -324,9 +324,9 @@ std::uint16_t finishUnquantize(int value, bool isSigned) {
 const Bc6hMode *findBc6hMode(Bytes block) {
     const unsigned shortMode = block[0] & 0x3;
     const unsigned number = shortMode < 2 ? shortMode : block[0] & 0x1F;
-    const auto *mode = std::ranges::find_if(
+    const auto mode = std::ranges::find_if(
         kBc6hModes, [number](const Bc6hMode &candidate) { return candidate.number == number; });
-    return mode == kBc6hModes.end() ? nullptr : mode;
+    return mode == kBc6hModes.end() ? nullptr : &*mode;
 }
 
 } // namespace
