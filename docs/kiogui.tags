@@ -1,0 +1,1659 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tagfile>
+    <compound kind="namespace">
+        <name>KIO</name>
+        <filename>kio-sub-kiogui.html</filename>
+        <class>KIO::ApplicationLauncherJob</class>
+        <class>KIO::CommandLauncherJob</class>
+        <class>KIO::DndPopupMenuPlugin</class>
+        <class>KIO::FavIconRequestJob</class>
+        <class>KIO::OpenFileManagerWindowJob</class>
+        <class>KIO::OpenOrExecuteFileInterface</class>
+        <class>KIO::OpenUrlJob</class>
+        <class>KIO::OpenWithHandlerInterface</class>
+        <class>KIO::PreviewJob</class>
+        <namespace>KIO::ThumbnailCache</namespace>
+        <class>KIO::ThumbnailCreator</class>
+        <class>KIO::ThumbnailRequest</class>
+        <class>KIO::ThumbnailResult</class>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KIO::OpenFileManagerWindowJob *</type>
+            <name>highlightInFileManager</name>
+            <anchorfile>kio-openfilemanagerwindowjob.html</anchorfile>
+            <anchor>highlightInFileManager</anchor>
+            <arglist>(const QList&lt;QUrl&gt; &amp;urls, const QByteArray &amp;asn)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KIO::PreviewJob *</type>
+            <name>filePreview</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>filePreview</anchor>
+            <arglist>(const KFileItemList &amp;items, const QSize &amp;size, const QStringList *enabledPlugins)</arglist>
+        </member>
+    </compound>
+    <compound kind="namespace">
+        <name>KIO::ThumbnailCache</name>
+        <filename>kio-thumbnailcache-sub-kiogui.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QImage</type>
+            <name>load</name>
+            <anchorfile>kio-thumbnailcache-sub-kiogui.html</anchorfile>
+            <anchor>load</anchor>
+            <arglist>(const QString &amp;path, qreal devicePixelRatio)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QImage</type>
+            <name>scaledToFit</name>
+            <anchorfile>kio-thumbnailcache-sub-kiogui.html</anchorfile>
+            <anchor>scaledToFit</anchor>
+            <arglist>(const QImage &amp;thumb, const QSize &amp;size)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QImage</type>
+            <name>thumbnailFor</name>
+            <anchorfile>kio-thumbnailcache-sub-kiogui.html</anchorfile>
+            <anchor>thumbnailFor</anchor>
+            <arglist>(const QByteArray &amp;uri, const QString &amp;thumbRoot, const QSize &amp;size, qreal devicePixelRatio, qint64 sourceMTimeSecs, KIO::filesize_t sourceSize)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>filePath</name>
+            <anchorfile>kio-thumbnailcache-sub-kiogui.html</anchorfile>
+            <anchor>filePath</anchor>
+            <arglist>(const QByteArray &amp;uri, const QString &amp;thumbRoot, const QSize &amp;size, qreal devicePixelRatio)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>rootPath</name>
+            <anchorfile>kio-thumbnailcache-sub-kiogui.html</anchorfile>
+            <anchor>rootPath</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>tierDir</name>
+            <anchorfile>kio-thumbnailcache-sub-kiogui.html</anchorfile>
+            <anchor>tierDir</anchor>
+            <arglist>(short cacheSize, qreal devicePixelRatio)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>contains</name>
+            <anchorfile>kio-thumbnailcache-sub-kiogui.html</anchorfile>
+            <anchor>contains</anchor>
+            <arglist>(const QString &amp;localPath, const QString &amp;thumbRoot)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>isCurrent</name>
+            <anchorfile>kio-thumbnailcache-sub-kiogui.html</anchorfile>
+            <anchor>isCurrent</anchor>
+            <arglist>(const QImage &amp;thumb, qint64 sourceMTimeSecs, KIO::filesize_t sourceSize)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>matches</name>
+            <anchorfile>kio-thumbnailcache-sub-kiogui.html</anchorfile>
+            <anchor>matches</anchor>
+            <arglist>(const QImage &amp;thumb, const QByteArray &amp;uri, qint64 sourceMTimeSecs, KIO::filesize_t sourceSize, const QSize &amp;requestSize, qreal devicePixelRatio, bool requireSufficientResolution)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>short</type>
+            <name>cacheSize</name>
+            <anchorfile>kio-thumbnailcache-sub-kiogui.html</anchorfile>
+            <anchor>cacheSize</anchor>
+            <arglist>(const QSize &amp;size)</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::ApplicationLauncherJob</name>
+        <filename>kio-applicationlauncherjob.html</filename>
+        <base>KJob</base>
+        <member kind="enumeration">
+            <name>RunFlag</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>RunFlag-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>DeleteTemporaryFiles</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>RunFlag-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>ApplicationLauncherJob</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>ApplicationLauncherJob</anchor>
+            <arglist>(QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>ApplicationLauncherJob</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>ApplicationLauncherJob-1</anchor>
+            <arglist>(const KDesktopFileAction &amp;desktopFileAction, QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>ApplicationLauncherJob</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>ApplicationLauncherJob-2</anchor>
+            <arglist>(const KService::Ptr &amp;service, QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>ApplicationLauncherJob</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>ApplicationLauncherJob-3</anchor>
+            <arglist>(const KServiceAction &amp;serviceAction, QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setRunFlags</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>setRunFlags</anchor>
+            <arglist>(KIO::ApplicationLauncherJob::RunFlags runFlags)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setStartupId</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>setStartupId</anchor>
+            <arglist>(const QByteArray &amp;startupId)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setSuggestedFileName</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>setSuggestedFileName</anchor>
+            <arglist>(const QString &amp;suggestedFileName)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setUrls</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>setUrls</anchor>
+            <arglist>(const QList&lt;QUrl&gt; &amp;urls)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual void</type>
+            <name>start</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>start</anchor>
+            <arglist>() override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual </type>
+            <name>~ApplicationLauncherJob</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>dtor.ApplicationLauncherJob</anchor>
+            <arglist>() override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QList&lt;qint64&gt;</type>
+            <name>pids</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>pids</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>qint64</type>
+            <name>pid</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>pid</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="typedef" type="KIO::ApplicationLauncherJob::RunFlag">
+            <name>RunFlags</name>
+            <anchorfile>kio-applicationlauncherjob.html</anchorfile>
+            <anchor>RunFlag-enum</anchor>
+            <arglist></arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::CommandLauncherJob</name>
+        <filename>kio-commandlauncherjob.html</filename>
+        <base>KJob</base>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>CommandLauncherJob</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>CommandLauncherJob</anchor>
+            <arglist>(const QString &amp;command, QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>CommandLauncherJob</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>CommandLauncherJob-1</anchor>
+            <arglist>(const QString &amp;executable, const QStringList &amp;args, QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setCommand</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>setCommand</anchor>
+            <arglist>(const QString &amp;command)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setDesktopName</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>setDesktopName</anchor>
+            <arglist>(const QString &amp;desktopName)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setExecutable</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>setExecutable</anchor>
+            <arglist>(const QString &amp;executable)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setProcessEnvironment</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>setProcessEnvironment</anchor>
+            <arglist>(const QProcessEnvironment &amp;environment)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setStartupId</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>setStartupId</anchor>
+            <arglist>(const QByteArray &amp;startupId)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setWorkingDirectory</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>setWorkingDirectory</anchor>
+            <arglist>(const QString &amp;workingDirectory)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual void</type>
+            <name>start</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>start</anchor>
+            <arglist>() override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual </type>
+            <name>~CommandLauncherJob</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>dtor.CommandLauncherJob</anchor>
+            <arglist>() override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>command</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>command</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>workingDirectory</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>workingDirectory</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>qint64</type>
+            <name>pid</name>
+            <anchorfile>kio-commandlauncherjob.html</anchorfile>
+            <anchor>pid</anchor>
+            <arglist>() const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::DndPopupMenuPlugin</name>
+        <filename>kio-dndpopupmenuplugin.html</filename>
+        <base>QObject</base>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>DndPopupMenuPlugin</name>
+            <anchorfile>kio-dndpopupmenuplugin.html</anchorfile>
+            <anchor>DndPopupMenuPlugin</anchor>
+            <arglist>(QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="pure" static="no">
+            <type>virtual QList&lt;QAction *&gt;</type>
+            <name>setup</name>
+            <anchorfile>kio-dndpopupmenuplugin.html</anchorfile>
+            <anchor>setup</anchor>
+            <arglist>(const KFileItemListProperties &amp;popupMenuInfo, const QUrl &amp;destination) = 0</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::FavIconRequestJob</name>
+        <filename>kio-faviconrequestjob.html</filename>
+        <base>KCompositeJob</base>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>FavIconRequestJob</name>
+            <anchorfile>kio-faviconrequestjob.html</anchorfile>
+            <anchor>FavIconRequestJob</anchor>
+            <arglist>(const QUrl &amp;hostUrl, KIO::LoadType reload, QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setIconUrl</name>
+            <anchorfile>kio-faviconrequestjob.html</anchorfile>
+            <anchor>setIconUrl</anchor>
+            <arglist>(const QUrl &amp;iconUrl)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual </type>
+            <name>~FavIconRequestJob</name>
+            <anchorfile>kio-faviconrequestjob.html</anchorfile>
+            <anchor>dtor.FavIconRequestJob</anchor>
+            <arglist>() override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>iconFile</name>
+            <anchorfile>kio-faviconrequestjob.html</anchorfile>
+            <anchor>iconFile</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QUrl</type>
+            <name>hostUrl</name>
+            <anchorfile>kio-faviconrequestjob.html</anchorfile>
+            <anchor>hostUrl</anchor>
+            <arglist>() const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::OpenFileManagerWindowJob</name>
+        <filename>kio-openfilemanagerwindowjob.html</filename>
+        <base>KJob</base>
+        <member kind="enumeration">
+            <name>Errors</name>
+            <anchorfile>kio-openfilemanagerwindowjob.html</anchorfile>
+            <anchor>Errors-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>NoValidUrlsError</name>
+            <anchorfile>kio-openfilemanagerwindowjob.html</anchorfile>
+            <anchor>Errors-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>LaunchFailedError</name>
+            <anchorfile>kio-openfilemanagerwindowjob.html</anchorfile>
+            <anchor>Errors-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KIO::OpenFileManagerWindowJob *</type>
+            <name>highlightInFileManager</name>
+            <anchorfile>kio-openfilemanagerwindowjob.html</anchorfile>
+            <anchor>highlightInFileManager</anchor>
+            <arglist>(const QList&lt;QUrl&gt; &amp;urls, const QByteArray &amp;asn)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>OpenFileManagerWindowJob</name>
+            <anchorfile>kio-openfilemanagerwindowjob.html</anchorfile>
+            <anchor>OpenFileManagerWindowJob</anchor>
+            <arglist>(QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setHighlightUrls</name>
+            <anchorfile>kio-openfilemanagerwindowjob.html</anchorfile>
+            <anchor>setHighlightUrls</anchor>
+            <arglist>(const QList&lt;QUrl&gt; &amp;highlightUrls)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setStartupId</name>
+            <anchorfile>kio-openfilemanagerwindowjob.html</anchorfile>
+            <anchor>setStartupId</anchor>
+            <arglist>(const QByteArray &amp;startupId)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual void</type>
+            <name>start</name>
+            <anchorfile>kio-openfilemanagerwindowjob.html</anchorfile>
+            <anchor>start</anchor>
+            <arglist>() override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QByteArray</type>
+            <name>startupId</name>
+            <anchorfile>kio-openfilemanagerwindowjob.html</anchorfile>
+            <anchor>startupId</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QList&lt;QUrl&gt;</type>
+            <name>highlightUrls</name>
+            <anchorfile>kio-openfilemanagerwindowjob.html</anchorfile>
+            <anchor>highlightUrls</anchor>
+            <arglist>() const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::OpenOrExecuteFileInterface</name>
+        <filename>kio-openorexecutefileinterface.html</filename>
+        <base>QObject</base>
+        <member kind="function" protection="protected" virtualness="non" static="no">
+            <type></type>
+            <name>OpenOrExecuteFileInterface</name>
+            <anchorfile>kio-openorexecutefileinterface.html</anchorfile>
+            <anchor>OpenOrExecuteFileInterface</anchor>
+            <arglist>(QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>canceled</name>
+            <anchorfile>kio-openorexecutefileinterface.html</anchorfile>
+            <anchor>canceled</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>executeFile</name>
+            <anchorfile>kio-openorexecutefileinterface.html</anchorfile>
+            <anchor>executeFile</anchor>
+            <arglist>(bool enable)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual void</type>
+            <name>promptUserOpenOrExecute</name>
+            <anchorfile>kio-openorexecutefileinterface.html</anchorfile>
+            <anchor>promptUserOpenOrExecute</anchor>
+            <arglist>(KJob *job, const QString &amp;mimetype)</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::OpenUrlJob</name>
+        <filename>kio-openurljob.html</filename>
+        <base>KCompositeJob</base>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>OpenUrlJob</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>OpenUrlJob</anchor>
+            <arglist>(const QUrl &amp;url, QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>OpenUrlJob</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>OpenUrlJob-1</anchor>
+            <arglist>(const QUrl &amp;url, const QString &amp;mimeType, QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>bool</type>
+            <name>isExecutableFile</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>isExecutableFile</anchor>
+            <arglist>(const QUrl &amp;url, const QString &amp;mimetypeName)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>mimeTypeFound</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>mimeTypeFound</anchor>
+            <arglist>(const QString &amp;mimeType)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setDeleteTemporaryFile</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>setDeleteTemporaryFile</anchor>
+            <arglist>(bool b)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setEnableExternalBrowser</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>setEnableExternalBrowser</anchor>
+            <arglist>(bool b)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setFollowRedirections</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>setFollowRedirections</anchor>
+            <arglist>(bool b)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setRunExecutables</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>setRunExecutables</anchor>
+            <arglist>(bool allow)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setShowOpenOrExecuteDialog</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>setShowOpenOrExecuteDialog</anchor>
+            <arglist>(bool b)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setStartupId</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>setStartupId</anchor>
+            <arglist>(const QByteArray &amp;startupId)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setSuggestedFileName</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>setSuggestedFileName</anchor>
+            <arglist>(const QString &amp;suggestedFileName)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual void</type>
+            <name>start</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>start</anchor>
+            <arglist>() override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual </type>
+            <name>~OpenUrlJob</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>dtor.OpenUrlJob</anchor>
+            <arglist>() override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QUrl</type>
+            <name>url</name>
+            <anchorfile>kio-openurljob.html</anchorfile>
+            <anchor>url</anchor>
+            <arglist>() const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::OpenWithHandlerInterface</name>
+        <filename>kio-openwithhandlerinterface.html</filename>
+        <base>QObject</base>
+        <member kind="function" protection="protected" virtualness="non" static="no">
+            <type></type>
+            <name>OpenWithHandlerInterface</name>
+            <anchorfile>kio-openwithhandlerinterface.html</anchorfile>
+            <anchor>OpenWithHandlerInterface</anchor>
+            <arglist>(QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>canceled</name>
+            <anchorfile>kio-openwithhandlerinterface.html</anchorfile>
+            <anchor>canceled</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>handled</name>
+            <anchorfile>kio-openwithhandlerinterface.html</anchorfile>
+            <anchor>handled</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual void</type>
+            <name>promptUserForApplication</name>
+            <anchorfile>kio-openwithhandlerinterface.html</anchorfile>
+            <anchor>promptUserForApplication</anchor>
+            <arglist>(KJob *job, const QList&lt;QUrl&gt; &amp;urls, const QString &amp;mimeType)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>serviceSelected</name>
+            <anchorfile>kio-openwithhandlerinterface.html</anchorfile>
+            <anchor>serviceSelected</anchor>
+            <arglist>(const KService::Ptr &amp;service)</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::PreviewJob</name>
+        <filename>kio-previewjob.html</filename>
+        <base>Job</base>
+        <member kind="enumeration">
+            <name>ScaleType</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>ScaleType-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>Unscaled</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>ScaleType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Scaled</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>ScaleType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ScaledAndCached</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>ScaleType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KIO::PreviewJob *</type>
+            <name>filePreview</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>filePreview</anchor>
+            <arglist>(const KFileItemList &amp;items, const QSize &amp;size, const QStringList *enabledPlugins)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>PreviewJob</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>PreviewJob</anchor>
+            <arglist>(const KFileItemList &amp;items, const QSize &amp;size, const QStringList *enabledPlugins)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>QList&lt;KPluginMetaData&gt;</type>
+            <name>availableThumbnailerPlugins</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>availableThumbnailerPlugins</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>QStringList</type>
+            <name>availablePlugins</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>availablePlugins</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>QStringList</type>
+            <name>defaultPlugins</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>defaultPlugins</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>QStringList</type>
+            <name>supportedMimeTypes</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>supportedMimeTypes</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>failed</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>failed</anchor>
+            <arglist>(const KFileItem &amp;item)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>generated</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>generated</anchor>
+            <arglist>(const KFileItem &amp;item, const QImage &amp;preview)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>gotPreview</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>gotPreview</anchor>
+            <arglist>(const KFileItem &amp;item, const QPixmap &amp;preview)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>removeItem</name>
+            <anchorfile>kio-previewjob-obsolete.html</anchorfile>
+            <anchor>removeItem</anchor>
+            <arglist>(const QUrl &amp;url)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>void</type>
+            <name>setDefaultDevicePixelRatio</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>setDefaultDevicePixelRatio</anchor>
+            <arglist>(qreal devicePixelRatio)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setDevicePixelRatio</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>setDevicePixelRatio</anchor>
+            <arglist>(qreal dpr)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setIgnoreMaximumSize</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>setIgnoreMaximumSize</anchor>
+            <arglist>(bool ignoreSize)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setScaleType</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>setScaleType</anchor>
+            <arglist>(KIO::PreviewJob::ScaleType type)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setSequenceIndex</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>setSequenceIndex</anchor>
+            <arglist>(int index)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KIO::PreviewJob::ScaleType</type>
+            <name>scaleType</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>scaleType</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>handlesSequences</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>handlesSequences</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>float</type>
+            <name>sequenceIndexWraparoundPoint</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>sequenceIndexWraparoundPoint</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>int</type>
+            <name>sequenceIndex</name>
+            <anchorfile>kio-previewjob.html</anchorfile>
+            <anchor>sequenceIndex</anchor>
+            <arglist>() const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::ThumbnailCreator</name>
+        <filename>kio-thumbnailcreator.html</filename>
+        <base>QObject</base>
+        <member kind="function" protection="public" virtualness="pure" static="no">
+            <type>virtual KIO::ThumbnailResult</type>
+            <name>create</name>
+            <anchorfile>kio-thumbnailcreator.html</anchorfile>
+            <anchor>create</anchor>
+            <arglist>(const KIO::ThumbnailRequest &amp;request) = 0</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::ThumbnailRequest</name>
+        <filename>kio-thumbnailrequest.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>KIO::filesize_t</type>
+            <name>maximumFileSize</name>
+            <anchorfile>kio-thumbnailrequest.html</anchorfile>
+            <anchor>maximumFileSize</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>ThumbnailRequest</name>
+            <anchorfile>kio-thumbnailrequest.html</anchorfile>
+            <anchor>ThumbnailRequest</anchor>
+            <arglist>(const QUrl &amp;url, const QSize &amp;targetSize, const QString &amp;mimeType, qreal dpr, float sequenceIndex)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QSize</type>
+            <name>targetSize</name>
+            <anchorfile>kio-thumbnailrequest.html</anchorfile>
+            <anchor>targetSize</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>mimeType</name>
+            <anchorfile>kio-thumbnailrequest.html</anchorfile>
+            <anchor>mimeType</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QUrl</type>
+            <name>url</name>
+            <anchorfile>kio-thumbnailrequest.html</anchorfile>
+            <anchor>url</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>float</type>
+            <name>sequenceIndex</name>
+            <anchorfile>kio-thumbnailrequest.html</anchorfile>
+            <anchor>sequenceIndex</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>qreal</type>
+            <name>devicePixelRatio</name>
+            <anchorfile>kio-thumbnailrequest.html</anchorfile>
+            <anchor>devicePixelRatio</anchor>
+            <arglist>() const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KIO::ThumbnailResult</name>
+        <filename>kio-thumbnailresult.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>KIO::ThumbnailResult</type>
+            <name>fail</name>
+            <anchorfile>kio-thumbnailresult.html</anchorfile>
+            <anchor>fail</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>KIO::ThumbnailResult</type>
+            <name>pass</name>
+            <anchorfile>kio-thumbnailresult.html</anchorfile>
+            <anchor>pass</anchor>
+            <arglist>(const QImage &amp;image)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setSequenceIndexWraparoundPoint</name>
+            <anchorfile>kio-thumbnailresult.html</anchorfile>
+            <anchor>setSequenceIndexWraparoundPoint</anchor>
+            <arglist>(float wraparoundPoint)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QImage</type>
+            <name>image</name>
+            <anchorfile>kio-thumbnailresult.html</anchorfile>
+            <anchor>image</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>isValid</name>
+            <anchorfile>kio-thumbnailresult.html</anchorfile>
+            <anchor>isValid</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>float</type>
+            <name>sequenceIndexWraparoundPoint</name>
+            <anchorfile>kio-thumbnailresult.html</anchorfile>
+            <anchor>sequenceIndexWraparoundPoint</anchor>
+            <arglist>() const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KCoreUrlNavigator</name>
+        <filename>kcoreurlnavigator.html</filename>
+        <base>QObject</base>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>goBack</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>goBack</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>goForward</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>goForward</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>goUp</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>goUp</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>currentLocationUrlChanged</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>currentLocationUrl-prop</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>currentUrlAboutToChange</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>currentUrlAboutToChange</anchor>
+            <arglist>(const QUrl &amp;newUrl)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>historyChanged</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>historyChanged</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>historyIndexChanged</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>historyIndex-prop</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>historySizeChanged</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>historySize-prop</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>saveLocationState</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>saveLocationState</anchor>
+            <arglist>(const QVariant &amp;state)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setCurrentLocationUrl</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>currentLocationUrl-prop</anchor>
+            <arglist>(const QUrl &amp;url)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>urlSelectionRequested</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>urlSelectionRequested</anchor>
+            <arglist>(const QUrl &amp;url)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QUrl</type>
+            <name>currentLocationUrl</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>currentLocationUrl-prop</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QUrl</type>
+            <name>locationUrl</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>locationUrl</anchor>
+            <arglist>(int historyIndex) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QVariant</type>
+            <name>locationState</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>locationState</anchor>
+            <arglist>(int historyIndex) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>int</type>
+            <name>historyIndex</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>historyIndex-prop</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>int</type>
+            <name>historySize</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>historySize-prop</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="property" type="QUrl">
+            <name>currentLocationUrl</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>currentLocationUrl-prop</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="property" type="int">
+            <name>historyIndex</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>historyIndex-prop</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="property" type="int">
+            <name>historySize</name>
+            <anchorfile>kcoreurlnavigator.html</anchorfile>
+            <anchor>historySize-prop</anchor>
+            <arglist></arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KEMailClientLauncherJob</name>
+        <filename>kemailclientlauncherjob.html</filename>
+        <base>KJob</base>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>KEMailClientLauncherJob</name>
+            <anchorfile>kemailclientlauncherjob.html</anchorfile>
+            <anchor>KEMailClientLauncherJob</anchor>
+            <arglist>(QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setAttachments</name>
+            <anchorfile>kemailclientlauncherjob.html</anchorfile>
+            <anchor>setAttachments</anchor>
+            <arglist>(const QList&lt;QUrl&gt; &amp;urls)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setBcc</name>
+            <anchorfile>kemailclientlauncherjob.html</anchorfile>
+            <anchor>setBcc</anchor>
+            <arglist>(const QStringList &amp;bcc)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setBody</name>
+            <anchorfile>kemailclientlauncherjob.html</anchorfile>
+            <anchor>setBody</anchor>
+            <arglist>(const QString &amp;body)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setCc</name>
+            <anchorfile>kemailclientlauncherjob.html</anchorfile>
+            <anchor>setCc</anchor>
+            <arglist>(const QStringList &amp;cc)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setStartupId</name>
+            <anchorfile>kemailclientlauncherjob.html</anchorfile>
+            <anchor>setStartupId</anchor>
+            <arglist>(const QByteArray &amp;startupId)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setSubject</name>
+            <anchorfile>kemailclientlauncherjob.html</anchorfile>
+            <anchor>setSubject</anchor>
+            <arglist>(const QString &amp;subject)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setTo</name>
+            <anchorfile>kemailclientlauncherjob.html</anchorfile>
+            <anchor>setTo</anchor>
+            <arglist>(const QStringList &amp;to)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual void</type>
+            <name>start</name>
+            <anchorfile>kemailclientlauncherjob.html</anchorfile>
+            <anchor>start</anchor>
+            <arglist>() override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual </type>
+            <name>~KEMailClientLauncherJob</name>
+            <anchorfile>kemailclientlauncherjob.html</anchorfile>
+            <anchor>dtor.KEMailClientLauncherJob</anchor>
+            <arglist>() override</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KTerminalLauncherJob</name>
+        <filename>kterminallauncherjob.html</filename>
+        <base>KJob</base>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>KTerminalLauncherJob</name>
+            <anchorfile>kterminallauncherjob.html</anchorfile>
+            <anchor>KTerminalLauncherJob</anchor>
+            <arglist>(const QString &amp;command, QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>prepare</name>
+            <anchorfile>kterminallauncherjob.html</anchorfile>
+            <anchor>prepare</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setProcessEnvironment</name>
+            <anchorfile>kterminallauncherjob.html</anchorfile>
+            <anchor>setProcessEnvironment</anchor>
+            <arglist>(const QProcessEnvironment &amp;environment)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setStartupId</name>
+            <anchorfile>kterminallauncherjob.html</anchorfile>
+            <anchor>setStartupId</anchor>
+            <arglist>(const QByteArray &amp;startupId)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setWorkingDirectory</name>
+            <anchorfile>kterminallauncherjob.html</anchorfile>
+            <anchor>setWorkingDirectory</anchor>
+            <arglist>(const QString &amp;workingDirectory)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual void</type>
+            <name>start</name>
+            <anchorfile>kterminallauncherjob.html</anchorfile>
+            <anchor>start</anchor>
+            <arglist>() override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual </type>
+            <name>~KTerminalLauncherJob</name>
+            <anchorfile>kterminallauncherjob.html</anchorfile>
+            <anchor>dtor.KTerminalLauncherJob</anchor>
+            <arglist>() override</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KUriFilter</name>
+        <filename>kurifilter.html</filename>
+        <member kind="enumeration">
+            <name>SearchFilterType</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>SearchFilterType-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>NormalTextFilter</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>SearchFilterType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>WebShortcutFilter</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>SearchFilterType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>KUriFilter *</type>
+            <name>self</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>self</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="protected" virtualness="non" static="no">
+            <type></type>
+            <name>KUriFilter</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>KUriFilter</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>filteredUri</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>filteredUri</anchor>
+            <arglist>(const QString &amp;uri, const QStringList &amp;filters)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QUrl</type>
+            <name>filteredUri</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>filteredUri-1</anchor>
+            <arglist>(const QUrl &amp;uri, const QStringList &amp;filters)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>filterSearchUri</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>filterSearchUri</anchor>
+            <arglist>(KUriFilterData &amp;data, KUriFilter::SearchFilterTypes types)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>filterUri</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>filterUri</anchor>
+            <arglist>(KUriFilterData &amp;data, const QStringList &amp;filters)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>filterUri</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>filterUri-1</anchor>
+            <arglist>(QString &amp;uri, const QStringList &amp;filters)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>filterUri</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>filterUri-2</anchor>
+            <arglist>(QUrl &amp;uri, const QStringList &amp;filters)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QStringList</type>
+            <name>pluginNames</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>pluginNames</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="typedef" type="KUriFilter::SearchFilterType">
+            <name>SearchFilterTypes</name>
+            <anchorfile>kurifilter.html</anchorfile>
+            <anchor>SearchFilterType-enum</anchor>
+            <arglist></arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KUriFilterData</name>
+        <filename>kurifilterdata.html</filename>
+        <member kind="enumeration">
+            <name>SearchFilterOption</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>SearchFilterOption-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>SearchFilterOptionNone</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>SearchFilterOption-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>RetrieveSearchProvidersOnly</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>SearchFilterOption-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>RetrievePreferredSearchProvidersOnly</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>SearchFilterOption-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>RetrieveAvailableSearchProvidersOnly</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>SearchFilterOption-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumeration">
+            <name>UriTypes</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>UriTypes-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>NetProtocol</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>UriTypes-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>LocalFile</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>UriTypes-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>LocalDir</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>UriTypes-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Executable</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>UriTypes-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Help</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>UriTypes-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Shell</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>UriTypes-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Blocked</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>UriTypes-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Error</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>UriTypes-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Unknown</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>UriTypes-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>KUriFilterData</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>KUriFilterData</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>KUriFilterData</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>KUriFilterData-1</anchor>
+            <arglist>(const KUriFilterData &amp;other)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>KUriFilterData</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>KUriFilterData-2</anchor>
+            <arglist>(const QString &amp;url)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>KUriFilterData</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>KUriFilterData-3</anchor>
+            <arglist>(const QUrl &amp;url)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>iconName</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>iconName</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>setAbsolutePath</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>setAbsolutePath</anchor>
+            <arglist>(const QString &amp;abs_path)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setAlternateDefaultSearchProvider</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>setAlternateDefaultSearchProvider</anchor>
+            <arglist>(const QString &amp;provider)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setAlternateSearchProviders</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>setAlternateSearchProviders</anchor>
+            <arglist>(const QStringList &amp;providers)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setCheckForExecutables</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>setCheckForExecutables</anchor>
+            <arglist>(bool check)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setData</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>setData</anchor>
+            <arglist>(const QString &amp;url)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setData</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>setData-1</anchor>
+            <arglist>(const QUrl &amp;url)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setDefaultUrlScheme</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>setDefaultUrlScheme</anchor>
+            <arglist>(const QString &amp;)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>setSearchFilteringOptions</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>setSearchFilteringOptions</anchor>
+            <arglist>(KUriFilterData::SearchFilterOptions options)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KUriFilterData::SearchFilterOptions</type>
+            <name>searchFilteringOptions</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>searchFilteringOptions</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KUriFilterData::UriTypes</type>
+            <name>uriType</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>uriType</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KUriFilterSearchProvider</type>
+            <name>queryForSearchProvider</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>queryForSearchProvider</anchor>
+            <arglist>(const QString &amp;provider) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QChar</type>
+            <name>searchTermSeparator</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>searchTermSeparator</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>absolutePath</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>absolutePath</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>alternateDefaultSearchProvider</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>alternateDefaultSearchProvider</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>argsAndOptions</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>argsAndOptions</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>defaultUrlScheme</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>defaultUrlScheme</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>errorMsg</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>errorMsg</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>iconNameForPreferredSearchProvider</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>iconNameForPreferredSearchProvider</anchor>
+            <arglist>(const QString &amp;provider) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>queryForPreferredSearchProvider</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>queryForPreferredSearchProvider</anchor>
+            <arglist>(const QString &amp;provider) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>searchProvider</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>searchProvider</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>searchTerm</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>searchTerm</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>typedString</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>typedString</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QStringList</type>
+            <name>allQueriesForSearchProvider</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>allQueriesForSearchProvider</anchor>
+            <arglist>(const QString &amp;provider) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QStringList</type>
+            <name>alternateSearchProviders</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>alternateSearchProviders</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QStringList</type>
+            <name>preferredSearchProviders</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>preferredSearchProviders</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QUrl</type>
+            <name>uri</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>uri</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>checkForExecutables</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>checkForExecutables</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>hasAbsolutePath</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>hasAbsolutePath</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>hasArgsAndOptions</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>hasArgsAndOptions</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="typedef" type="KUriFilterData::SearchFilterOption">
+            <name>SearchFilterOptions</name>
+            <anchorfile>kurifilterdata.html</anchorfile>
+            <anchor>SearchFilterOption-enum</anchor>
+            <arglist></arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KUriFilterSearchProvider</name>
+        <filename>kurifiltersearchprovider.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>KUriFilterSearchProvider</name>
+            <anchorfile>kurifiltersearchprovider.html</anchorfile>
+            <anchor>KUriFilterSearchProvider</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>KUriFilterSearchProvider</name>
+            <anchorfile>kurifiltersearchprovider.html</anchorfile>
+            <anchor>KUriFilterSearchProvider-1</anchor>
+            <arglist>(const KUriFilterSearchProvider &amp;)</arglist>
+        </member>
+        <member kind="function" protection="protected" virtualness="non" static="no">
+            <type>void</type>
+            <name>setDesktopEntryName</name>
+            <anchorfile>kurifiltersearchprovider.html</anchorfile>
+            <anchor>setDesktopEntryName</anchor>
+            <arglist>(const QString &amp;)</arglist>
+        </member>
+        <member kind="function" protection="protected" virtualness="non" static="no">
+            <type>void</type>
+            <name>setIconName</name>
+            <anchorfile>kurifiltersearchprovider.html</anchorfile>
+            <anchor>setIconName</anchor>
+            <arglist>(const QString &amp;)</arglist>
+        </member>
+        <member kind="function" protection="protected" virtualness="non" static="no">
+            <type>void</type>
+            <name>setKeys</name>
+            <anchorfile>kurifiltersearchprovider.html</anchorfile>
+            <anchor>setKeys</anchor>
+            <arglist>(const QStringList &amp;)</arglist>
+        </member>
+        <member kind="function" protection="protected" virtualness="non" static="no">
+            <type>void</type>
+            <name>setName</name>
+            <anchorfile>kurifiltersearchprovider.html</anchorfile>
+            <anchor>setName</anchor>
+            <arglist>(const QString &amp;)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>defaultKey</name>
+            <anchorfile>kurifiltersearchprovider.html</anchorfile>
+            <anchor>defaultKey</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>desktopEntryName</name>
+            <anchorfile>kurifiltersearchprovider.html</anchorfile>
+            <anchor>desktopEntryName</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual QString</type>
+            <name>iconName</name>
+            <anchorfile>kurifiltersearchprovider.html</anchorfile>
+            <anchor>iconName</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>name</name>
+            <anchorfile>kurifiltersearchprovider.html</anchorfile>
+            <anchor>name</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QStringList</type>
+            <name>keys</name>
+            <anchorfile>kurifiltersearchprovider.html</anchorfile>
+            <anchor>keys</anchor>
+            <arglist>() const const</arglist>
+        </member>
+    </compound>
+</tagfile>

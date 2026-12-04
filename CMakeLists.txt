@@ -60,9 +60,13 @@ if(BUILD_DOCS OR BUILD_DOCS_ONLY)
   set(DOXYGEN_MARKDOWN_ID_STYLE GITHUB)
   set(DOXYGEN_USE_MDFILE_AS_MAINPAGE "${CMAKE_SOURCE_DIR}/README.md")
   set(DOXYGEN_GENERATE_TAGFILE "${CMAKE_BINARY_DIR}/html/${CMAKE_PROJECT_NAME}.tags")
-  # The C and C++ libraries link to cppreference.com, and the Win32 and Windows Shell APIs to
-  # learn.microsoft.com. The tag files are checked in under docs/.
+  # The C and C++ libraries link to cppreference.com, the Win32 and Windows Shell APIs to
+  # learn.microsoft.com, the Apple frameworks to developer.apple.com, and KIO and KFileMetaData to
+  # api.kde.org. The tag files are checked in under docs/.
   set(DOXYGEN_TAGFILES
+      "${CMAKE_SOURCE_DIR}/docs/apple.tags=https://developer.apple.com/documentation/"
+      "${CMAKE_SOURCE_DIR}/docs/kfilemetadata.tags=https://api.kde.org/"
+      "${CMAKE_SOURCE_DIR}/docs/kiogui.tags=https://api.kde.org/"
       "${CMAKE_SOURCE_DIR}/docs/cppreference.tags=https://en.cppreference.com/w/"
       "${CMAKE_SOURCE_DIR}/docs/cppreference-c.tags=https://en.cppreference.com/w/"
       "${CMAKE_SOURCE_DIR}/docs/win32.tags=https://learn.microsoft.com/en-us/windows/win32/api/"

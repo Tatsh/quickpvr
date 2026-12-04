@@ -1,0 +1,1593 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tagfile>
+    <compound kind="namespace">
+        <name>KFileMetaData</name>
+        <filename>kfilemetadata.html</filename>
+        <class>KFileMetaData::EmbeddedImageData</class>
+        <class>KFileMetaData::ExtractionResult</class>
+        <class>KFileMetaData::Extractor</class>
+        <class>KFileMetaData::ExtractorCollection</class>
+        <class>KFileMetaData::ExtractorPlugin</class>
+        <namespace>KFileMetaData::MimeUtils</namespace>
+        <namespace>KFileMetaData::Property</namespace>
+        <class>KFileMetaData::PropertyInfo</class>
+        <class>KFileMetaData::SimpleExtractionResult</class>
+        <namespace>KFileMetaData::Type</namespace>
+        <class>KFileMetaData::TypeInfo</class>
+        <class>KFileMetaData::UserMetaData</class>
+        <class>KFileMetaData::WriteData</class>
+        <class>KFileMetaData::Writer</class>
+        <class>KFileMetaData::WriterCollection</class>
+        <class>KFileMetaData::WriterPlugin</class>
+    </compound>
+    <compound kind="namespace">
+        <name>KFileMetaData::MimeUtils</name>
+        <filename>kfilemetadata-mimeutils.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QMimeType</type>
+            <name>strictMimeType</name>
+            <anchorfile>kfilemetadata-mimeutils.html</anchorfile>
+            <anchor>strictMimeType</anchor>
+            <arglist>(const QString &amp;filePath, const QMimeDatabase &amp;db)</arglist>
+        </member>
+    </compound>
+    <compound kind="namespace">
+        <name>KFileMetaData::Property</name>
+        <filename>kfilemetadata-property.html</filename>
+        <member kind="enumeration">
+            <name>Property</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>Empty</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>BitRate</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Channels</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Duration</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Genre</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>SampleRate</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>TrackNumber</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ReleaseYear</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Comment</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Artist</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Album</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>AlbumArtist</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Composer</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Lyricist</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Author</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Title</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Subject</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Generator</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PageCount</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>WordCount</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>LineCount</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Language</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Copyright</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Publisher</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>CreationDate</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Keywords</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Width</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Height</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>AspectRatio</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>FrameRate</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Manufacturer</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Model</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ImageDateTime</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ImageOrientation</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoFlash</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoPixelXDimension</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoPixelYDimension</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoDateTimeOriginal</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoFocalLength</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoFocalLengthIn35mmFilm</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoExposureTime</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoFNumber</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoApertureValue</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoExposureBiasValue</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoWhiteBalance</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoMeteringMode</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoISOSpeedRatings</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoSaturation</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoSharpness</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoGpsLatitude</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoGpsLongitude</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PhotoGpsAltitude</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>TranslationUnitsTotal</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>TranslationUnitsWithTranslation</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>TranslationUnitsWithDraftTranslation</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>TranslationLastAuthor</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>TranslationLastUpDate</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>TranslationTemplateDate</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>OriginUrl</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>OriginEmailSubject</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>OriginEmailSender</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>OriginEmailMessageId</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>DiscNumber</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Location</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Performer</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Ensemble</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Arranger</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Conductor</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Opus</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Label</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Compilation</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>License</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Rating</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Lyrics</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ReplayGainAlbumPeak</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ReplayGainAlbumGain</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ReplayGainTrackPeak</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ReplayGainTrackGain</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Description</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>VideoCodec</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>AudioCodec</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PixelFormat</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ColorSpace</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>AssistiveAlternateDescription</name>
+            <anchorfile>kfilemetadata-property.html</anchorfile>
+            <anchor>Property-enum</anchor>
+            <arglist></arglist>
+        </member>
+    </compound>
+    <compound kind="namespace">
+        <name>KFileMetaData::Type</name>
+        <filename>kfilemetadata-type.html</filename>
+        <member kind="enumeration">
+            <name>Type</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>FirstType</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Empty</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Archive</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Audio</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Video</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Image</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Document</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Spreadsheet</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Presentation</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Text</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Folder</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>LastType</name>
+            <anchorfile>kfilemetadata-type.html</anchorfile>
+            <anchor>Type-enum</anchor>
+            <arglist></arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::EmbeddedImageData</name>
+        <filename>kfilemetadata-embeddedimagedata.html</filename>
+        <member kind="enumeration">
+            <name>ImageType</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>FrontCover</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Other</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>FileIcon</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>OtherFileIcon</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>BackCover</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>LeafletPage</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Media</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>LeadArtist</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Artist</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Conductor</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Band</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Composer</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Lyricist</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>RecordingLocation</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>DuringRecording</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>DuringPerformance</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>MovieScreenCapture</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ColouredFish</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Illustration</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>BandLogo</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>PublisherLogo</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Unknown</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>AllImages</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>EmbeddedImageData</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>EmbeddedImageData</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="typedef" type="KFileMetaData::EmbeddedImageData::ImageType">
+            <name>ImageTypes</name>
+            <anchorfile>kfilemetadata-embeddedimagedata.html</anchorfile>
+            <anchor>ImageType-enum</anchor>
+            <arglist></arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::ExtractionResult</name>
+        <filename>kfilemetadata-extractionresult.html</filename>
+        <member kind="enumeration">
+            <name>Flag</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>Flag-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>ExtractNothing</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>Flag-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ExtractMetaData</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>Flag-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ExtractPlainText</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>Flag-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ExtractImageData</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>Flag-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>ExtractionResult</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>ExtractionResult</anchor>
+            <arglist>(const QString &amp;url, const QString &amp;mimetype, const KFileMetaData::ExtractionResult::Flags &amp;flags)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="pure" static="no">
+            <type>virtual void</type>
+            <name>add</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>add</anchor>
+            <arglist>(KFileMetaData::Property::Property property, const QVariant &amp;value) = 0</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>addImageData</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>addImageData</anchor>
+            <arglist>(QMap&lt;KFileMetaData::EmbeddedImageData::ImageType, QByteArray&gt; &amp;&amp;images)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="pure" static="no">
+            <type>virtual void</type>
+            <name>addType</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>addType</anchor>
+            <arglist>(KFileMetaData::Type::Type type) = 0</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="pure" static="no">
+            <type>virtual void</type>
+            <name>append</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>append</anchor>
+            <arglist>(const QString &amp;text) = 0</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::ExtractionResult::Flags</type>
+            <name>inputFlags</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>inputFlags</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QMap&lt;KFileMetaData::EmbeddedImageData::ImageType, QByteArray&gt;</type>
+            <name>imageData</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>imageData</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>inputMimetype</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>inputMimetype</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>inputUrl</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>inputUrl</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="typedef" type="KFileMetaData::ExtractionResult::Flag">
+            <name>Flags</name>
+            <anchorfile>kfilemetadata-extractionresult.html</anchorfile>
+            <anchor>Flag-enum</anchor>
+            <arglist></arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::Extractor</name>
+        <filename>kfilemetadata-extractor.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>extract</name>
+            <anchorfile>kfilemetadata-extractor.html</anchorfile>
+            <anchor>extract</anchor>
+            <arglist>(KFileMetaData::ExtractionResult *result)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QStringList</type>
+            <name>mimetypes</name>
+            <anchorfile>kfilemetadata-extractor.html</anchorfile>
+            <anchor>mimetypes</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QVariantMap</type>
+            <name>extractorProperties</name>
+            <anchorfile>kfilemetadata-extractor.html</anchorfile>
+            <anchor>extractorProperties</anchor>
+            <arglist>() const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::ExtractorCollection</name>
+        <filename>kfilemetadata-extractorcollection.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>ExtractorCollection</name>
+            <anchorfile>kfilemetadata-extractorcollection.html</anchorfile>
+            <anchor>ExtractorCollection</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QList&lt;KFileMetaData::Extractor *&gt;</type>
+            <name>fetchExtractors</name>
+            <anchorfile>kfilemetadata-extractorcollection.html</anchorfile>
+            <anchor>fetchExtractors</anchor>
+            <arglist>(const QString &amp;mimetype) const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::ExtractorPlugin</name>
+        <filename>kfilemetadata-extractorplugin.html</filename>
+        <base>QObject</base>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>ExtractorPlugin</name>
+            <anchorfile>kfilemetadata-extractorplugin.html</anchorfile>
+            <anchor>ExtractorPlugin</anchor>
+            <arglist>(QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>QDateTime</type>
+            <name>dateTimeFromString</name>
+            <anchorfile>kfilemetadata-extractorplugin-obsolete.html</anchorfile>
+            <anchor>dateTimeFromString</anchor>
+            <arglist>(const QString &amp;dateString)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>QStringList</type>
+            <name>contactsFromString</name>
+            <anchorfile>kfilemetadata-extractorplugin-obsolete.html</anchorfile>
+            <anchor>contactsFromString</anchor>
+            <arglist>(const QString &amp;string)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="pure" static="no">
+            <type>virtual void</type>
+            <name>extract</name>
+            <anchorfile>kfilemetadata-extractorplugin.html</anchorfile>
+            <anchor>extract</anchor>
+            <arglist>(KFileMetaData::ExtractionResult *result) = 0</arglist>
+        </member>
+        <member kind="function" protection="protected" virtualness="non" static="no">
+            <type>QString</type>
+            <name>getSupportedMimeType</name>
+            <anchorfile>kfilemetadata-extractorplugin.html</anchorfile>
+            <anchor>getSupportedMimeType</anchor>
+            <arglist>(const QString &amp;mimetype) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="pure" static="no">
+            <type>virtual QStringList</type>
+            <name>mimetypes</name>
+            <anchorfile>kfilemetadata-extractorplugin.html</anchorfile>
+            <anchor>mimetypes</anchor>
+            <arglist>() const const = 0</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::PropertyInfo</name>
+        <filename>kfilemetadata-propertyinfo.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>KFileMetaData::PropertyInfo</type>
+            <name>fromName</name>
+            <anchorfile>kfilemetadata-propertyinfo.html</anchorfile>
+            <anchor>fromName</anchor>
+            <arglist>(const QString &amp;name)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>PropertyInfo</name>
+            <anchorfile>kfilemetadata-propertyinfo.html</anchorfile>
+            <anchor>PropertyInfo</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>PropertyInfo</name>
+            <anchorfile>kfilemetadata-propertyinfo.html</anchorfile>
+            <anchor>PropertyInfo-1</anchor>
+            <arglist>(KFileMetaData::Property::Property property)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>QStringList</type>
+            <name>allNames</name>
+            <anchorfile>kfilemetadata-propertyinfo.html</anchorfile>
+            <anchor>allNames</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::Property::Property</type>
+            <name>property</name>
+            <anchorfile>kfilemetadata-propertyinfo.html</anchorfile>
+            <anchor>property</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QMetaType::Type</type>
+            <name>valueType</name>
+            <anchorfile>kfilemetadata-propertyinfo.html</anchorfile>
+            <anchor>valueType</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>displayName</name>
+            <anchorfile>kfilemetadata-propertyinfo.html</anchorfile>
+            <anchor>displayName</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>formatAsDisplayString</name>
+            <anchorfile>kfilemetadata-propertyinfo.html</anchorfile>
+            <anchor>formatAsDisplayString</anchor>
+            <arglist>(const QVariant &amp;value) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>name</name>
+            <anchorfile>kfilemetadata-propertyinfo.html</anchorfile>
+            <anchor>name</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>operator==</name>
+            <anchorfile>kfilemetadata-propertyinfo.html</anchorfile>
+            <anchor>operator-eq-eq</anchor>
+            <arglist>(const KFileMetaData::PropertyInfo &amp;rhs) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>shouldBeIndexed</name>
+            <anchorfile>kfilemetadata-propertyinfo.html</anchorfile>
+            <anchor>shouldBeIndexed</anchor>
+            <arglist>() const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::SimpleExtractionResult</name>
+        <filename>kfilemetadata-simpleextractionresult.html</filename>
+        <base>ExtractionResult</base>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>SimpleExtractionResult</name>
+            <anchorfile>kfilemetadata-simpleextractionresult.html</anchorfile>
+            <anchor>SimpleExtractionResult</anchor>
+            <arglist>(const QString &amp;url, const QString &amp;mimetype, const KFileMetaData::ExtractionResult::Flags &amp;flags)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual void</type>
+            <name>add</name>
+            <anchorfile>kfilemetadata-simpleextractionresult.html</anchorfile>
+            <anchor>add</anchor>
+            <arglist>(KFileMetaData::Property::Property property, const QVariant &amp;value) override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual void</type>
+            <name>addType</name>
+            <anchorfile>kfilemetadata-simpleextractionresult.html</anchorfile>
+            <anchor>addType</anchor>
+            <arglist>(KFileMetaData::Type::Type type) override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="virtual" static="no">
+            <type>virtual void</type>
+            <name>append</name>
+            <anchorfile>kfilemetadata-simpleextractionresult.html</anchorfile>
+            <anchor>append</anchor>
+            <arglist>(const QString &amp;text) override</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::PropertyMultiMap</type>
+            <name>properties</name>
+            <anchorfile>kfilemetadata-simpleextractionresult.html</anchorfile>
+            <anchor>properties</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QList&lt;KFileMetaData::Type::Type&gt;</type>
+            <name>types</name>
+            <anchorfile>kfilemetadata-simpleextractionresult.html</anchorfile>
+            <anchor>types</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>text</name>
+            <anchorfile>kfilemetadata-simpleextractionresult.html</anchorfile>
+            <anchor>text</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>operator==</name>
+            <anchorfile>kfilemetadata-simpleextractionresult.html</anchorfile>
+            <anchor>operator-eq-eq</anchor>
+            <arglist>(const KFileMetaData::SimpleExtractionResult &amp;rhs) const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::TypeInfo</name>
+        <filename>kfilemetadata-typeinfo.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>KFileMetaData::TypeInfo</type>
+            <name>fromName</name>
+            <anchorfile>kfilemetadata-typeinfo.html</anchorfile>
+            <anchor>fromName</anchor>
+            <arglist>(const QString &amp;name)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="yes">
+            <type>QStringList</type>
+            <name>allNames</name>
+            <anchorfile>kfilemetadata-typeinfo.html</anchorfile>
+            <anchor>allNames</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>TypeInfo</name>
+            <anchorfile>kfilemetadata-typeinfo.html</anchorfile>
+            <anchor>TypeInfo</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>TypeInfo</name>
+            <anchorfile>kfilemetadata-typeinfo.html</anchorfile>
+            <anchor>TypeInfo-1</anchor>
+            <arglist>(KFileMetaData::Type::Type type)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::Type::Type</type>
+            <name>type</name>
+            <anchorfile>kfilemetadata-typeinfo.html</anchorfile>
+            <anchor>type</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>displayName</name>
+            <anchorfile>kfilemetadata-typeinfo.html</anchorfile>
+            <anchor>displayName</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>name</name>
+            <anchorfile>kfilemetadata-typeinfo.html</anchorfile>
+            <anchor>name</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>operator==</name>
+            <anchorfile>kfilemetadata-typeinfo.html</anchorfile>
+            <anchor>operator-eq-eq</anchor>
+            <arglist>(const KFileMetaData::TypeInfo &amp;rhs) const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::UserMetaData</name>
+        <filename>kfilemetadata-usermetadata.html</filename>
+        <member kind="enumeration">
+            <name>Attribute</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>None</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Any</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Tags</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Rating</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Comment</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>OriginUrl</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>OriginEmailSubject</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>OriginEmailSender</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>OriginEmailMessageId</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>Other</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>All</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumeration">
+            <name>Error</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Error-enum</anchor>
+        </member>
+        <member kind="enumvalue">
+            <name>NoError</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Error-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>UnknownError</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Error-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>NotSupported</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Error-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>NoSpace</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Error-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>MissingPermission</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Error-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>ValueTooBig</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Error-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="enumvalue">
+            <name>NameToolong</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Error-enum</anchor>
+            <arglist></arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::UserMetaData::Error</type>
+            <name>setAttribute</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>setAttribute</anchor>
+            <arglist>(const QString &amp;name, const QString &amp;value)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::UserMetaData::Error</type>
+            <name>setOriginEmailMessageId</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>setOriginEmailMessageId</anchor>
+            <arglist>(const QString &amp;originEmailMessageId)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::UserMetaData::Error</type>
+            <name>setOriginEmailSender</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>setOriginEmailSender</anchor>
+            <arglist>(const QString &amp;originEmailSender)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::UserMetaData::Error</type>
+            <name>setOriginEmailSubject</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>setOriginEmailSubject</anchor>
+            <arglist>(const QString &amp;originEmailSubject)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::UserMetaData::Error</type>
+            <name>setOriginUrl</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>setOriginUrl</anchor>
+            <arglist>(const QUrl &amp;originUrl)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::UserMetaData::Error</type>
+            <name>setRating</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>setRating</anchor>
+            <arglist>(int rating)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::UserMetaData::Error</type>
+            <name>setTags</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>setTags</anchor>
+            <arglist>(const QStringList &amp;tags)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::UserMetaData::Error</type>
+            <name>setUserComment</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>setUserComment</anchor>
+            <arglist>(const QString &amp;userComment)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>attribute</name>
+            <anchorfile>kfilemetadata-usermetadata-obsolete.html</anchorfile>
+            <anchor>attribute</anchor>
+            <arglist>(const QString &amp;name)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>UserMetaData</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>UserMetaData</anchor>
+            <arglist>(const QString &amp;filePath)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>hasAttribute</name>
+            <anchorfile>kfilemetadata-usermetadata-obsolete.html</anchorfile>
+            <anchor>hasAttribute</anchor>
+            <arglist>(const QString &amp;name)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::UserMetaData::Attributes</type>
+            <name>queryAttributes</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>queryAttributes</anchor>
+            <arglist>(KFileMetaData::UserMetaData::Attributes attributes) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>attribute</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>attribute-1</anchor>
+            <arglist>(const QString &amp;name) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>filePath</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>filePath</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>originEmailMessageId</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>originEmailMessageId</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>originEmailSender</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>originEmailSender</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>originEmailSubject</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>originEmailSubject</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>userComment</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>userComment</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QStringList</type>
+            <name>tags</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>tags</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QUrl</type>
+            <name>originUrl</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>originUrl</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>hasAttribute</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>hasAttribute-1</anchor>
+            <arglist>(const QString &amp;name) const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>isSupported</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>isSupported</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>int</type>
+            <name>rating</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>rating</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="typedef" type="KFileMetaData::UserMetaData::Attribute">
+            <name>Attributes</name>
+            <anchorfile>kfilemetadata-usermetadata.html</anchorfile>
+            <anchor>Attribute-enum</anchor>
+            <arglist></arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::WriteData</name>
+        <filename>kfilemetadata-writedata.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>WriteData</name>
+            <anchorfile>kfilemetadata-writedata.html</anchorfile>
+            <anchor>WriteData</anchor>
+            <arglist>(const QString &amp;url, const QString &amp;mimetype)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>add</name>
+            <anchorfile>kfilemetadata-writedata.html</anchorfile>
+            <anchor>add</anchor>
+            <arglist>(KFileMetaData::Property::Property property, const QVariant &amp;value)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>addImageData</name>
+            <anchorfile>kfilemetadata-writedata.html</anchorfile>
+            <anchor>addImageData</anchor>
+            <arglist>(const QMap&lt;KFileMetaData::EmbeddedImageData::ImageType, QByteArray&gt; &amp;images)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>KFileMetaData::PropertyMultiMap</type>
+            <name>properties</name>
+            <anchorfile>kfilemetadata-writedata.html</anchorfile>
+            <anchor>properties</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QMap&lt;KFileMetaData::EmbeddedImageData::ImageType, QByteArray&gt;</type>
+            <name>imageData</name>
+            <anchorfile>kfilemetadata-writedata.html</anchorfile>
+            <anchor>imageData</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>inputMimetype</name>
+            <anchorfile>kfilemetadata-writedata.html</anchorfile>
+            <anchor>inputMimetype</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QString</type>
+            <name>inputUrl</name>
+            <anchorfile>kfilemetadata-writedata.html</anchorfile>
+            <anchor>inputUrl</anchor>
+            <arglist>() const const</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>bool</type>
+            <name>operator==</name>
+            <anchorfile>kfilemetadata-writedata.html</anchorfile>
+            <anchor>operator-eq-eq</anchor>
+            <arglist>(const KFileMetaData::WriteData &amp;rhs) const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::Writer</name>
+        <filename>kfilemetadata-writer.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>void</type>
+            <name>write</name>
+            <anchorfile>kfilemetadata-writer.html</anchorfile>
+            <anchor>write</anchor>
+            <arglist>(const KFileMetaData::WriteData &amp;data)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QStringList</type>
+            <name>mimetypes</name>
+            <anchorfile>kfilemetadata-writer.html</anchorfile>
+            <anchor>mimetypes</anchor>
+            <arglist>() const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::WriterCollection</name>
+        <filename>kfilemetadata-writercollection.html</filename>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>WriterCollection</name>
+            <anchorfile>kfilemetadata-writercollection.html</anchorfile>
+            <anchor>WriterCollection</anchor>
+            <arglist>()</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type>QList&lt;KFileMetaData::Writer *&gt;</type>
+            <name>fetchWriters</name>
+            <anchorfile>kfilemetadata-writercollection.html</anchorfile>
+            <anchor>fetchWriters</anchor>
+            <arglist>(const QString &amp;mimetype) const const</arglist>
+        </member>
+    </compound>
+    <compound kind="class">
+        <name>KFileMetaData::WriterPlugin</name>
+        <filename>kfilemetadata-writerplugin.html</filename>
+        <base>QObject</base>
+        <member kind="function" protection="public" virtualness="non" static="no">
+            <type></type>
+            <name>WriterPlugin</name>
+            <anchorfile>kfilemetadata-writerplugin.html</anchorfile>
+            <anchor>WriterPlugin</anchor>
+            <arglist>(QObject *parent)</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="pure" static="no">
+            <type>virtual void</type>
+            <name>write</name>
+            <anchorfile>kfilemetadata-writerplugin.html</anchorfile>
+            <anchor>write</anchor>
+            <arglist>(const KFileMetaData::WriteData &amp;data) = 0</arglist>
+        </member>
+        <member kind="function" protection="public" virtualness="pure" static="no">
+            <type>virtual QStringList</type>
+            <name>writeMimetypes</name>
+            <anchorfile>kfilemetadata-writerplugin.html</anchorfile>
+            <anchor>writeMimetypes</anchor>
+            <arglist>() const const = 0</arglist>
+        </member>
+    </compound>
+</tagfile>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tagfile>
+  <compound kind="class">
+    <name>CSImportExtension</name>
+    <filename>corespotlight/csimportextension?.</filename>
+  </compound>
+  <compound kind="class">
+    <name>NSData</name>
+    <filename>foundation/nsdata?.</filename>
+  </compound>
+  <compound kind="class">
+    <name>NSDocument</name>
+    <filename>appkit/nsdocument?.</filename>
+  </compound>
+  <compound kind="class">
+    <name>NSError</name>
+    <filename>foundation/nserror?.</filename>
+  </compound>
+  <compound kind="class">
+    <name>NSObject</name>
+    <filename>objectivec/nsobject-swift.class?.</filename>
+  </compound>
+  <compound kind="class">
+    <name>NSString</name>
+    <filename>foundation/nsstring?.</filename>
+  </compound>
+  <compound kind="class">
+    <name>NSURL</name>
+    <filename>foundation/nsurl?.</filename>
+  </compound>
+  <compound kind="class">
+    <name>QLPreviewProvider</name>
+    <filename>quicklookui/qlpreviewprovider?.</filename>
+  </compound>
+  <compound kind="class">
+    <name>QLThumbnailProvider</name>
+    <filename>quicklookthumbnailing/qlthumbnailprovider?.</filename>
+  </compound>
+  <compound kind="protocol">
+    <name>NSApplicationDelegate</name>
+    <filename>appkit/nsapplicationdelegate?.</filename>
+  </compound>
+  <compound kind="protocol">
+    <name>QLPreviewingController</name>
+    <filename>quicklookui/qlpreviewingcontroller?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>AppKit/AppKit.h</name>
+    <filename>appkit?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>CoreGraphics/CoreGraphics.h</name>
+    <filename>coregraphics?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>CoreSpotlight/CoreSpotlight.h</name>
+    <filename>corespotlight?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>Foundation/Foundation.h</name>
+    <filename>foundation?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>QuickLookThumbnailing/QuickLookThumbnailing.h</name>
+    <filename>quicklookthumbnailing?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>QuickLookUI/QuickLookUI.h</name>
+    <filename>quicklookui?.</filename>
+  </compound>
+  <compound kind="file">
+    <name>apple-types</name>
+    <filename>foundation?.</filename>
+    <member kind="typedef">
+      <type />
+      <name>CGImageRef</name>
+      <anchorfile>coregraphics/cgimage?.</anchorfile>
+      <anchor />
+      <arglist />
+    </member>
+    <member kind="typedef">
+      <type />
+      <name>NSErrorDomain</name>
+      <anchorfile>foundation/nserrordomain?.</anchorfile>
+      <anchor />
+      <arglist />
+    </member>
+    <member kind="typedef">
+      <type />
+      <name>NSInteger</name>
+      <anchorfile>objectivec/nsinteger?.</anchorfile>
+      <anchor />
+      <arglist />
+    </member>
+  </compound>
+</tagfile>
