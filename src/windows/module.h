@@ -26,16 +26,31 @@ constexpr GUID kPropertyFormatId = {
 /** Property ID of `QuickPVR.TextureCount` in kPropertyFormatId. */
 constexpr DWORD kTextureCountPropertyId = 2;
 
-/** Handle of this DLL. */
+/**
+ * Handle of this DLL.
+ *
+ * @return The handle recorded with setModuleHandle(), or `nullptr` before it is recorded.
+ */
 HINSTANCE moduleHandle();
-/** Record the handle of this DLL, from `DllMain`. */
+
+/**
+ * Record the handle of this DLL, from `DllMain`.
+ *
+ * @param handle The handle `DllMain` receives.
+ */
 void setModuleHandle(HINSTANCE handle);
 
 /** Count a live object or server lock. The DLL is not unloaded while any count remains. */
 void addModuleReference();
+
 /** Release a count taken with addModuleReference(). */
 void releaseModuleReference();
-/** Whether any object or server lock is live. */
+
+/**
+ * Whether any object or server lock is live.
+ *
+ * @return `true` while a count taken with addModuleReference() remains.
+ */
 bool hasModuleReferences();
 
 /**
@@ -45,16 +60,35 @@ bool hasModuleReferences();
  */
 class ComObject {
 public:
+    /** Create the object with a reference count of one and count it with addModuleReference(). */
     ComObject();
+
+    /** Release the count taken with addModuleReference() when the object was created. */
     virtual ~ComObject();
 
+    /** COM objects are shared through reference counting and are not copied. */
     ComObject(const ComObject &) = delete;
+
+    /**
+     * COM objects are shared through reference counting and are not copied.
+     *
+     * @return Not applicable. The operator is deleted.
+     */
     ComObject &operator=(const ComObject &) = delete;
 
 protected:
-    /** Increment the reference count and return the new count. */
+    /**
+     * Increment the reference count.
+     *
+     * @return The new count.
+     */
     ULONG addReference();
-    /** Decrement the reference count, delete the object at zero, and return the new count. */
+
+    /**
+     * Decrement the reference count and delete the object at zero.
+     *
+     * @return The new count.
+     */
     ULONG release();
 
 private:

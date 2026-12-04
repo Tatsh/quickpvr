@@ -71,8 +71,8 @@ struct Image {
     std::uint32_t height{};         /*!< Height in pixels. */
     std::vector<std::uint8_t> rgba; /*!< `width * height * 4` bytes in top-down rows. */
     std::string format;             /*!< Description of the source pixel format. */
-    /** Bits per pixel of the source data, such as 16 for ARGB4444. It is 0 for a contact sheet. */
-    std::uint32_t bitsPerPixel{};
+    std::uint32_t bitsPerPixel{};   /*!< Bits per pixel of the source data, such as 16 for
+                                         ARGB4444. It is 0 for a contact sheet. */
 };
 
 /** A texture in a pack that could not be decoded. */
@@ -95,20 +95,16 @@ struct Details {
     std::optional<std::uint32_t> width;        /*!< Width of a single texture. */
     std::optional<std::uint32_t> height;       /*!< Height of a single texture. */
     std::optional<std::uint32_t> bitsPerPixel; /*!< Bits per pixel of a single texture. */
-    /**
-     * Pixel format of a single texture, such as `ARGB4444, twiddled`. For a pack, it lists the size
-     * and format of each texture, separated by semicolons.
-     */
-    std::string format;
+    std::string format; /*!< Pixel format of a single texture, such as `ARGB4444, twiddled`. For
+                             a pack, the size and format of each texture, separated by
+                             semicolons. */
 };
 
 /** Decoder settings. */
 struct Options {
-    /**
-     * Palette for Dreamcast 4 and 8 bpp palettised textures. Without one, indices are shown as a
-     * grey ramp.
-     */
-    std::optional<std::vector<Color>> palette;
+    std::optional<std::vector<Color>> palette; /*!< Palette for Dreamcast 4 and 8 bpp palettised
+                                                    textures. Without one, indices are shown as a
+                                                    grey ramp. */
     std::uint32_t maxDimension = kDefaultMaxDimension; /*!< Largest accepted width or height. */
     std::uint64_t maxPixels = kDefaultMaxPixels;       /*!< Largest accepted pixel count. */
 };

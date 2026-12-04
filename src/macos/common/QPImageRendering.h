@@ -30,10 +30,13 @@ CGImageRef _Nullable QPCreateImage(NSData *data,
                                    NSError *_Nullable *_Nullable error) CF_RETURNS_RETAINED;
 
 /**
- * Enlarge an image by a whole factor, without smoothing, until its longer side is at least
- * @p minimumSide pixels.
+ * Enlarge a small image by a whole factor without smoothing. The factor is the largest one with
+ * which the longer side does not exceed @p minimumSide pixels, up to 16.
  *
- * @return A new image, or a retained @p image when no enlargement is needed.
+ * @param image The image.
+ * @param minimumSide Length in pixels the longer side is enlarged towards.
+ * @return A new image, or a retained @p image when the factor is below 2 or the enlarged image
+ * cannot be created.
  */
 CGImageRef _Nullable QPCreateUpscaledImage(CGImageRef image,
                                            size_t minimumSide) CF_RETURNS_RETAINED;
@@ -41,6 +44,7 @@ CGImageRef _Nullable QPCreateUpscaledImage(CGImageRef image,
 /**
  * Encode an image as PNG.
  *
+ * @param image The image.
  * @return The PNG data, or `nil` when encoding fails.
  */
 NSData *_Nullable QPCreatePNGData(CGImageRef image);

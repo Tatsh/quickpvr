@@ -18,13 +18,31 @@ namespace Pvr::Detail {
 /** Read-only view of encoded data. */
 using Bytes = std::span<const std::uint8_t>;
 
-/** Build an error to return through `std::expected`. */
+/**
+ * Build an error to return through `std::expected`.
+ *
+ * @param code Kind of failure.
+ * @param message Sentence describing the failure.
+ * @return The error, ready to return from a function whose result is a `std::expected`.
+ */
 std::unexpected<Error> fail(ErrorCode code, std::string message);
 
-/** Format a value as two or more lower-case hexadecimal digits with a `0x` prefix. */
+/**
+ * Format a value as two or more lower-case hexadecimal digits with a `0x` prefix.
+ *
+ * @param value The value.
+ * @return The text, such as `0x0d`.
+ */
 std::string hex(unsigned value);
 
-/** Whether `[offset, offset + length)` lies inside @p data. */
+/**
+ * Whether `[offset, offset + length)` lies inside @p data.
+ *
+ * @param data The data.
+ * @param offset Start of the range.
+ * @param length Length of the range in bytes.
+ * @return `true` when the whole range lies inside @p data.
+ */
 inline bool hasRange(Bytes data, std::size_t offset, std::size_t length) {
     return offset <= data.size() && length <= data.size() - offset;
 }
@@ -32,19 +50,36 @@ inline bool hasRange(Bytes data, std::size_t offset, std::size_t length) {
 /**
  * The bytes `[offset, offset + length)` of @p data.
  *
+ * @param data The data.
+ * @param offset Start of the range.
+ * @param length Length of the range in bytes.
  * @param what Description of the bytes, used in the error message.
  * @return The bytes, or an `ErrorCode::Truncated` error.
  */
 std::expected<Bytes, Error>
 slice(Bytes data, std::size_t offset, std::size_t length, std::string_view what);
 
-/** Whether @p data has @p magic at @p offset. */
+/**
+ * Whether @p data has @p magic at @p offset.
+ *
+ * @param data The data.
+ * @param offset Position of the magic.
+ * @param magic The expected bytes.
+ * @return `true` when the bytes at @p offset match @p magic.
+ */
 inline bool startsWith(Bytes data, std::size_t offset, std::string_view magic) {
     return hasRange(data, offset, magic.size()) &&
            std::memcmp(data.data() + offset, magic.data(), magic.size()) == 0;
 }
 
-/** Little-endian value of @p byteCount bytes (1 to 8). The range must lie inside @p data. */
+/**
+ * Read a little-endian unsigned integer. The range must lie inside @p data.
+ *
+ * @param data The data.
+ * @param offset Position of the first byte.
+ * @param byteCount Number of bytes, from 1 to 8.
+ * @return The value.
+ */
 inline std::uint64_t loadUint(Bytes data, std::size_t offset, unsigned byteCount) {
     assert(hasRange(data, offset, byteCount));
     std::uint64_t value = 0;
@@ -54,17 +89,35 @@ inline std::uint64_t loadUint(Bytes data, std::size_t offset, unsigned byteCount
     return value;
 }
 
-/** Little-endian 16-bit value. The range must lie inside @p data. */
+/**
+ * Read a little-endian 16-bit value. The range must lie inside @p data.
+ *
+ * @param data The data.
+ * @param offset Position of the first byte.
+ * @return The value.
+ */
 inline std::uint16_t loadU16(Bytes data, std::size_t offset) {
     return static_cast<std::uint16_t>(loadUint(data, offset, 2));
 }
 
-/** Little-endian 32-bit value. The range must lie inside @p data. */
+/**
+ * Read a little-endian 32-bit value. The range must lie inside @p data.
+ *
+ * @param data The data.
+ * @param offset Position of the first byte.
+ * @return The value.
+ */
 inline std::uint32_t loadU32(Bytes data, std::size_t offset) {
     return static_cast<std::uint32_t>(loadUint(data, offset, 4));
 }
 
-/** Little-endian 64-bit value. The range must lie inside @p data. */
+/**
+ * Read a little-endian 64-bit value. The range must lie inside @p data.
+ *
+ * @param data The data.
+ * @param offset Position of the first byte.
+ * @return The value.
+ */
 inline std::uint64_t loadU64(Bytes data, std::size_t offset) {
     return loadUint(data, offset, 8);
 }
@@ -72,51 +125,108 @@ inline std::uint64_t loadU64(Bytes data, std::size_t offset) {
 /**
  * Allocate a transparent black image.
  *
+ * @param width Width in pixels.
+ * @param height Height in pixels.
+ * @param format Description of the source pixel format, stored in Image::format.
+ * @param options Limits the image must respect.
  * @return The image, or an `ErrorCode::Invalid` (zero dimension) or `ErrorCode::TooLarge` error.
  */
 std::expected<Image, Error>
 makeImage(std::uint32_t width, std::uint32_t height, std::string format, const Options &options);
 
-/** Store one pixel. The coordinates must lie inside the image. */
+/**
+ * Store one pixel. The coordinates must lie inside the image.
+ *
+ * @param image The image to write to.
+ * @param x Column, counted from the left.
+ * @param y Row, counted from the top.
+ * @param color The pixel.
+ */
 inline void setPixel(Image &image, std::uint32_t x, std::uint32_t y, const Color &color) {
     assert(x < image.width && y < image.height);
     const auto offset = (static_cast<std::size_t>(y) * image.width + x) * 4;
     std::memcpy(image.rgba.data() + offset, color.data(), color.size());
 }
 
-/** Widen a field of @p bits bits to 8 bits by bit replication. All ones become 255. */
+/**
+ * Widen a field to 8 bits by bit replication.
+ *
+ * @param value The field, in its low @p bits bits.
+ * @param bits Width of the field. A field of 8 bits or more is reduced to its top 8 bits.
+ * @return The 8-bit value. All ones become 255, and a field of 0 bits becomes 255.
+ */
 std::uint8_t expandBits(std::uint64_t value, unsigned bits);
 
-/** The channel selected by @p mask in @p pixel, widened to 8 bits. A zero mask yields 255. */
+/**
+ * Extract the channel selected by a mask and widen it to 8 bits.
+ *
+ * @param pixel The packed pixel.
+ * @param mask The bits of the channel. They must be contiguous.
+ * @return The 8-bit channel, or 255 when @p mask is zero.
+ */
 std::uint8_t maskedChannel(std::uint64_t pixel, std::uint64_t mask);
 
-/** Whether @p value is a power of two. Zero is not. */
+/**
+ * Whether a value is a power of two.
+ *
+ * @param value The value.
+ * @return `true` for a power of two. Zero is not a power of two.
+ */
 inline bool isPowerOfTwo(std::uint64_t value) {
     return std::has_single_bit(value);
 }
 
 /**
- * Offset of texel `(x, y)` in a twiddled (Morton order) texture. A non-square texture is a row or
- * column of square twiddled blocks. Both dimensions must be powers of two. The offset is then
- * below `width * height`.
+ * Offset of a texel in a twiddled (Morton order) texture. A non-square texture is a row or column
+ * of square twiddled blocks.
+ *
+ * @param x Column of the texel.
+ * @param y Row of the texel.
+ * @param width Width of the texture, a power of two.
+ * @param height Height of the texture, a power of two.
+ * @return The texel index, below `width * height`.
  */
 std::size_t
 twiddledIndex(std::uint32_t x, std::uint32_t y, std::uint32_t width, std::uint32_t height);
 
-/** Reverse the row order. */
+/**
+ * Reverse the row order.
+ *
+ * @param image The image to flip in place.
+ */
 void flipVertical(Image &image);
-/** Reverse the column order. */
+
+/**
+ * Reverse the column order.
+ *
+ * @param image The image to flip in place.
+ */
 void flipHorizontal(Image &image);
-/** Convert premultiplied alpha to straight alpha. */
+
+/**
+ * Convert premultiplied alpha to straight alpha. Fully transparent and opaque pixels are not
+ * changed.
+ *
+ * @param image The image to convert in place.
+ */
 void unpremultiply(Image &image);
 
-/** Convert one full-range BT.601 sample to an opaque colour. */
+/**
+ * Convert one full-range BT.601 sample to an opaque colour.
+ *
+ * @param luma Luma (Y), from 0 to 255.
+ * @param blueDifference Blue-difference chroma (Cb), from 0 to 255 with 128 as zero.
+ * @param redDifference Red-difference chroma (Cr), from 0 to 255 with 128 as zero.
+ * @return The colour, with each channel clamped to 0 to 255.
+ */
 Color yuvToRgb(int luma, int blueDifference, int redDifference);
 
 /**
- * Decode packed YUV 4:2:2 into @p image. The image must already be sized.
+ * Decode packed YUV 4:2:2 into an image.
  *
+ * @param data The pixel data.
  * @param uyvy Whether the byte order is UYVY rather than YUY2.
+ * @param image The image to fill. It must already be sized.
  * @return Nothing, or an `ErrorCode::Truncated` error.
  */
 std::expected<void, Error> decodeYuv422(Bytes data, bool uyvy, Image &image);
@@ -132,39 +242,101 @@ enum class BlockFormat {
 };
 
 /**
- * Decode an image of 4x4 blocks in row-major block order into @p image. The image must already
- * be sized.
+ * Decode an image of 4x4 blocks in row-major block order.
  *
+ * @param data The blocks.
+ * @param format The block format.
+ * @param image The image to fill. It must already be sized.
  * @return Nothing, or an `ErrorCode::Truncated` error.
  */
 std::expected<void, Error> decodeBlocks(Bytes data, BlockFormat format, Image &image);
 
 /**
- * Decode PVRTC 1 into @p image. The image must already be sized.
+ * Decode PVRTC 1 data.
  *
+ * @param data The blocks.
  * @param twoBitsPerPixel Whether the data is 2 bpp rather than 4 bpp.
+ * @param image The image to fill. It must already be sized.
  * @return Nothing, or an `ErrorCode::Unsupported` (dimensions) or `ErrorCode::Truncated` error.
  */
 std::expected<void, Error> decodePvrtc(Bytes data, bool twoBitsPerPixel, Image &image);
 
-/** Whether @p data has a PowerVR legacy header. */
+/**
+ * Whether data has a PowerVR legacy header.
+ *
+ * @param data The file contents.
+ * @return `true` when the header matches.
+ */
 bool looksLikeLegacy(Bytes data);
-/** Whether @p data could be headerless PVRTC from `texturetool`. */
+
+/**
+ * Whether data could be headerless PVRTC from `texturetool`. The size of the data is the only
+ * evidence.
+ *
+ * @param data The file contents.
+ * @return `true` when the size matches a square PVRTC texture.
+ */
 bool looksLikeApplePvrtc(Bytes data);
-/** Whether @p data starts with a `PVRT` chunk, optionally after a `GBIX` chunk. */
+
+/**
+ * Whether data starts with a `PVRT` chunk, optionally after a `GBIX` chunk.
+ *
+ * @param data The file contents.
+ * @return `true` when the chunks match.
+ */
 bool looksLikeDreamcast(Bytes data);
-/** Whether @p data is a Dreamcast texture pack. */
+
+/**
+ * Whether data is a Dreamcast texture pack.
+ *
+ * @param data The file contents.
+ * @return `true` when the table of contents points at `PVRT` chunks.
+ */
 bool looksLikeDreamcastPack(Bytes data);
 
-/** Decode a PowerVR legacy texture. */
+/**
+ * Decode a PowerVR legacy texture.
+ *
+ * @param data The file contents.
+ * @param options Decoder settings.
+ * @return The decoded texture, or the reason decoding failed.
+ */
 std::expected<DecodeResult, Error> decodeLegacy(Bytes data, const Options &options);
-/** Decode a PowerVR version 3 texture. */
+
+/**
+ * Decode a PowerVR version 3 texture.
+ *
+ * @param data The file contents.
+ * @param options Decoder settings.
+ * @return The decoded texture, or the reason decoding failed.
+ */
 std::expected<DecodeResult, Error> decodeVersion3(Bytes data, const Options &options);
-/** Decode headerless PVRTC. */
+
+/**
+ * Decode headerless PVRTC.
+ *
+ * @param data The file contents.
+ * @param options Decoder settings.
+ * @return The decoded texture, or the reason decoding failed.
+ */
 std::expected<DecodeResult, Error> decodeApplePvrtc(Bytes data, const Options &options);
-/** Decode a Dreamcast texture. */
+
+/**
+ * Decode a Dreamcast texture.
+ *
+ * @param data The file contents.
+ * @param options Decoder settings.
+ * @return The decoded texture, or the reason decoding failed.
+ */
 std::expected<DecodeResult, Error> decodeDreamcast(Bytes data, const Options &options);
-/** Decode a Dreamcast texture pack. */
+
+/**
+ * Decode a Dreamcast texture pack.
+ *
+ * @param data The file contents.
+ * @param options Decoder settings.
+ * @return The decoded textures and the entries that failed, or an error when no entry decodes.
+ */
 std::expected<DecodeResult, Error> decodeDreamcastPack(Bytes data, const Options &options);
 
 } // namespace Pvr::Detail

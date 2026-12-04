@@ -19,6 +19,18 @@ public:
      */
     explicit PvrExtractor(QObject *parent = nullptr);
 
+    /**
+     * MIME types this extractor reads.
+     *
+     * @return `image/x-pvr`.
+     */
     QStringList mimetypes() const override;
+
+    /**
+     * Add the type and, when metadata is requested, the properties of a file. Files larger than
+     * 256 MiB and files that do not decode receive only the image type.
+     *
+     * @param result Identifies the file and receives the properties.
+     */
     void extract(KFileMetaData::ExtractionResult *result) override;
 };

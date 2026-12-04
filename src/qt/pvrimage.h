@@ -26,6 +26,7 @@ std::expected<QImage, QString> decodeImage(QByteArrayView data, bool allowHeader
  *
  * @param data The start of the file, or all of it.
  * @param allowHeaderless Whether headerless PVRTC is accepted.
+ * @return `true` when a container is recognised in @p data.
  */
 bool isPvrData(QByteArrayView data, bool allowHeaderless);
 

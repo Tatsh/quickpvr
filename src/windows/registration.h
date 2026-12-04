@@ -6,13 +6,10 @@ namespace QuickPvrShell {
 
 /** Where the handlers are registered. */
 enum class Scope {
-    /** `HKEY_CURRENT_USER`. Administrator rights are not needed. */
-    User,
-    /**
-     * `HKEY_LOCAL_MACHINE`, for every user. Administrator rights are needed. Windows loads property
-     * handlers (for the Details tab and the details pane) only from this scope.
-     */
-    Machine,
+    User,    /*!< `HKEY_CURRENT_USER`. Administrator rights are not needed. */
+    Machine, /*!< `HKEY_LOCAL_MACHINE`, for every user. Administrator rights are needed. Windows
+                  loads property handlers (for the Details tab and the details pane) only from this
+                  scope. */
 };
 
 /**
